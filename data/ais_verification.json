@@ -1,16 +1,53 @@
 {
-  "checkedAt": "2026-12-12T00:37:43.683Z",
-  "checkedLabel": "Auto • 19 h 37",
+  "checkedAt": "2026-12-12T01:18:26.377Z",
+  "checkedLabel": "Auto • 20 h 18",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS pendant l’écoute (75 s) — ils sont peut-être hors de portée AIS, à quai sans émission, ou l’e-fiche a changé.",
-  "bbox": {
-    "latMin": 46.1,
-    "lonMin": -73,
-    "latMax": 46.6,
-    "lonMax": -72.1
-  },
+  "statusReason": "Aucun navire d’e-fiche vu par AIS pendant l’écoute (180 s, Montréal à Matane) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "boundingBoxes": [
+    [
+      [
+        45.35,
+        -73.85
+      ],
+      [
+        46.75,
+        -71.95
+      ]
+    ],
+    [
+      [
+        46.45,
+        -72.35
+      ],
+      [
+        47.95,
+        -69.85
+      ]
+    ],
+    [
+      [
+        47.95,
+        -71.35
+      ],
+      [
+        48.65,
+        -69.45
+      ]
+    ],
+    [
+      [
+        47.9,
+        -70
+      ],
+      [
+        49.65,
+        -66.9
+      ]
+    ]
+  ],
+  "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 6,
+  "expectedCount": 5,
   "vessels": [
     {
       "id": "federal-satsuki-qbcstn-trv10-202612112035",
@@ -22,7 +59,11 @@
       "latitude": null,
       "longitude": null,
       "speedKnots": null,
-      "course": null
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
     },
     {
       "id": "lowlands-hope-trv17-qbcstn-202612120600",
@@ -34,7 +75,11 @@
       "latitude": null,
       "longitude": null,
       "speedKnots": null,
-      "course": null
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
     },
     {
       "id": "federal-franklin-qbcstn-bec5-202612120600",
@@ -46,7 +91,11 @@
       "latitude": null,
       "longitude": null,
       "speedKnots": null,
-      "course": null
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
     },
     {
       "id": "fagelgracht-qbcstn-trv9-202612120945",
@@ -58,19 +107,11 @@
       "latitude": null,
       "longitude": null,
       "speedKnots": null,
-      "course": null
-    },
-    {
-      "id": "gadwall-qbcstn-trv9-202612121705",
-      "name": "GADWALL",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "latitude": null,
-      "longitude": null,
-      "speedKnots": null,
-      "course": null
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
     },
     {
       "id": "vezhen-qbcstn-trv19-202612130805",
@@ -82,7 +123,11 @@
       "latitude": null,
       "longitude": null,
       "speedKnots": null,
-      "course": null
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
     }
   ]
 }

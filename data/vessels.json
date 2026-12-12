@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-12T00:36:28.568Z",
-  "updatedLabel": "Auto • 19 h 36",
+  "updatedAt": "2026-12-12T01:15:26.273Z",
+  "updatedLabel": "Auto • 20 h 15",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 6,
+  "count": 5,
   "harvest": {
-    "rows": 126,
-    "announced": 126
+    "rows": 129,
+    "announced": 129
   },
   "horizon": {
     "windowHours": 48,
@@ -115,31 +115,6 @@
       "destination": "TRV9",
       "finalDestination": "TRV9 - T-R B9",
       "waypoint": "MON (Mouvement) 2026-12-11 18:00",
-      "berthCode": "TRV9",
-      "berthDesc": "Port de Trois-Rivières"
-    },
-    {
-      "id": "gadwall-qbcstn-trv9-202612121705",
-      "port": "TRV",
-      "name": "GADWALL",
-      "pilotClass": "C2",
-      "pilotStatus": "Prospect",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "arrival",
-      "movementBadge": "↓ Arrivée 22:36 (estimée)",
-      "movementTime": "2026-12-12 22:36",
-      "movementTimeEstimated": true,
-      "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
-      "draft": "9.33 m",
-      "speed": "13 nds",
-      "speedKnots": 13,
-      "transitDuration": "5h 31m",
-      "orderTime": "2026-12-12 17:05",
-      "origin": "QBCSTN",
-      "destination": "TRV9",
-      "finalDestination": "TRV9 - T-R B9",
-      "waypoint": "66W (Mouvement) 2026-12-11 15:00",
       "berthCode": "TRV9",
       "berthDesc": "Port de Trois-Rivières"
     },
