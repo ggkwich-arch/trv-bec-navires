@@ -31,7 +31,12 @@
 // movementTimeEstimated: true — c'est l'heure estimée de manœuvre que la
 // timeline doit montrer, et l'interface l'étiquette « estimée ».
 // Sans transit, ou pour un départ/déplacement, movementTime est l'heure
-// de l'ordre et movementTimeEstimated vaut false. L'addition se fait en
+// de l'ordre et movementTimeEstimated vaut false. Pour une arrivée ou un
+// déplacement SANS transit publié, movementTimeOrderOnly vaut true :
+// l'heure montrée est l'heure de l'ordre à l'origine du tronçon, pas
+// l'arrivée au quai (à déterminer) — l'interface l'étiquette « Ordre
+// HH:MM · arrivée à déterminer » (cas GINGA ENDURANCE, 2026-12-12).
+// L'addition se fait en
 // heure murale, sans fuseau : le seul cas limite est la nuit d'un
 // changement d'heure, où une arrivée estimée peut être décalée d'une
 // heure par rapport à l'écoulement réel.
@@ -287,6 +292,8 @@ export function parseRow(cells, columnMap) {
       movementTimeEstimated = true;
     }
   }
+  const movementTimeOrderOnly =
+    (movement === 'arrival' || movement === 'shift') && !transit;
   const timeLabel = movementTime ? movementTime.slice(11) : '';
   const movementLabel =
     movement === 'departure' ? '↑ Départ' : movement === 'shift' ? '↔ Déplacement' : '↓ Arrivée';
@@ -305,14 +312,18 @@ export function parseRow(cells, columnMap) {
       pilots,
       isCommercial: true,
       movement,
-      movementBadge:
-        `${movementLabel}${timeLabel ? ` ${timeLabel}` : ''}` +
-        (movementTimeEstimated ? ' (estimée)' : ''),
+      movementBadge: movementTimeOrderOnly
+        ? `${movement === 'shift' ? '↔' : '↓'} Ordre${timeLabel ? ` ${timeLabel}` : ''} · arrivée à déterminer`
+        : `${movementLabel}${timeLabel ? ` ${timeLabel}` : ''}` +
+          (movementTimeEstimated ? ' (estimée)' : ''),
       movementTime,
       movementTimeEstimated,
+      movementTimeOrderOnly,
       movementTimeBasis: movementTimeEstimated
         ? "Estimée : heure de l'ordre + temps de transit publiés par e-fiche."
-        : "Heure de l'ordre publiée par e-fiche.",
+        : movementTimeOrderOnly
+          ? `Transit non publié par e-fiche : l'heure montrée est l'heure de l'ordre à ${origin}, l'arrivée au quai reste à déterminer.`
+          : "Heure de l'ordre publiée par e-fiche.",
       draft: draftValue === null ? '—' : `${draftValue} m`,
       speed: speedKnots === null ? '—' : `${speedKnots} nds`,
       speedKnots,
@@ -911,6 +922,7 @@ export function updateSamples(previousState, vessels, observedAt, weather = null
     if (vessel.orderTime) sample.orderTime = vessel.orderTime;
     if (vessel.movementTime) sample.movementTime = vessel.movementTime;
     sample.movementTimeEstimated = vessel.movementTimeEstimated === true;
+    sample.movementTimeOrderOnly = vessel.movementTimeOrderOnly === true;
     if (isKnownStatus(vessel.pilotStatus)) sample.finalStatus = vessel.pilotStatus;
     else if (sample.finalStatus === undefined) sample.finalStatus = null;
     if (Number.isFinite(vessel.prospectCount)) sample.prospectCount = vessel.prospectCount;
