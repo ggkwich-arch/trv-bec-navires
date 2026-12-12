@@ -78,7 +78,7 @@ jobs:
         run: |
           git config user.name "e-fiche-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/vessels.json data/ais_verification.json
+          git add data/vessels.json data/ais_verification.json data/prospect_history.json
           git diff --cached --quiet || git commit -m "Auto-update e-fiche + vérification AIS"
           git pull --rebase origin main || true
           git push
