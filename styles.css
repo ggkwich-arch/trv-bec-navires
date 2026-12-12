@@ -29,7 +29,10 @@ html { font-size: 16px; }
 body {
   margin: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background: radial-gradient(circle at 50% 0%, #132544 0%, #070e1b 70%);
+  background:
+    linear-gradient(rgba(4, 10, 24, 0.72), rgba(4, 10, 24, 0.88)),
+    url('fond.jpg') center 30% / cover no-repeat fixed,
+    #070e1b;
   min-height: 100vh;
   color: var(--text);
   overflow-x: hidden;
