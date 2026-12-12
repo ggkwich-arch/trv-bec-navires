@@ -894,7 +894,10 @@ function parsePastedLine(line) {
 document.addEventListener('DOMContentLoaded', () => {
   try {
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      // updateViaCache 'none' : le navigateur revérifie sw.js sur le
+      // réseau au lieu de son cache HTTP, pour prendre une nouvelle
+      // version tout de suite (leçon du 2026-12-11).
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
     }
   } catch (e) { /* PWA facultative */ }
 
