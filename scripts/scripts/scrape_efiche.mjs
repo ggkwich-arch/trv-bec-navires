@@ -1,112 +1,143 @@
 // Scrape e-fiche — Pilotage Saint-Laurent (TRV & BEC).
 //
-// Principe : on lit la grille de https://efiche.live.pilotagestlaurent.gc.ca/
-// (Tidalis PortControl) en mappant les colonnes PAR LEUR EN-TÊTE (pas par
-// leur position), puis on nettoie chaque champ séparément.
-// ATTENTION : e-fiche n'utilise PAS un vrai <table> — c'est une grille
-// JavaScript avec des rôles ARIA (row / gridcell / columnheader), chargée
-// en ~10 s et virtualisée (seules les lignes visibles sont dans le DOM).
-// Le scraper attend donc des [role="gridcell"], défile jusqu'en bas pour
-// charger les ~113 entrées, puis lit les lignes par leurs rôles ARIA.
-// Un waitForSelector('table') ne trouve jamais rien ici (c'est ce qui a
-// fait échouer l'exécution #26 le 2026-11-24 au soir).
-//   - nom : juste le nom du navire (sans classe, sans statut, sans pilotes)
-//   - pilotClass : la classe (A, B1, B2, C1, C2, C0…) dans son propre champ
-//   - pilotStatus : le vrai statut (Sailing, Dispatched, Order confirmed…)
-//   - pilots : le nombre de pilotes, ou null si inconnu
-//   - draft : le tirant d'eau, depuis la colonne du tirant d'eau seulement
-//   - speed : une vitesse en nœuds SEULEMENT si la valeur est une vitesse.
-//     Une durée comme « 9h 32m » n'est JAMAIS une vitesse : elle va dans
-//     transitDuration. Sinon speed vaut null et l'appli affiche « — ».
-//   - movementTime : l'heure de mouvement telle que publiée par e-fiche
-//     (« 2026-11-24 18:20 » ou null si absente) — jamais devinée. C'est
-//     elle qui place la manœuvre dans la vue 48 h de l'appli.
-//   - movement : arrival, departure ou shift (déplacement entre postes,
-//     seulement quand e-fiche l'indique).
-//   - horizon : jusqu'où e-fiche publie vraiment (dernière heure publiée,
-//     couvre-t-elle 48 h ?) — l'appli l'affiche au lieu de prétendre
-//     couvrir 48 h quand les données s'arrêtent avant.
+// Structure vérifiée en direct le 2026-12-11 (Tidalis PortControl) :
+//   - 9 colonnes : Navire | Tirant d'eau | Heure de l'ordre | Pilotes |
+//     Vitesse | Temps de transit | Point de passage | Destination finale |
+//     Tug / Barge Info. Il n'y a NI colonne statut, NI colonne
+//     origine/destination.
+//   - Le statut et le nombre de pilotes sont dans la cellule Navire,
+//     avec le nom et des codes entre parenthèses.
+//   - La cellule « Heure de l'ordre » contient « YYYY-MM-DD HH:MM » puis
+//     la route du tronçon, « ORIGINE - DESTINATION » en codes nus
+//     (ex. QBCSTN - BEC5, TRV17 - QBCSTN). C'est CETTE route, et elle
+//     seule, qui décide si le tronçon touche un quai TRV/BEC et s'il
+//     s'agit d'une arrivée, d'un départ ou d'un déplacement.
+//     « Destination finale » est identique sur tous les tronçons d'un
+//     voyage : s'en servir pour classer était le bug qui produisait de
+//     faux départs. On la garde seulement comme métadonnée. De même,
+//     « Point de passage » n'est pas l'origine et ne sert jamais de route.
+//   - La grille est virtualisée : seulement ~12-14 lignes sont dans le
+//     DOM à la fois et le défilement REMPLACE les lignes. Lire le DOM une
+//     seule fois après avoir défilé jusqu'en bas ne donne donc que le
+//     dernier écran. Ici, on défile par pas plus petits qu'un écran et on
+//     récolte les lignes après CHAQUE pas, en dédupliquant.
+//   - Le pied de page annonce « Affichage N entrées ... » ; au chargement
+//     il affiche d'abord 0, donc on attend un compte non nul. Ce compte
+//     sert aussi de garde-fou de complétude (voir MIN_HARVEST_RATIO).
 //
-// Règles de prudence : retry, browser fermé dans un finally, et on n'écrase
-// jamais data/vessels.json avec un résultat anormalement vide (0 navire, ou
-// chute de plus de 75 % par rapport au fichier précédent).
+// Heures : l'heure de l'ordre est locale (America/Toronto) et n'est
+// jamais convertie ni décalée. Pour une arrivée avec un temps de transit
+// publié, movementTime = heure de l'ordre + transit, avec
+// movementTimeEstimated: true — c'est l'heure estimée de manœuvre que la
+// timeline doit montrer, et l'interface l'étiquette « estimée ».
+// Sans transit, ou pour un départ/déplacement, movementTime est l'heure
+// de l'ordre et movementTimeEstimated vaut false. L'addition se fait en
+// heure murale, sans fuseau : le seul cas limite est la nuit d'un
+// changement d'heure, où une arrivée estimée peut être décalée d'une
+// heure par rapport à l'écoulement réel.
+//
+// Prudence : retry, navigateur fermé dans un finally, et
+// data/vessels.json n'est jamais écrasé par une récolte manifestement
+// incomplète ou par zéro manœuvre. Il n'y a volontairement PLUS de
+// garde-fou « chute de 75 % par rapport au fichier précédent » sur le
+// nombre de manœuvres à quai : ce nombre est petit et varie vraiment
+// d'un jour à l'autre (une journée calme peut légitimement passer de 12
+// à 2 manœuvres), donc ce seuil bloquait de vraies données. Le vrai
+// contrôle de qualité est la complétude de la grille entière, comparée
+// au compte annoncé par e-fiche, avant le filtrage TRV/BEC.
 //
 // Usage : node scripts/scripts/scrape_efiche.mjs
 // Sortie : data/vessels.json
+//
+// Les fonctions de parsing sont exportées et Playwright n'est importé que
+// dans main() : un test de parsing isolé peut donc importer ce fichier
+// sans navigateur et sans réseau.
 
-import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const EFICHE_URL = 'https://efiche.live.pilotagestlaurent.gc.ca/';
 const OUT_FILE = path.join('data', 'vessels.json');
 const MAX_ATTEMPTS = 3;
 const RETRY_DELAY_MS = 10_000;
 
-const NON_COMM = ['TUG', 'REMORQUEUR', 'TAXI', 'PILOT', 'BARGE', 'GCC', 'CCGS'];
+// Seuil de complétude : lignes de données récoltées / entrées annoncées
+// au pied de page. 85 % laisse de la place aux en-têtes de groupe de
+// secteur (qui ne sont pas des lignes de données et dont on ne sait pas
+// s'ils sont inclus dans le compte annoncé) et à une entrée qui
+// apparaîtrait ou disparaîtrait pendant la lecture, tout en attrapant
+// les vrais échecs : défilement bloqué, conteneur mal identifié ou
+// grille lue à moitié donneraient un ratio très inférieur. Un échec ici
+// relance une tentative, puis fait échouer le robot sans écraser le JSON.
+const MIN_HARVEST_RATIO = 0.85;
 
-// Mots qui, dans une cellule de nom, font partie du statut — pas du nom.
-const STATUS_WORDS = [
-  'SAILING',
-  'ORDER CONFIRMED',
-  'ORDER CONFIRME',
-  'DISPATCHED',
-  'PROSPECT',
-  'ANCHORED',
-  'ANCRÉ',
-  'ANCRE',
-  'ARRIVED',
-  'ARRIVÉ',
-  'DEPARTED',
-  'DÉPART',
-  'EN TRANSIT',
-  'MOUILLAGE',
-  'DDS',
-  'PAF',
-];
+// Marqueurs de navires non commerciaux, cherchés dans le NOM seulement :
+// la colonne « Tug / Barge Info » d'un navire commercial peut très bien
+// mentionner un remorqueur, il ne faut surtout pas filtrer là-dessus.
+const NON_COMM = ['TUG', 'REMORQUEUR', 'TAXI', 'PILOT', 'GCC', 'CCGS'];
 
+const STATUS_RE =
+  /(SAILING|DISPATCHED|ORDER CONFIRMED|ORDER CONFIRME|PROSPECT|ANCHORED|ANCRÉ|ANCRE|ARRIVED|ARRIVÉ|DEPARTED|EN TRANSIT)\s*(\([^)]*\))?/i;
 const CLASS_RE = /\(([ABC]\d?)\)/i;
-const PILOTS_RE = /(\d+)\s*(?:PLT|PILOTE|PILOT)/i;
-// Une vitesse : un nombre suivi de nds / nœuds / kn.
-const SPEED_RE = /(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:NDS|NŒUDS?|NOEUDS?|KN)\b/i;
-// Une durée : « 9h 32m », « 6h 24m ».
+const PILOTS_RE = /(\d+)\s*(?:PLT|PILOTE|PILOT)\b/i;
 const DURATION_RE = /(\d{1,2})\s*h\s*(\d{1,2})\s*m/i;
-// Un déplacement entre postes (changement de quai, pas une arrivée ni un départ).
-const SHIFT_RE = /d[eé]placement|shift|shifting|changement de poste|berth shift|mouvement interne|repositionnement/i;
 const DATE_TIME_RE = /(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})/;
-const BERTH_RE = /\b(TRV\d+|BEC\d+)\b/i;
-const DRAFT_RE = /(\d{1,2}[.,]\d{1,2})\s*m?\b/;
+// Un quai, pas une station : TRV17 et BEC5 oui, TRVSTN et QBCSTN non.
+const BERTH_CODE_RE = /^(TRV|BEC)\d+$/;
+// Route du tronçon en codes nus : « QBCSTN - BEC5 », « QBC52 - TRVSTN ».
+const ROUTE_RE = /\b([A-Z]{2,}[A-Z0-9]*)\s*-\s*([A-Z]{2,}[A-Z0-9]*)\b/;
 
 function normaliseHeader(text) {
   return (text || '')
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9 ]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-// Associe chaque colonne à un rôle, d'après son en-tête.
-function mapColumns(headers) {
+// Associe chaque colonne à un rôle, d'après son en-tête exact d'abord.
+// Un en-tête = un seul rôle (le premier qui correspond), et les motifs
+// sont ordonnés du plus précis au plus général : « Pilotes » ne doit pas
+// être pris pour un statut, ni « Destination finale » pour une route.
+export function mapColumns(headers) {
   const map = {};
+  const exact = {
+    navire: 'name',
+    'tirant d eau': 'draft',
+    'heure de l ordre': 'order',
+    pilotes: 'pilotsColumn',
+    vitesse: 'speed',
+    'temps de transit': 'transit',
+    'point de passage': 'waypoint',
+    'destination finale': 'finalDestination',
+    'tug barge info': 'tugBarge',
+  };
   const matchers = [
-    ['name', /(navire|vessel|ship|bateau)/],
-    ['status', /(statut|status|pilote|pilot)/],
-    ['draft', /(tirant|draft)/],
-    ['speed', /(vitesse|speed|noeud|nds)/],
-    ['transit', /(transit)/],
-    ['berth', /(quai|berth|poste|port)/],
-    ['movement', /(mouvement|movement|direction|type)/],
-    ['time', /(heure|time|date|eta)/],
-    ['origin', /(origine|origin|provenance|depart)/],
-    ['waypoint', /(etape|waypoint|station|position)/],
+    ['finalDestination', /destination finale|final destination/],
+    ['waypoint', /point de passage|waypoint/],
+    ['tugBarge', /tug|barge/],
+    ['transit', /transit/],
+    ['draft', /tirant|draft/],
+    ['order', /heure de l ordre|order time/],
+    ['pilotsColumn', /^pilotes?$|^pilots?$/],
+    ['speed', /vitesse|speed/],
+    ['name', /navire|vessel|ship/],
   ];
   headers.forEach((header, index) => {
     const h = normaliseHeader(header);
     if (!h) return;
+    if (exact[h] && !(exact[h] in map)) {
+      map[exact[h]] = index;
+      return;
+    }
     for (const [role, re] of matchers) {
-      if (!(role in map) && re.test(h)) map[role] = index;
+      if (re.test(h)) {
+        if (!(role in map)) map[role] = index;
+        break;
+      }
     }
   });
   return map;
@@ -116,176 +147,178 @@ function slugify(text) {
   return (text || '')
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 40);
 }
 
-// Nettoie « PORT NARA (A) SAILING (DDS) : 1 PLT » -> « PORT NARA ».
-function cleanName(raw) {
+// « XIN YAO HUA * (FG) (L) (A) Prospect : 1 plt » -> « XIN YAO HUA ».
+// On coupe au statut, puis on retire codes entre parenthèses et ponctuation
+// parasite. Aucune heuristique sur la dernière lettre : un vrai nom peut
+// se terminer par une lettre ou un chiffre isolé.
+export function cleanName(raw) {
   let name = (raw || '').replace(/\s+/g, ' ').trim();
-  name = name.replace(CLASS_RE, ' ');
-  for (const word of STATUS_WORDS) {
-    name = name.replace(new RegExp(`\\b${word}\\b`, 'gi'), ' ');
-  }
-  name = name.replace(/:\s*\d+\s*(?:PLT|PILOTE|PILOT)\b/i, ' ');
-  name = name.replace(/\(\s*[^)]*\)/g, ' ');
+  const status = name.match(STATUS_RE);
+  if (status) name = name.slice(0, status.index);
+  name = name.replace(/:\s*\d+\s*(?:PLT|PILOTE|PILOT)\b.*$/i, ' ');
+  name = name.replace(/\([^)]*\)/g, ' ');
   name = name.replace(/[^A-Z0-9 '\-À-ÿ]/gi, ' ');
-  name = name.replace(/\s+/g, ' ').trim();
-  // Un nom ne se termine pas par une lettre ou un chiffre isolé tronqué.
-  name = name.replace(/\s+[A-Z0-9]$/, '');
-  return name.toUpperCase();
+  return name.replace(/\s+/g, ' ').trim().toUpperCase();
 }
 
-function extractClass(...cells) {
-  for (const cell of cells) {
-    const m = (cell || '').match(CLASS_RE);
-    if (m) return m[1].toUpperCase();
-  }
-  return null;
-}
-
-function extractPilots(...cells) {
-  for (const cell of cells) {
-    const m = (cell || '').match(PILOTS_RE);
-    if (m) return Number.parseInt(m[1], 10);
-  }
-  return null;
-}
-
-function cleanStatus(raw) {
-  let status = (raw || '').replace(/\s+/g, ' ').trim();
-  status = status.replace(CLASS_RE, ' ');
-  status = status.replace(/:\s*\d+\s*(?:PLT|PILOTE|PILOT)\b/i, ' ');
-  status = status.replace(/\s+/g, ' ').trim();
-  if (!status || /^\d{1,2}[.,]\d{1,2}\s*m?$/.test(status)) return null; // un tirant d'eau n'est pas un statut
-  return status;
-}
-
-// Statut pilote : dans la grille e-fiche, il est dans la cellule du nom
-// (« POLSTEAM KOPROWO (B2) : 1 plt — Sailing (DDS) »), pas dans une
-// colonne dédiée. On le récupère là quand la colonne statut est vide.
-function extractStatusFromName(raw) {
-  const m = (raw || '').match(
-    /(SAILING|DISPATCHED|ORDER CONFIRMED|ORDER CONFIRME|PROSPECT|ANCHORED|ANCRÉ|ANCRE|ARRIVED|ARRIVÉ|DEPARTED|DÉPART|EN TRANSIT)\s*(\([^)]*\))?/i
-  );
+export function extractStatus(raw) {
+  const m = (raw || '').match(STATUS_RE);
   return m ? m[0].replace(/\s+/g, ' ').trim() : null;
 }
 
-// Vitesse : seulement si la valeur est vraiment une vitesse en nœuds.
-function parseSpeed(cell) {
-  const text = (cell || '').trim();
-  if (!text) return { speed: null, speedKnots: null, transitDuration: null };
-  const speedMatch = text.match(SPEED_RE);
-  if (speedMatch) {
-    const knots = Number.parseFloat(speedMatch[1].replace(',', '.'));
-    return { speed: `${knots} nds`, speedKnots: knots, transitDuration: null };
-  }
-  // Nombre seul dans la colonne Vitesse : ce sont des nœuds (ex. « 12.5 » —
-  // la grille e-fiche n'écrit pas l'unité dans cette colonne).
-  const bareMatch = text.match(/^(\d{1,2}(?:[.,]\d{1,2})?)$/);
-  if (bareMatch) {
-    const knots = Number.parseFloat(bareMatch[1].replace(',', '.'));
-    return { speed: `${knots} nds`, speedKnots: knots, transitDuration: null };
-  }
-  // Une durée n'est jamais une vitesse : elle va dans transitDuration.
-  const durationMatch = text.match(DURATION_RE);
-  if (durationMatch) {
-    return {
-      speed: null,
-      speedKnots: null,
-      transitDuration: `${durationMatch[1]}h ${durationMatch[2].padStart(2, '0')}m`,
-    };
-  }
-  return { speed: null, speedKnots: null, transitDuration: null };
+// Nombre nu de colonne : « 7 », « 9.33 », « 13.5 », parfois vide.
+// Strict (toute la cellule), pour ne jamais ramasser un nombre parasite.
+function parseBareNumber(cell) {
+  const m = (cell || '').trim().match(/^(\d{1,2}(?:[.,]\d{1,3})?)\s*(?:m|nds|nœuds?|noeuds?|kn)?$/i);
+  return m ? Number.parseFloat(m[1].replace(',', '.')) : null;
 }
 
-function parseDraft(cell) {
-  const m = (cell || '').match(DRAFT_RE);
+export function parseTransit(cell) {
+  const m = (cell || '').match(DURATION_RE);
   if (!m) return null;
-  return `${Number.parseFloat(m[1].replace(',', '.'))} m`;
+  const hours = Number.parseInt(m[1], 10);
+  const minutes = Number.parseInt(m[2], 10);
+  return {
+    label: `${hours}h ${String(minutes).padStart(2, '0')}m`,
+    minutes: hours * 60 + minutes,
+  };
 }
 
-function parseRow(cells, columnMap) {
+// Cellule « Heure de l'ordre » : « 2026-12-12 06:00 QBCSTN - BEC5 »
+// (souvent sur deux lignes). La route est cherchée APRÈS la date, pour que
+// les traits d'union de la date ne puissent pas être pris pour la route.
+export function parseOrderCell(cell) {
+  const text = (cell || '').replace(/\s+/g, ' ').trim();
+  const time = text.match(DATE_TIME_RE);
+  const rest = time ? text.slice(time.index + time[0].length) : text;
+  const route = rest.match(ROUTE_RE);
+  return {
+    orderTime: time ? `${time[1]} ${time[2]}` : null,
+    origin: route ? route[1].toUpperCase() : null,
+    destination: route ? route[2].toUpperCase() : null,
+  };
+}
+
+// Arithmétique en heure murale : on passe par UTC uniquement comme
+// calculatrice de calendrier, sans jamais convertir l'heure locale.
+export function parseWallTime(str) {
+  const m = (str || '').match(DATE_TIME_RE);
+  if (!m) return null;
+  const [y, mo, d] = m[1].split('-').map(Number);
+  const [hh, mm] = m[2].split(':').map(Number);
+  return new Date(Date.UTC(y, mo - 1, d, hh, mm));
+}
+
+export function formatWallTime(date) {
+  const p = (n) => String(n).padStart(2, '0');
+  return (
+    `${date.getUTCFullYear()}-${p(date.getUTCMonth() + 1)}-${p(date.getUTCDate())} ` +
+    `${p(date.getUTCHours())}:${p(date.getUTCMinutes())}`
+  );
+}
+
+function addMinutesWall(str, minutes) {
+  const date = parseWallTime(str);
+  if (!date) return null;
+  return formatWallTime(new Date(date.getTime() + minutes * 60_000));
+}
+
+// Une ligne de la grille -> une manœuvre à quai, ou un rejet motivé.
+// Chaque tronçon est gardé séparément : un même navire peut produire une
+// arrivée et, plus tard, un départ.
+export function parseRow(cells, columnMap) {
   const get = (role) => (role in columnMap ? cells[columnMap[role]] || '' : '');
-  const rawText = cells.join(' | ');
+  const nameCell = get('name');
+  const name = cleanName(nameCell);
+  if (!name) return { vessel: null, reason: 'no-name' };
 
-  // Le code de poste identifie les lignes TRV / BEC.
-  const berthMatch = (get('berth') || rawText).match(BERTH_RE);
-  if (!berthMatch) return { vessel: null, reason: 'no-berth' };
-  const berthCode = berthMatch[1].toUpperCase();
-  const isBec = berthCode.startsWith('BEC');
+  const { orderTime, origin, destination } = parseOrderCell(get('order'));
+  if (!origin || !destination) return { vessel: null, reason: 'no-route' };
 
-  if (NON_COMM.some((keyword) => rawText.toUpperCase().includes(keyword))) {
+  const originIsBerth = BERTH_CODE_RE.test(origin);
+  const destinationIsBerth = BERTH_CODE_RE.test(destination);
+  // Seuls les tronçons qui touchent un quai TRV\d+ / BEC\d+ comptent.
+  // LESSTN - QBCSTN, QBCSTN - LESSTN, QBC52 - TRVSTN : dehors, même si
+  // leur « Destination finale » nomme un quai TRV/BEC.
+  if (!originIsBerth && !destinationIsBerth) return { vessel: null, reason: 'no-berth-leg' };
+
+  if (NON_COMM.some((keyword) => new RegExp(`\\b${keyword}\\b`).test(name))) {
     return { vessel: null, reason: 'non-commercial' };
   }
 
-  const name = cleanName(get('name') || cells[0] || '');
-  if (!name) return { vessel: null, reason: 'no-name' };
+  const movement =
+    originIsBerth && destinationIsBerth ? 'shift' : destinationIsBerth ? 'arrival' : 'departure';
+  // Quai affiché : celui de la manœuvre — destination pour une arrivée ou
+  // un déplacement, origine pour un départ.
+  const berthCode = movement === 'departure' ? origin : destination;
+  const isBec = berthCode.startsWith('BEC');
 
-  const pilotClass = extractClass(get('name'), get('status'), cells[0]);
-  const pilots = extractPilots(get('status'), get('name'), cells[0]);
-  const pilotStatus =
-    cleanStatus(get('status')) || extractStatusFromName(get('name') || cells[0]);
+  const classMatch = nameCell.match(CLASS_RE);
+  const pilotsMatch = nameCell.match(PILOTS_RE);
+  const pilotsColumn = (get('pilotsColumn') || '').trim();
+  const pilots = pilotsMatch
+    ? Number.parseInt(pilotsMatch[1], 10)
+    : /^\d+$/.test(pilotsColumn)
+      ? Number.parseInt(pilotsColumn, 10)
+      : null;
 
-  // Tirant d'eau : colonne dédiée si elle existe, sinon rien (pas de devinette).
-  const draft = parseDraft(get('draft'));
+  const draftValue = parseBareNumber(get('draft'));
+  const speedValue = parseBareNumber(get('speed'));
+  // Vitesse 0 dans e-fiche = inconnue, pas un navire à l'arrêt mesuré.
+  const speedKnots = speedValue && speedValue > 0 ? speedValue : null;
+  const transit = parseTransit(get('transit'));
 
-  // Vitesse : colonne dédiée si elle existe.
-  const { speed, speedKnots, transitDuration } = parseSpeed(get('speed'));
-  // Durée de transit : colonne dédiée « Temps de transit » si elle existe.
-  let transit = transitDuration;
-  if (!transit && 'transit' in columnMap) {
-    const durationMatch = (get('transit') || '').match(DURATION_RE);
-    if (durationMatch) {
-      transit = `${durationMatch[1]}h ${durationMatch[2].padStart(2, '0')}m`;
+  let movementTime = orderTime;
+  let movementTimeEstimated = false;
+  if (movement === 'arrival' && orderTime && transit) {
+    const estimated = addMinutesWall(orderTime, transit.minutes);
+    if (estimated) {
+      movementTime = estimated;
+      movementTimeEstimated = true;
     }
   }
-  // Si la colonne vitesse n'existe pas, une durée trouvée ailleurs reste une durée.
-  if (!transit && !('speed' in columnMap)) {
-    const durationMatch = rawText.match(DURATION_RE);
-    if (durationMatch) transit = `${durationMatch[1]}h ${durationMatch[2].padStart(2, '0')}m`;
-  }
-
-  const movementText = get('movement') || get('status') || rawText;
-  let movement = 'arrival';
-  if (SHIFT_RE.test(movementText)) movement = 'shift';
-  else if (/d[eé]part|departure|sailing/i.test(movementText)) movement = 'departure';
-  else if (/arriv[eé]e|arrival/i.test(movementText)) movement = 'arrival';
-  else if (new RegExp(`${berthCode}\\s*-`, 'i').test(rawText)) movement = 'departure';
-
-  const timeMatch = rawText.match(DATE_TIME_RE);
-  const orderTime = timeMatch ? `${timeMatch[1]} ${timeMatch[2]}` : null;
-  // Heure de mouvement telle que publiée par e-fiche, conservée telle quelle
-  // (null si absente) : c'est elle qui place la manœuvre dans les 48 h.
-  const movementTime = orderTime;
-  const timeLabel = timeMatch ? timeMatch[2] : '';
-
-  const origin = get('origin') || null;
-  const waypoint = get('waypoint') || null;
-
-  const id = `${slugify(name)}-${berthCode.toLowerCase()}`;
+  const timeLabel = movementTime ? movementTime.slice(11) : '';
+  const movementLabel =
+    movement === 'departure' ? '↑ Départ' : movement === 'shift' ? '↔ Déplacement' : '↓ Arrivée';
 
   return {
     vessel: {
-      id,
+      // Unique par navire + route + heure de l'ordre. La classe n'y est
+      // jamais : elle change d'un tronçon à l'autre.
+      id:
+        `${slugify(name)}-${origin.toLowerCase()}-${destination.toLowerCase()}-` +
+        (orderTime ? orderTime.replace(/[^0-9]/g, '') : 'sans-heure'),
       port: isBec ? 'BEC' : 'TRV',
       name,
-      pilotClass: pilotClass || '—',
-      pilotStatus: pilotStatus || '—',
+      pilotClass: classMatch ? classMatch[1].toUpperCase() : '—',
+      pilotStatus: extractStatus(nameCell) || '—',
       pilots,
       isCommercial: true,
       movement,
-      movementBadge: `${movement === 'departure' ? '↑ Départ' : movement === 'shift' ? '↔ Déplacement' : '↓ Arrivée'}${timeLabel ? ` ${timeLabel}` : ''}`,
+      movementBadge:
+        `${movementLabel}${timeLabel ? ` ${timeLabel}` : ''}` +
+        (movementTimeEstimated ? ' (estimée)' : ''),
       movementTime,
-      draft: draft || '—',
-      speed: speed || '—',
+      movementTimeEstimated,
+      movementTimeBasis: movementTimeEstimated
+        ? "Estimée : heure de l'ordre + temps de transit publiés par e-fiche."
+        : "Heure de l'ordre publiée par e-fiche.",
+      draft: draftValue === null ? '—' : `${draftValue} m`,
+      speed: speedKnots === null ? '—' : `${speedKnots} nds`,
       speedKnots,
-      transitDuration: transit || '—',
-      orderTime: orderTime || 'En cours',
+      transitDuration: transit ? transit.label : '—',
+      orderTime,
       origin,
-      waypoint,
+      destination,
+      // Métadonnées seulement : ni l'une ni l'autre ne classe le tronçon.
+      finalDestination: (get('finalDestination') || '').replace(/\s+/g, ' ').trim() || null,
+      waypoint: (get('waypoint') || '').replace(/\s+/g, ' ').trim() || null,
       berthCode,
       berthDesc: isBec ? 'Port de Bécancour' : 'Port de Trois-Rivières',
     },
@@ -293,188 +326,380 @@ function parseRow(cells, columnMap) {
   };
 }
 
+/* ---------- Lecture de la grille virtualisée ---------- */
+
+// En-têtes, en respectant aria-colindex quand la grille le fournit (les
+// colonnes aussi peuvent être virtualisées ; la position DOM seule ne
+// serait alors pas fiable).
+async function readHeaders(page) {
+  return page.evaluate(() => {
+    const headers = [];
+    Array.from(document.querySelectorAll('[role="columnheader"]')).forEach((el, i) => {
+      const colIndex = Number.parseInt(el.getAttribute('aria-colindex') || '', 10);
+      headers[Number.isInteger(colIndex) && colIndex > 0 ? colIndex - 1 : i] =
+        (el.innerText || '').trim();
+    });
+    return Array.from(headers, (h) => h || '');
+  });
+}
+
+// « Affichage 126 entrées à partir de ... » au pied de page.
+async function readAnnouncedCount(page) {
+  return page.evaluate(() => {
+    const m = (document.body.innerText || '').match(/Affichage\s+(\d+)\s+entr/i);
+    return m ? Number.parseInt(m[1], 10) : null;
+  });
+}
+
+// Lignes actuellement dans le DOM. Les lignes de groupe de secteur n'ont
+// qu'une cellule (ou aucune gridcell) : comptées à part, jamais parsées,
+// et on ne se fie pas à leur position dans le DOM.
+async function readVisibleRows(page) {
+  return page.evaluate(() => {
+    const data = [];
+    const groups = [];
+    for (const el of document.querySelectorAll('[role="row"]')) {
+      const cellEls = Array.from(el.querySelectorAll('[role="gridcell"]'));
+      if (cellEls.length < 2) {
+        const label = (el.innerText || '').replace(/\s+/g, ' ').trim();
+        if (label) groups.push(label);
+        continue;
+      }
+      const cells = [];
+      cellEls.forEach((c, i) => {
+        const colIndex = Number.parseInt(c.getAttribute('aria-colindex') || '', 10);
+        cells[Number.isInteger(colIndex) && colIndex > 0 ? colIndex - 1 : i] =
+          (c.innerText || '').trim();
+      });
+      const filled = Array.from(cells, (c) => c || '');
+      if (filled.some(Boolean)) data.push(filled);
+    }
+    return { data, groups };
+  });
+}
+
+// Le vrai conteneur qui défile : l'ancêtre le plus proche d'une ligne de
+// données dont le contenu dépasse la hauteur visible. On part d'une ligne
+// de données (pas de l'en-tête, souvent dans un conteneur séparé) et on
+// remonte ; à défaut, l'élément de défilement du document. L'élément est
+// gardé dans la page pour les pas suivants.
+async function findScroller(page) {
+  return page.evaluate(() => {
+    const row = Array.from(document.querySelectorAll('[role="row"]')).find(
+      (el) => el.querySelectorAll('[role="gridcell"]').length >= 2
+    );
+    let el = row ? row.parentElement : null;
+    const candidates = [];
+    while (el && el !== document.body) {
+      if (el.scrollHeight > el.clientHeight + 20 && el.clientHeight > 0) candidates.push(el);
+      el = el.parentElement;
+    }
+    // Préférer un conteneur qui défile vraiment (overflow auto/scroll) à
+    // un simple ancêtre dont le contenu dépasse sans défiler.
+    let scroller =
+      candidates.find((c) => ['auto', 'scroll'].includes(getComputedStyle(c).overflowY)) ||
+      candidates[0] ||
+      null;
+    if (!scroller) {
+      const doc = document.scrollingElement;
+      if (doc && doc.scrollHeight > doc.clientHeight + 20) scroller = doc;
+    }
+    window.__eficheScroller = scroller || null;
+    if (!scroller) return null;
+    return {
+      tag: scroller.tagName,
+      className: String(scroller.className || '').slice(0, 120),
+      clientHeight: scroller.clientHeight,
+      scrollHeight: scroller.scrollHeight,
+      scrollTop: scroller.scrollTop,
+    };
+  });
+}
+
+async function scrollerMetrics(page) {
+  return page.evaluate(() => {
+    const el = window.__eficheScroller;
+    if (!el) return null;
+    const rect = el.getBoundingClientRect();
+    return {
+      clientHeight: el.clientHeight,
+      scrollHeight: el.scrollHeight,
+      scrollTop: el.scrollTop,
+      centerX: rect.left + rect.width / 2,
+      centerY: rect.top + rect.height / 2,
+    };
+  });
+}
+
+async function scrollTo(page, top) {
+  await page.evaluate((target) => {
+    const el = window.__eficheScroller;
+    if (!el) return;
+    el.scrollTop = target;
+    el.dispatchEvent(new Event('scroll', { bubbles: true }));
+  }, top);
+}
+
 async function scrapeOnce(browser) {
-  const page = await browser.newPage();
+  // Grande fenêtre : les 9 colonnes doivent tenir en largeur, sinon la
+  // virtualisation horizontale cacherait des cellules.
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1200 } });
   try {
     await page.goto(EFICHE_URL, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-    // On attend les cellules de la grille ARIA, pas un <table> (il n'y en
-    // a pas sur cette page). La grille met ~10 s à se remplir (« Chargement... »
-    // puis « Affichage 113 entrées »).
+    // Chargement initial : spinner, puis « Affichage 0 entrées », puis la
+    // grille se remplit. On attend donc un compte annoncé NON NUL et des
+    // lignes de données, pas seulement la première cellule venue.
     await page.waitForFunction(
-      () => document.querySelectorAll('[role="row"] [role="gridcell"]').length > 0,
-      { timeout: 60_000 }
+      () => {
+        const m = (document.body.innerText || '').match(/Affichage\s+(\d+)\s+entr/i);
+        const announced = m ? Number.parseInt(m[1], 10) : 0;
+        const dataRows = Array.from(document.querySelectorAll('[role="row"]')).filter(
+          (el) => el.querySelectorAll('[role="gridcell"]').length >= 2
+        );
+        return announced > 0 && dataRows.length > 0;
+      },
+      null,
+      { timeout: 90_000 }
     );
 
-    // La grille est virtualisée : seules les lignes visibles sont dans le
-    // DOM. On défile jusqu'en bas jusqu'à ce que le nombre de cellules
-    // n'augmente plus, sinon on ne lit qu'un sous-ensemble des navires.
-    for (let i = 0; i < 12; i++) {
-      const before = await page.evaluate(
-        () => document.querySelectorAll('[role="row"] [role="gridcell"]').length
+    const headers = await readHeaders(page);
+    const columnMap = mapColumns(headers);
+    console.log('En-têtes lus :', JSON.stringify(headers));
+    console.log('Colonnes reconnues :', JSON.stringify(columnMap));
+    if (!('name' in columnMap) || !('order' in columnMap)) {
+      throw new Error(
+        `colonnes essentielles introuvables (Navire / Heure de l'ordre) : ${JSON.stringify(headers)}`
       );
-      await page.evaluate(() => {
-        const grid = document.querySelector('[role="grid"], [role="treegrid"]');
-        const target = grid || document.scrollingElement || document.body;
-        target.scrollTop = target.scrollHeight;
-        window.scrollTo(0, document.body.scrollHeight);
-      });
-      await page.waitForTimeout(1500);
-      const after = await page.evaluate(
-        () => document.querySelectorAll('[role="row"] [role="gridcell"]').length
-      );
-      if (after <= before) break;
     }
-    await page.evaluate(() => window.scrollTo(0, 0));
+    const announcedStart = await readAnnouncedCount(page);
 
-    return await page.evaluate(() => {
-      const headers = Array.from(document.querySelectorAll('[role="columnheader"]')).map(
-        (el) => (el.innerText || '').trim()
+    // Récolte dédupliquée sur (nom nettoyé + cellule heure/route), donc
+    // nom + heure + route ; repli sur le contenu complet si la cellule
+    // d'ordre est vide. Le statut est hors clé : il peut changer pendant
+    // la lecture sans créer un doublon.
+    const harvested = new Map();
+    const groupLabels = new Set();
+    const harvest = async () => {
+      const { data, groups } = await readVisibleRows(page);
+      for (const label of groups) groupLabels.add(label);
+      for (const cells of data) {
+        const orderCell = (cells[columnMap.order] || '').replace(/\s+/g, ' ').trim();
+        const key = orderCell
+          ? `${cleanName(cells[columnMap.name] || '')}\u001f${orderCell}`
+          : cells.join('\u001f');
+        if (!harvested.has(key)) harvested.set(key, cells);
+      }
+      return data.length;
+    };
+
+    await harvest();
+    const scroller = await findScroller(page);
+    console.log('Conteneur de défilement :', JSON.stringify(scroller));
+
+    if (scroller) {
+      // Pas de la moitié d'un écran : chaque ligne est vue au moins deux
+      // fois, aucune ne peut être sautée entre deux écrans.
+      const step = Math.max(150, Math.floor(scroller.clientHeight / 2));
+      let stuck = false;
+      for (let i = 0; i < 400 && !stuck; i++) {
+        const before = await scrollerMetrics(page);
+        if (!before) break;
+        if (before.scrollTop + before.clientHeight >= before.scrollHeight - 2) break;
+        await scrollTo(page, Math.min(before.scrollHeight, before.scrollTop + step));
+        await page.waitForTimeout(500);
+        await harvest();
+        const after = await scrollerMetrics(page);
+        if (after && after.scrollTop <= before.scrollTop + 1) {
+          // scrollTop refusé (certaines grilles n'écoutent que la molette) :
+          // un vrai coup de molette au centre du conteneur, puis on
+          // vérifie. Toujours bloqué = on arrête et le contrôle de
+          // complétude décidera, plutôt que boucler pour rien.
+          await page.mouse.move(after.centerX, after.centerY);
+          await page.mouse.wheel(0, step);
+          await page.waitForTimeout(500);
+          await harvest();
+          const retried = await scrollerMetrics(page);
+          if (!retried || retried.scrollTop <= before.scrollTop + 1) stuck = true;
+        }
+      }
+      // Dernier écran, explicitement.
+      const end = await scrollerMetrics(page);
+      if (end) {
+        await scrollTo(page, end.scrollHeight);
+        await page.waitForTimeout(500);
+        await harvest();
+      }
+      if (stuck) console.warn('Avertissement : le défilement semble bloqué avant le bas de la grille.');
+    }
+
+    const announcedEnd = await readAnnouncedCount(page);
+    const announced = announcedEnd || announcedStart;
+    const rows = [...harvested.values()];
+    console.log(
+      `Récolte : ${rows.length} lignes de données uniques, ${groupLabels.size} en-têtes de groupe vus, ` +
+        `compte annoncé ${announced} (début ${announcedStart}, fin ${announcedEnd})` +
+        (announced ? ` — ratio ${(rows.length / announced).toFixed(3)}` : '')
+    );
+    if (!announced) {
+      throw new Error('compte annoncé introuvable au pied de page : complétude invérifiable');
+    }
+    if (rows.length < announced * MIN_HARVEST_RATIO) {
+      throw new Error(
+        `récolte manifestement incomplète : ${rows.length} lignes pour ${announced} entrées annoncées ` +
+          `(seuil ${MIN_HARVEST_RATIO})`
       );
-      // Lignes de données : celles qui ont des cellules (les lignes de
-      // groupe de secteur n'ont qu'une seule cellule et sont écartées).
-      const rows = Array.from(document.querySelectorAll('[role="row"]'))
-        .map((el) =>
-          Array.from(el.querySelectorAll('[role="gridcell"]')).map((c) =>
-            (c.innerText || '').trim()
-          )
-        )
-        .filter((cells) => cells.length >= 2 && cells.some(Boolean));
-      return { headers, rows };
-    });
+    }
+    return { headers, columnMap, rows, announced };
   } finally {
     await page.close().catch(() => {});
   }
 }
 
-function readPreviousCount() {
-  try {
-    const previous = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
-    return Array.isArray(previous.vessels) ? previous.vessels.length : 0;
-  } catch {
-    return 0;
-  }
+// Heure murale actuelle à Toronto, comme Date « calculatrice » (UTC),
+// pour la comparer aux heures murales publiées sans décalage de fuseau.
+function torontoWallNow() {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Toronto',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date());
+  const get = (type) => Number(parts.find((p) => p.type === type).value);
+  return new Date(Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute')));
 }
 
-const browser = await chromium.launch();
-let scraped = null;
-let lastError = null;
-try {
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    try {
-      scraped = await scrapeOnce(browser);
-      if (scraped.rows.length) break;
-      lastError = new Error(`tentative ${attempt} : aucun tableau lu`);
-    } catch (error) {
-      lastError = error;
-      console.error(`Tentative ${attempt}/${MAX_ATTEMPTS} échouée :`, error.message);
-    }
-    if (attempt < MAX_ATTEMPTS) await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
-  }
-} finally {
-  // Le navigateur est TOUJOURS fermé, même en cas d'erreur.
-  await browser.close().catch(() => {});
-}
-
-if (!scraped || !scraped.rows.length) {
-  console.error('Échec du scrape après', MAX_ATTEMPTS, 'tentatives :', lastError?.message);
-  console.error('data/vessels.json est conservé tel quel (anciennes données).');
-  process.exit(1);
-}
-
-const columnMap = mapColumns(scraped.headers);
-if (Object.keys(columnMap).length === 0) {
-  console.warn('Avertissement : aucun en-tête de colonne reconnu, parsing en mode dégradé.');
-}
-console.log('Colonnes reconnues :', JSON.stringify(columnMap));
-
-const seen = new Set();
-const vessels = [];
-const rejected = { 'non-commercial': 0, 'no-berth': 0, 'no-name': 0, duplicate: 0 };
-
-for (const cells of scraped.rows) {
-  const { vessel, reason } = parseRow(cells, columnMap);
-  if (!vessel) {
-    if (reason in rejected) rejected[reason] += 1;
-    continue;
-  }
-  if (seen.has(vessel.id)) {
-    rejected.duplicate += 1;
-    continue;
-  }
-  seen.add(vessel.id);
-  vessels.push(vessel);
-}
-
-// Tri par heure de mouvement vérifiée (la plus proche d'abord).
-vessels.sort((a, b) => String(a.orderTime).localeCompare(String(b.orderTime)));
-
-console.log('Navires détectés :', vessels.length);
-console.log('Rejetés :', JSON.stringify(rejected));
-console.log('Déplacements entre postes :', vessels.filter((v) => v.movement === 'shift').length);
-
-// Horizon : jusqu'où e-fiche publie-t-elle vraiment à l'avance ?
-// Les heures e-fiche sont locales (America/Toronto) et le robot tourne en
-// UTC : on compare en « heure murale » de Toronto des deux côtés, sans
-// inventer de fuseau ni décaler les heures publiées.
-function parseWallTime(str) {
-  const m = (str || '').match(DATE_TIME_RE);
-  if (!m) return null;
-  const [y, mo, d] = m[1].split('-').map(Number);
-  const [hh, mm] = m[2].split(':').map(Number);
-  return new Date(y, mo - 1, d, hh, mm);
-}
-const movementTimes = vessels.map((v) => v.movementTime).filter(Boolean).sort();
-const latestMovementTime = movementTimes.length ? movementTimes[movementTimes.length - 1] : null;
-const latestDate = latestMovementTime ? parseWallTime(latestMovementTime) : null;
-const torontoNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Toronto' }));
-const windowEnd = new Date(torontoNow.getTime() + 48 * 3600 * 1000);
-const covers48h = latestDate ? latestDate.getTime() >= windowEnd.getTime() : false;
-const horizon = {
-  windowHours: 48,
-  latestMovementTime,
-  latestMovementLabel: latestDate
-    ? `${latestDate.toLocaleDateString('fr-CA', { weekday: 'short', day: 'numeric', month: 'short' })} • ${String(latestDate.getHours()).padStart(2, '0')}:${String(latestDate.getMinutes()).padStart(2, '0')}`
-    : null,
-  covers48h,
-  note: covers48h
-    ? 'e-fiche publie au moins 48 h à l’avance.'
-    : 'e-fiche ne publie pas 48 h à l’avance : la vue Manœuvres ne couvre que jusqu’à la dernière heure publiée.',
-};
-console.log('Horizon e-fiche :', JSON.stringify(horizon));
-
-const previousCount = readPreviousCount();
-if (vessels.length === 0) {
-  console.error('0 navire détecté : data/vessels.json est conservé, rien n’est écrasé.');
-  process.exit(1);
-}
-if (previousCount >= 8 && vessels.length < previousCount * 0.25) {
-  console.error(
-    `Résultat anormalement faible (${vessels.length} navires contre ${previousCount} précédemment) : ` +
-      'data/vessels.json est conservé, rien n’est écrasé.'
+function wallLabel(str) {
+  const date = parseWallTime(str);
+  if (!date) return null;
+  return (
+    `${date.toLocaleDateString('fr-CA', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })}` +
+    ` • ${str.slice(11)}`
   );
-  process.exit(1);
 }
 
-const now = new Date().toLocaleTimeString('fr-CA', {
-  timeZone: 'America/Toronto',
-  hour: '2-digit',
-  minute: '2-digit',
-});
-fs.mkdirSync('data', { recursive: true });
-fs.writeFileSync(
-  OUT_FILE,
-  JSON.stringify(
-    {
-      updatedAt: new Date().toISOString(),
-      updatedLabel: `Auto • ${now}`,
-      source: 'e-fiche — Pilotage Saint-Laurent (APL)',
-      sourceUrl: EFICHE_URL,
-      count: vessels.length,
-      horizon,
-      vessels,
-    },
-    null,
-    2
-  )
-);
-console.log(`Écrit ${vessels.length} navires dans ${OUT_FILE}`);
+async function main() {
+  const { chromium } = await import('playwright');
+  const browser = await chromium.launch();
+  let scraped = null;
+  let lastError = null;
+  try {
+    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+      try {
+        scraped = await scrapeOnce(browser);
+        break;
+      } catch (error) {
+        lastError = error;
+        console.error(`Tentative ${attempt}/${MAX_ATTEMPTS} échouée :`, error.message);
+      }
+      if (attempt < MAX_ATTEMPTS) await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
+    }
+  } finally {
+    // Le navigateur est TOUJOURS fermé, même en cas d'erreur.
+    await browser.close().catch(() => {});
+  }
+
+  if (!scraped) {
+    console.error('Échec du scrape après', MAX_ATTEMPTS, 'tentatives :', lastError?.message);
+    console.error('data/vessels.json est conservé tel quel (anciennes données).');
+    process.exit(1);
+  }
+
+  const seen = new Set();
+  const vessels = [];
+  const rejected = { 'no-name': 0, 'no-route': 0, 'no-berth-leg': 0, 'non-commercial': 0, duplicate: 0 };
+  for (const cells of scraped.rows) {
+    const { vessel, reason } = parseRow(cells, scraped.columnMap);
+    if (!vessel) {
+      if (reason in rejected) rejected[reason] += 1;
+      continue;
+    }
+    if (seen.has(vessel.id)) {
+      rejected.duplicate += 1;
+      continue;
+    }
+    seen.add(vessel.id);
+    vessels.push(vessel);
+  }
+  vessels.sort((a, b) =>
+    String(a.movementTime || a.orderTime || '9999').localeCompare(
+      String(b.movementTime || b.orderTime || '9999')
+    )
+  );
+
+  console.log(
+    `Manœuvres à quai TRV/BEC : ${vessels.length} ` +
+      `(${vessels.filter((v) => v.movement === 'arrival').length} arrivées, ` +
+      `${vessels.filter((v) => v.movement === 'departure').length} départs, ` +
+      `${vessels.filter((v) => v.movement === 'shift').length} déplacements) ` +
+      `sur ${scraped.rows.length} lignes récoltées / ${scraped.announced} annoncées`
+  );
+  console.log('Rejetées :', JSON.stringify(rejected));
+
+  if (vessels.length === 0) {
+    console.error(
+      '0 manœuvre à quai malgré une grille complète : résultat anormal, ' +
+        'data/vessels.json est conservé, rien n’est écrasé.'
+    );
+    process.exit(1);
+  }
+
+  // Horizon, sur les mouvements gardés seulement. Deux heures distinctes,
+  // parce qu'elles ne disent pas la même chose : la dernière heure
+  // d'ORDRE est jusqu'où e-fiche publie ; une arrivée estimée
+  // (ordre + transit) peut tomber plus tard sans que e-fiche ait rien
+  // publié jusque-là.
+  const orderTimes = vessels.map((v) => v.orderTime).filter(Boolean).sort();
+  const movementTimes = vessels.map((v) => v.movementTime).filter(Boolean).sort();
+  const latestOrderTime = orderTimes.length ? orderTimes[orderTimes.length - 1] : null;
+  const latestMovementTime = movementTimes.length ? movementTimes[movementTimes.length - 1] : null;
+  const latestOrderDate = parseWallTime(latestOrderTime);
+  const windowEnd = new Date(torontoWallNow().getTime() + 48 * 3600 * 1000);
+  const covers48h = latestOrderDate ? latestOrderDate.getTime() >= windowEnd.getTime() : false;
+  const horizon = {
+    windowHours: 48,
+    latestOrderTime,
+    latestOrderLabel: wallLabel(latestOrderTime),
+    latestMovementTime,
+    latestMovementLabel: wallLabel(latestMovementTime),
+    covers48h,
+    note: latestOrderTime
+      ? `Dernier ordre TRV/BEC publié par e-fiche : ${wallLabel(latestOrderTime)} (heure de Trois-Rivières). ` +
+        'Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; ' +
+        (covers48h
+          ? 'les ordres publiés couvrent au moins 48 h.'
+          : 'les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter.')
+      : 'Aucune heure d’ordre TRV/BEC publiée par e-fiche pour le moment.',
+  };
+  console.log('Horizon e-fiche :', JSON.stringify(horizon));
+
+  const now = new Date().toLocaleTimeString('fr-CA', {
+    timeZone: 'America/Toronto',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+  fs.mkdirSync('data', { recursive: true });
+  fs.writeFileSync(
+    OUT_FILE,
+    JSON.stringify(
+      {
+        updatedAt: new Date().toISOString(),
+        updatedLabel: `Auto • ${now}`,
+        source: 'e-fiche — Pilotage Saint-Laurent (APL)',
+        sourceUrl: EFICHE_URL,
+        count: vessels.length,
+        // Preuve de complétude de cette lecture, pour les logs et le diagnostic.
+        harvest: { rows: scraped.rows.length, announced: scraped.announced },
+        horizon,
+        vessels,
+      },
+      null,
+      2
+    )
+  );
+  console.log(`Écrit ${vessels.length} manœuvres dans ${OUT_FILE}`);
+}
+
+// Exécuté seulement en ligne de commande ; un import (test de parsing)
+// ne lance ni navigateur ni réseau.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main();
+}
