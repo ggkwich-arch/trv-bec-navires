@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-12T15:32:07.976Z",
+  "lastRunAt": "2026-12-12T17:28:13.958Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -32,13 +32,14 @@
       "berthCode": "TRV17",
       "firstSeenAt": "2026-12-12T01:48:06.892Z",
       "lastSeenAt": "2026-12-12T15:32:07.976Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-12 06:00",
       "prospectCount": 0,
       "prospectSeeded": true,
-      "prospectEntries": []
+      "prospectEntries": [],
+      "missedSinceAt": "2026-12-12T17:28:13.958Z"
     },
     {
       "id": "federal-franklin-arrival-202612120600",
@@ -49,7 +50,7 @@
       "destination": "BEC5",
       "berthCode": "BEC5",
       "firstSeenAt": "2026-12-12T01:48:06.892Z",
-      "lastSeenAt": "2026-12-12T15:32:07.976Z",
+      "lastSeenAt": "2026-12-12T17:28:13.958Z",
       "present": true,
       "closed": false,
       "lastStatus": "Sailing (DDS)",
@@ -76,7 +77,7 @@
       "destination": "TRV9",
       "berthCode": "TRV9",
       "firstSeenAt": "2026-12-12T01:48:06.892Z",
-      "lastSeenAt": "2026-12-12T15:32:07.976Z",
+      "lastSeenAt": "2026-12-12T17:28:13.958Z",
       "present": true,
       "closed": false,
       "lastStatus": "Sailing (DDS)",
@@ -103,7 +104,7 @@
       "destination": "TRV19",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-12T01:48:06.892Z",
-      "lastSeenAt": "2026-12-12T15:32:07.976Z",
+      "lastSeenAt": "2026-12-12T17:28:13.958Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -130,11 +131,11 @@
       "destination": "TRV13",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-12T03:56:37.433Z",
-      "lastSeenAt": "2026-12-12T15:32:07.976Z",
+      "lastSeenAt": "2026-12-12T17:28:13.958Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-13 20:00",
+      "lastOrderTime": "2026-12-13 22:00",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
