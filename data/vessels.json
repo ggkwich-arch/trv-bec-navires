@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-12T02:27:54.566Z",
-  "updatedLabel": "Auto • 21 h 27",
+  "updatedAt": "2026-12-12T03:56:37.433Z",
+  "updatedLabel": "Auto • 22 h 56",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 5,
+  "count": 6,
   "harvest": {
-    "rows": 129,
-    "announced": 129
+    "rows": 130,
+    "announced": 130
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-13 08:05",
-    "latestOrderLabel": "dim. 13 déc. • 08:05",
-    "latestMovementTime": "2026-12-13 13:42",
-    "latestMovementLabel": "dim. 13 déc. • 13:42",
+    "latestOrderTime": "2026-12-13 20:00",
+    "latestOrderLabel": "dim. 13 déc. • 20:00",
+    "latestMovementTime": "2026-12-13 20:00",
+    "latestMovementLabel": "dim. 13 déc. • 20:00",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 13 déc. • 08:05 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 13 déc. • 20:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -77,27 +77,27 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "federal-franklin-qbcstn-bec5-202612120600",
+      "id": "federal-franklin-qbcstn-bec5-202612120610",
       "port": "BEC",
       "name": "FEDERAL FRANKLIN",
       "pilotClass": "B2",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Arrivée 10:33 (estimée)",
-      "movementTime": "2026-12-12 10:33",
+      "movementBadge": "↓ Arrivée 10:41 (estimée)",
+      "movementTime": "2026-12-12 10:41",
       "movementTimeEstimated": true,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
       "draft": "10.4 m",
       "speed": "13.5 nds",
       "speedKnots": 13.5,
-      "transitDuration": "4h 33m",
-      "orderTime": "2026-12-12 06:00",
+      "transitDuration": "4h 31m",
+      "orderTime": "2026-12-12 06:10",
       "origin": "QBCSTN",
       "destination": "BEC5",
       "finalDestination": "BEC5 - Bécancour Q/W5",
-      "waypoint": "MAN (Mouvement) 2026-12-11 12:55",
+      "waypoint": "IBL (Mouvement) 2026-12-11 22:35",
       "berthCode": "BEC5",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,
@@ -186,6 +186,44 @@
           "destination": "TRV19",
           "berthCode": "TRV19",
           "seeded": true
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
+      "id": "ginga-endurance-qbcstn-trv13-202612132000",
+      "port": "TRV",
+      "name": "GINGA ENDURANCE",
+      "pilotClass": "C0",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "arrival",
+      "movementBadge": "↓ Arrivée 20:00",
+      "movementTime": "2026-12-13 20:00",
+      "movementTimeEstimated": false,
+      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
+      "draft": "9.8 m",
+      "speed": "—",
+      "speedKnots": null,
+      "transitDuration": "—",
+      "orderTime": "2026-12-13 20:00",
+      "origin": "QBCSTN",
+      "destination": "TRV13",
+      "finalDestination": "TRV13 - T-R B13",
+      "waypoint": "CBT (Mouvement) 2026-12-11 21:00",
+      "berthCode": "TRV13",
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-12T03:56:37.433Z",
+          "orderTime": "2026-12-13 20:00",
+          "origin": "QBCSTN",
+          "destination": "TRV13",
+          "berthCode": "TRV13",
+          "seeded": false
         }
       ],
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"

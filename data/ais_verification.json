@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-12T02:30:54.682Z",
-  "checkedLabel": "Auto • 21 h 30",
+  "checkedAt": "2026-12-12T03:59:37.532Z",
+  "checkedLabel": "Auto • 22 h 59",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 55 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 54 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -47,22 +47,22 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 5,
+  "expectedCount": 6,
   "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 55,
+      "vesselsInArea": 54,
       "matched": 0,
       "bySource": {
-        "aishub": 35,
-        "aisstream": 20
+        "aisstream": 39,
+        "aishub": 15
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 22,
+      "messages": 16,
       "matched": 0,
       "error": null
     }
@@ -103,7 +103,7 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "federal-franklin-qbcstn-bec5-202612120600",
+      "id": "federal-franklin-qbcstn-bec5-202612120610",
       "name": "FEDERAL FRANKLIN",
       "mmsi": null,
       "confirmed": false,
@@ -139,6 +139,23 @@
     {
       "id": "vezhen-qbcstn-trv19-202612130805",
       "name": "VEZHEN",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "ginga-endurance-qbcstn-trv13-202612132000",
+      "name": "GINGA ENDURANCE",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
