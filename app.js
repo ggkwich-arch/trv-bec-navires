@@ -160,7 +160,7 @@ function verifyLinksHTML(v) {
 }
 
 // Badge AIS : vert « ✓ Confirmé AIS • il y a X min » quand le navire a été
-// vu par AISStream, gris « Non confirmé par AIS » sinon. Quand le fichier
+// vu par AIS, gris « Non confirmé par AIS » sinon. Quand le fichier
 // de vérification n'existe pas encore (ou n'a jamais tourné), on n'affiche
 // rien : on ne peut pas dire « non confirmé » pour une vérification qui
 // n'a jamais eu lieu. Jamais de position ni de vitesse AIS inventée.
@@ -222,6 +222,7 @@ function serializeAis() {
     statusReason: aisVerification.statusReason,
     checkedAt: aisVerification.checkedAt,
     checkedLabel: aisVerification.checkedLabel,
+    attributions: aisVerification.attributions || [],
     vessels: [...aisVerification.byId.values()],
   };
 }
@@ -233,6 +234,7 @@ function restoreAis(raw) {
     statusReason: raw.statusReason || '',
     checkedAt: raw.checkedAt || null,
     checkedLabel: raw.checkedLabel || '',
+    attributions: Array.isArray(raw.attributions) ? raw.attributions : [],
     byId: new Map(raw.vessels.map((e) => [e.id, e])),
   };
 }
@@ -607,13 +609,17 @@ function renderTimeline() {
     aisLine.hidden = true;
   } else if (aisVerification.status === 'ok') {
     aisLine.textContent =
-      `Vérification AIS (AISStream) : ${aisVerification.checkedLabel || 'récente'} — ` +
-      'les badges « Confirmé AIS » viennent du flux AIS en direct.';
+      `Vérification AIS : ${aisVerification.checkedLabel || 'récente'} — ` +
+      'les badges « Confirmé AIS » viennent du trafic AIS réel.' +
+      // Attribution exigée par les sources (AISHub, Open Waters…),
+      // telle que le robot l'a reçue de l'API.
+      (aisVerification.attributions?.length
+        ? ` Données AIS : ${aisVerification.attributions.join(' · ')}.`
+        : '');
     aisLine.hidden = false;
   } else if (aisVerification.status === 'not_configured') {
     aisLine.textContent =
-      'Vérification AIS non configurée : ajoute le secret AISSTREAM_API_KEY au dépôt ' +
-      'pour activer les badges « Confirmé AIS » (voir APPLIQUER.md). Les liens de vérification ci-dessous fonctionnent déjà.';
+      'Vérification AIS non configurée. Les liens de vérification ci-dessous fonctionnent déjà.';
     aisLine.hidden = false;
   } else {
     aisLine.textContent = `Vérification AIS indisponible : ${aisVerification.statusReason || 'raison inconnue'}`;
