@@ -500,6 +500,7 @@ function timelineBlockHTML(b) {
     </span>
     <span class="tl-block-row2">
       <span class="berth">${v.berthCode}</span>
+      ${v.pilotClass && v.pilotClass !== '—' ? `<span class="cls" title="Classe pilote">(${v.pilotClass})</span>` : ''}
       <span class="cd" data-time="${date.getTime()}">${relativeTimeLabel(date)}</span>
       <span class="mv">${isArr ? '↓ Arrivée' : v.movement === 'shift' ? '↔ Déplacement' : '↑ Départ'}${v.movementTimeEstimated ? ' estimée' : ''}</span>
     </span>
