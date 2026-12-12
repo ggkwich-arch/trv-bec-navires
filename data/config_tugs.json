@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "commentaire": [
+    "Configuration de la logique 1 ou 2 tugs — À REMPLIR AVEC GORDON.",
+    "Aucune règle métier n'est inventée ici : les règles et la géométrie des quais",
+    "viennent de l'expertise de Gordon, pas de l'app. Tant que c'est vide,",
+    "l'app ne prédit rien sans statistiques suffisantes (voir app.js).",
+    "",
+    "REGLES : chaque règle = { id, description, quand: {...}, tugs: 0|1|2 }.",
+    "Toutes les conditions présentes dans 'quand' doivent correspondre (ET).",
+    "Conditions possibles : classe (\"B2\" ou [\"B2\",\"C1\"]), quai (\"TRV9\" ou liste),",
+    "port (\"TRV\"|\"BEC\"), mouvement (\"arrival\"|\"departure\"|\"shift\"),",
+    "serre (true/false, lu dans la table des quais), rotation180 (true/false),",
+    "ventMinKmh (vent prévu à l'heure de manœuvre, échantillon robot).",
+    "Exemple (à ne pas activer sans Gordon) :",
+    "{ \"id\": \"exemple\", \"description\": \"...\", \"quand\": { \"classe\": \"C1\", \"serre\": true }, \"tugs\": 2 }",
+    "",
+    "QUAIS : par code de quai, champs null = pas encore dit par Gordon.",
+    "serre : espace de stationnement serré/mal placé. rotation180 : le navire",
+    "doit faire 180° pour changer de direction. exposition : texte libre",
+    "(ex. \"vent du nord-ouest de travers\"). Ajouter les quais au fil des visites."
+  ],
+  "regles": [],
+  "quais": {
+    "BEC4": {
+      "exposition": null,
+      "notes": "",
+      "rotation180": null,
+      "serre": null
+    },
+    "BEC5": {
+      "exposition": null,
+      "notes": "",
+      "rotation180": null,
+      "serre": null
+    },
+    "TRV10": {
+      "exposition": null,
+      "notes": "",
+      "rotation180": null,
+      "serre": null
+    },
+    "TRV13": {
+      "exposition": null,
+      "notes": "",
+      "rotation180": null,
+      "serre": null
+    },
+    "TRV17": {
+      "exposition": null,
+      "notes": "",
+      "rotation180": null,
+      "serre": null
+    },
+    "TRV19": {
+      "exposition": null,
+      "notes": "",
+      "rotation180": null,
+      "serre": null
+    },
+    "TRV20": {
+      "exposition": null,
+      "notes": "",
+      "rotation180": null,
+      "serre": null
+    },
+    "TRV9": {
+      "exposition": null,
+      "notes": "",
+      "rotation180": null,
+      "serre": null
+    }
+  }
+}
