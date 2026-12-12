@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-12T18:22:45.491Z",
-  "updatedLabel": "Auto • 13 h 22",
+  "updatedAt": "2026-12-12T19:44:22.641Z",
+  "updatedLabel": "Auto • 14 h 44",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
@@ -10,12 +10,12 @@
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-13 22:00",
-    "latestOrderLabel": "dim. 13 déc. • 22:00",
-    "latestMovementTime": "2026-12-14 03:47",
-    "latestMovementLabel": "lun. 14 déc. • 03:47",
+    "latestOrderTime": "2026-12-13 22:01",
+    "latestOrderLabel": "dim. 13 déc. • 22:01",
+    "latestMovementTime": "2026-12-14 03:49",
+    "latestMovementLabel": "lun. 14 déc. • 03:49",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 13 déc. • 22:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 13 déc. • 22:01 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -97,7 +97,7 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "ginga-endurance-qbcstn-trv13-202612132200",
+      "id": "ginga-endurance-qbcstn-trv13-202612132201",
       "port": "TRV",
       "name": "GINGA ENDURANCE",
       "pilotClass": "C0",
@@ -105,20 +105,20 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Arrivée 03:47 (estimée)",
-      "movementTime": "2026-12-14 03:47",
+      "movementBadge": "↓ Arrivée 03:49 (estimée)",
+      "movementTime": "2026-12-14 03:49",
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
       "draft": "9.8 m",
       "speed": "12.5 nds",
       "speedKnots": 12.5,
-      "transitDuration": "5h 47m",
-      "orderTime": "2026-12-13 22:00",
+      "transitDuration": "5h 48m",
+      "orderTime": "2026-12-13 22:01",
       "origin": "QBCSTN",
       "destination": "TRV13",
       "finalDestination": "TRV13 - T-R B13",
-      "waypoint": "Email (Mouvement) 2026-12-12 11:43",
+      "waypoint": "Email (Mouvement) 2026-12-12 14:01",
       "berthCode": "TRV13",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,
