@@ -179,6 +179,27 @@ d'après l'e-fiche du Pilotage Saint-Laurent (APL).
 - Un navire sans heure publiée dans e-fiche ne peut pas être placé dans la
   timeline : il est compté à part sous la timeline, jamais avec une heure devinée.
 
+## Logique 1 ou 2 tugs (phase 1)
+
+2 remorqueurs à Trois-Rivières : priorité 1 fait tous les navires qui ont
+besoin de remorquage, priorité 2 seulement ceux qui en ont besoin de 2.
+
+- **Échantillonnage** : le robot archive chaque manœuvre à quai dans
+  `data/echantillons.json` (classe, tirant, quai, route, heures, statut
+  final, entrées en Prospect, météo prévue à l'heure de manœuvre —
+  Open-Meteo, CC BY 4.0). Élagage à 12 mois, plafond 3000.
+- **Résultat réel** : Gordon étiquette 0/1/2 tugs dans le détail d'une
+  manœuvre. Pour l'instant, étiquettes **locales à son téléphone**
+  seulement (structure prête pour une future synchro).
+- **Prédiction honnête** : badge seulement avec une base réelle — règle
+  d'expert de `data/config_tugs.json` (vide au départ, aucune règle
+  inventée) ou statistiques sur ≥5 cas étiquetés semblables, résultat
+  dominant ≥50 %, toujours avec le nombre de cas. Sans base, aucun badge.
+- **Priorité du quart** : sélecteur Priorité 1 / 2 dans l'app ; les
+  manœuvres prédites pour cette priorité sont marquées ★.
+- **Table des quais** (serré / 180° / exposition) dans
+  `data/config_tugs.json`, champs `null` tant que Gordon ne les a pas dits.
+
 ## Appliquer cette version
 
 Voir `APPLIQUER.md` : copier les fichiers dans le dépôt, pousser sur `main`,

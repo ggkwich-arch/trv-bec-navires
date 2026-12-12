@@ -20,6 +20,10 @@ const CACHE_KEY = 'trv_bec_v6_data';
 const PREV_KEY = 'trv_bec_v6_manoeuvres_prev';
 const DIFF_KEY = 'trv_bec_v6_manoeuvres_diff';
 const ADJUST_KEY = 'trv_bec_ajustements_heure';
+const TUG_LABELS_KEY = 'trv_bec_etiquettes_tugs';
+const PRIORITY_KEY = 'trv_bec_priorite_quart';
+const SAMPLES_URL = './data/echantillons.json';
+const TUG_CONFIG_URL = './data/config_tugs.json';
 const STALE_MINUTES = 60;
 const REFRESH_MS = 5 * 60 * 1000;
 const HOUR_PX = 64; // hauteur d'une heure dans la timeline (4rem)
@@ -44,6 +48,10 @@ let activeView = 'timeline';
 let viewDate = startOfDay(new Date()); // jour affiché dans la timeline
 let selectedBlockId = null; // manœuvre dont le détail est ouvert
 let timeAdjustments = null; // ajustements manuels d'heure (localStorage, chargés à la demande)
+let tugLabels = null; // étiquettes 0/1/2 tugs posées par Gordon (localStorage)
+let tugConfig = null; // data/config_tugs.json : règles d'expert + table des quais
+let tugSamples = null; // data/echantillons.json : échantillons du robot
+let myPriority = null; // 1, 2 ou null (pas déclarée)
 
 const $ = (id) => document.getElementById(id);
 
@@ -352,6 +360,369 @@ function bindAdjustControls(container) {
       renderAll();
     });
   });
+}
+
+/* ---------- Logique 1 ou 2 tugs (phase 1) ----------
+ * Gordon : 2 remorqueurs à Trois-Rivières ; priorité 1 fait tous les
+ * navires qui ont besoin de remorquage, priorité 2 seulement ceux qui
+ * en ont besoin de 2. Facteurs : classe du navire, espace au quai
+ * (serré, mal placé, 180°), météo.
+ *
+ * Trois sources, par ordre de force :
+ * 1. Étiquette de Gordon : ce qui a VRAIMENT été utilisé (0/1/2 tugs),
+ *    posée dans le détail, stockée localement sur son téléphone —
+ *    limite honnête : les collègues ne la voient pas, et le robot ne la
+ *    reçoit pas. La structure (identité + date + instantané des
+ *    facteurs) est prête pour une future synchro sans tout refaire.
+ * 2. Règles d'expert de data/config_tugs.json — vide au départ : aucune
+ *    règle métier inventée, Gordon les dictera.
+ * 3. Statistiques sur les cas étiquetés (locaux + échantillons robot
+ *    dont le résultat serait connu un jour) : groupe le plus précis
+ *    avec au moins 5 cas, badge seulement si le résultat dominant
+ *    atteint 50 %, toujours avec le nombre de cas. Sans base : aucun
+ *    badge dans le bloc, et le détail dit honnêtement qu'on ne sait
+ *    pas encore — pas de « tugs ? » qui pollue la timeline.
+ *
+ * La table des quais (serré / 180° / exposition) vit aussi dans
+ * config_tugs.json, champs null tant que Gordon ne les a pas dits.
+ * La météo prévue à l'heure de manœuvre vient de l'échantillon robot
+ * (Open-Meteo) quand il existe pour cette manœuvre. */
+const TUG_MIN_CASES = 5;
+const TUG_MIN_PROB = 0.5;
+
+function tugLabelKey(v) {
+  return adjustmentKey(v);
+}
+
+function loadTugLabels() {
+  if (tugLabels) return tugLabels;
+  let parsed = {};
+  try {
+    parsed = JSON.parse(localStorage.getItem(TUG_LABELS_KEY) || '{}') || {};
+  } catch (e) { parsed = {}; }
+  const cutoff = Date.now() - 365 * 24 * 3600 * 1000;
+  tugLabels = {};
+  let pruned = false;
+  for (const [key, label] of Object.entries(parsed)) {
+    const valid = label && [0, 1, 2].includes(label.tugs) &&
+      /^\d{4}-\d{2}-\d{2}$/.test(label.date || '');
+    const when = valid ? new Date(`${label.date}T12:00:00`).getTime() : NaN;
+    if (!valid || Number.isNaN(when) || when < cutoff) { pruned = true; continue; }
+    tugLabels[key] = label;
+  }
+  if (pruned) saveTugLabels();
+  return tugLabels;
+}
+
+function saveTugLabels() {
+  try {
+    localStorage.setItem(TUG_LABELS_KEY, JSON.stringify(tugLabels || {}));
+  } catch (e) { /* stockage indisponible */ }
+}
+
+// L'étiquette posée sur CETTE manœuvre (même clé stable que
+// l'ajustement d'heure + même jour de manœuvre), ou null.
+function getTugLabel(v) {
+  const base = parseMovementDate(v);
+  if (!base) return null;
+  const label = loadTugLabels()[tugLabelKey(v)];
+  if (!label) return null;
+  const baseDay = `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(base.getDate()).padStart(2, '0')}`;
+  return label.date === baseDay ? label : null;
+}
+
+function loadPriority() {
+  if (myPriority !== null) return myPriority;
+  try {
+    const raw = localStorage.getItem(PRIORITY_KEY);
+    myPriority = raw === '1' ? 1 : raw === '2' ? 2 : 0; // 0 = pas déclarée
+  } catch (e) { myPriority = 0; }
+  return myPriority;
+}
+
+function setPriority(p) {
+  myPriority = p;
+  try {
+    if (p) localStorage.setItem(PRIORITY_KEY, String(p));
+    else localStorage.removeItem(PRIORITY_KEY);
+  } catch (e) { /* stockage indisponible */ }
+}
+
+// Échantillon robot correspondant à cette manœuvre (météo prévue),
+// apparié par nom + mouvement + route + jour de manœuvre.
+function sampleFor(v) {
+  if (!tugSamples || !Array.isArray(tugSamples.samples)) return null;
+  const base = parseMovementDate(v);
+  if (!base) return null;
+  const day = `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(base.getDate()).padStart(2, '0')}`;
+  return tugSamples.samples.find((s) =>
+    s.name === v.name && s.movement === v.movement &&
+    String(s.movementTime || '').startsWith(day) &&
+    ((s.origin && s.origin === v.origin) || (s.destination && s.destination === v.destination) ||
+     (s.berthCode && s.berthCode === v.berthCode))
+  ) || null;
+}
+
+function berthConfig(v) {
+  if (!tugConfig || !tugConfig.quais) return null;
+  return tugConfig.quais[v.berthCode] || null;
+}
+
+// Règle d'expert applicable, ou null. Toutes les conditions présentes
+// doivent correspondre ; une condition sur un fait inconnu (quai non
+// décrit, météo absente) ne correspond jamais.
+function matchTugRule(v) {
+  if (!tugConfig || !Array.isArray(tugConfig.regles)) return null;
+  const berth = berthConfig(v);
+  const sample = sampleFor(v);
+  const wind = sample && sample.weather ? sample.weather.windKmh : null;
+  const inList = (cond, value) => Array.isArray(cond) ? cond.includes(value) : cond === value;
+  for (const rule of tugConfig.regles) {
+    if (!rule || ![0, 1, 2].includes(rule.tugs) || !rule.quand) continue;
+    const q = rule.quand;
+    if (q.classe !== undefined && !inList(q.classe, v.pilotClass)) continue;
+    if (q.quai !== undefined && !inList(q.quai, v.berthCode)) continue;
+    if (q.port !== undefined && q.port !== v.port) continue;
+    if (q.mouvement !== undefined && q.mouvement !== v.movement) continue;
+    if (q.serre !== undefined && (!berth || berth.serre !== q.serre)) continue;
+    if (q.rotation180 !== undefined && (!berth || berth.rotation180 !== q.rotation180)) continue;
+    if (q.ventMinKmh !== undefined && (wind === null || wind < q.ventMinKmh)) continue;
+    return rule;
+  }
+  return null;
+}
+
+// Cas étiquetés connus : étiquettes locales de Gordon + échantillons
+// robot dont le résultat serait connu (tugs non null, future synchro).
+// Dédupliqués par identité + date pour ne pas compter deux fois la
+// même manœuvre si les deux sources la connaissent un jour.
+function labelledCases() {
+  const byKey = new Map();
+  for (const [key, label] of Object.entries(loadTugLabels())) {
+    byKey.set(`${key}|${label.date}`, {
+      name: label.name, movement: label.movement, berthCode: label.berthCode,
+      pilotClass: label.pilotClass, tugs: label.tugs, date: label.date,
+    });
+  }
+  if (tugSamples && Array.isArray(tugSamples.samples)) {
+    for (const s of tugSamples.samples) {
+      if (![0, 1, 2].includes(s.tugs)) continue;
+      const date = String(s.movementTime || '').slice(0, 10);
+      const route = s.origin || s.destination
+        ? `${s.origin || '?'}->${s.destination || s.berthCode || '?'}`
+        : (s.berthCode || '?');
+      const key = `${s.name}|${s.movement}|${route}|${date}`;
+      if (!byKey.has(key)) {
+        byKey.set(key, {
+          name: s.name, movement: s.movement, berthCode: s.berthCode,
+          pilotClass: s.pilotClass, tugs: s.tugs, date,
+        });
+      }
+    }
+  }
+  return [...byKey.values()];
+}
+
+// Prédiction honnête pour une manœuvre :
+// { kind: 'label'|'rule'|'stats', tugs, prob, n, base } ou null.
+function tugPrediction(v) {
+  const label = getTugLabel(v);
+  if (label) return { kind: 'label', tugs: label.tugs, prob: 1, n: 1, base: 'ton étiquette' };
+
+  const rule = matchTugRule(v);
+  if (rule) {
+    return { kind: 'rule', tugs: rule.tugs, prob: 1, n: null,
+      base: rule.description || `règle ${rule.id || 'd’expert'}` };
+  }
+
+  // Statistiques : groupe le plus précis avec assez de cas. La
+  // manœuvre elle-même n'est pas dans les cas (pas d'étiquette, sinon
+  // on serait sorti plus haut).
+  const cases = labelledCases();
+  if (cases.length < TUG_MIN_CASES) return null;
+  const movementLabel = v.movement === 'arrival' ? 'arrivées'
+    : v.movement === 'departure' ? 'départs' : 'déplacements';
+  const groups = [
+    { test: (c) => c.pilotClass === v.pilotClass && c.berthCode === v.berthCode && c.movement === v.movement,
+      base: `classe ${v.pilotClass}, ${v.berthCode}, ${movementLabel}` },
+    { test: (c) => c.pilotClass === v.pilotClass && c.movement === v.movement,
+      base: `classe ${v.pilotClass}, ${movementLabel}` },
+    { test: (c) => c.berthCode === v.berthCode && c.movement === v.movement,
+      base: `${v.berthCode}, ${movementLabel}` },
+    { test: (c) => c.pilotClass === v.pilotClass,
+      base: `classe ${v.pilotClass}` },
+    { test: (c) => c.movement === v.movement,
+      base: movementLabel },
+  ];
+  for (const group of groups) {
+    const matched = cases.filter(group.test);
+    if (matched.length < TUG_MIN_CASES) continue;
+    const counts = [0, 0, 0];
+    matched.forEach((c) => { counts[c.tugs] += 1; });
+    const tugs = counts.indexOf(Math.max(...counts));
+    const prob = counts[tugs] / matched.length;
+    if (prob < TUG_MIN_PROB) return null; // trop partagé : on ne crie pas un chiffre
+    return { kind: 'stats', tugs, prob, n: matched.length, base: group.base,
+      counts, pTowing: (counts[1] + counts[2]) / matched.length };
+  }
+  return null;
+}
+
+function tugWord(n) {
+  return n === 0 ? '0 tug' : n === 1 ? '1 tug' : '2 tugs';
+}
+
+// Badge du bloc timeline : seulement avec une base réelle.
+function tugBadgeHTML(v) {
+  const pred = tugPrediction(v);
+  if (!pred) return '';
+  if (pred.kind === 'label') {
+    return `<span class="tl-flag tugs labelled" title="Résultat réel noté par toi">${tugWord(pred.tugs)} ✓</span>`;
+  }
+  if (pred.kind === 'rule') {
+    return `<span class="tl-flag tugs" title="Règle d’expert : ${pred.base}">${tugWord(pred.tugs)} (règle)</span>`;
+  }
+  const pct = Math.round(pred.prob * 100);
+  return `<span class="tl-flag tugs" title="Basé sur ${pred.n} cas étiquetés (${pred.base})">${tugWord(pred.tugs)} ~${pct} % · ${pred.n} cas</span>`;
+}
+
+// « Pour toi » selon la priorité déclarée : priorité 2 = seulement les
+// 2-tugs ; priorité 1 = tout ce qui a du remorquage. Sans prédiction,
+// jamais de mise en évidence devinée.
+function isMineByPriority(v) {
+  const priority = loadPriority();
+  if (!priority) return false;
+  const pred = tugPrediction(v);
+  if (!pred) return false;
+  if (priority === 2) {
+    return pred.kind === 'stats' ? pred.tugs === 2 : pred.tugs === 2;
+  }
+  // Priorité 1 : remorquage probable (≥1 tug).
+  if (pred.kind === 'stats') return pred.pTowing >= TUG_MIN_PROB;
+  return pred.tugs >= 1;
+}
+
+function tugDetailHTML(v) {
+  const pred = tugPrediction(v);
+  const label = getTugLabel(v);
+  const berth = berthConfig(v);
+  const sample = sampleFor(v);
+  const facts = [];
+  if (berth) {
+    if (berth.serre === true) facts.push('quai serré');
+    if (berth.serre === false) facts.push('quai dégagé');
+    if (berth.rotation180 === true) facts.push('180° requis');
+    if (berth.exposition) facts.push(berth.exposition);
+  }
+  if (sample && sample.weather) {
+    const w = sample.weather;
+    facts.push(`vent prévu ${Math.round(w.windKmh)} km/h` +
+      (w.gustKmh ? `, rafales ${Math.round(w.gustKmh)}` : '') +
+      (w.windDirDeg !== null && w.windDirDeg !== undefined ? ` du ${Math.round(w.windDirDeg)}°` : ''));
+  }
+  let head;
+  if (label) {
+    head = `<strong>Tugs : ${tugWord(label.tugs)} — résultat réel noté par toi.</strong>`;
+  } else if (pred && pred.kind === 'rule') {
+    head = `<strong>Tugs : ${tugWord(pred.tugs)} selon ta règle</strong> (${pred.base}).`;
+  } else if (pred && pred.kind === 'stats') {
+    head = `<strong>Tugs : ${tugWord(pred.tugs)} probable à ~${Math.round(pred.prob * 100)} %</strong> — ` +
+      `${pred.n} cas étiquetés (${pred.base}) : ` +
+      `${pred.counts[0]}× 0, ${pred.counts[1]}× 1, ${pred.counts[2]}× 2.`;
+  } else {
+    const n = labelledCases().length;
+    head = `<strong>Tugs : pas encore de base pour prédire</strong> ` +
+      `(${n} cas étiqueté${n > 1 ? 's' : ''}, il en faut au moins ${TUG_MIN_CASES} semblables, ` +
+      'ou une règle de ta part). Étiquette les résultats réels et ça va se bâtir.';
+  }
+  const key = tugLabelKey(v).replace(/"/g, '&quot;');
+  const buttons = [0, 1, 2].map((n) =>
+    `<button type="button" class="tug-btn${label && label.tugs === n ? ' active' : ''}" data-tugs="${n}" aria-pressed="${label && label.tugs === n ? 'true' : 'false'}">${tugWord(n)}</button>`
+  ).join('');
+  return `<div class="tug-detail">
+      <p>${head}${facts.length ? `<br>Facteurs : classe ${v.pilotClass}, ${v.berthCode} — ${facts.join(', ')}.` : ''}</p>
+      <div class="tug-box" data-tug-key="${key}">
+        <span class="tug-label">⚓ Tugs réellement utilisés :</span>
+        <span class="tug-btns">${buttons}</span>
+        ${label ? '<button type="button" class="tug-remove">Retirer</button>' : ''}
+      </div>
+      <p class="tug-note">Étiquette gardée sur ton téléphone seulement, pour l’instant.</p>
+    </div>`;
+}
+
+function bindTugControls(container) {
+  if (!container) return;
+  container.querySelectorAll('.tug-box').forEach((box) => {
+    const key = box.dataset.tugKey;
+    const v = vessels.find((x) => tugLabelKey(x) === key);
+    if (!v) return;
+    box.querySelectorAll('.tug-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tugs = Number(btn.dataset.tugs);
+        const base = parseMovementDate(v);
+        if (!base) return;
+        loadTugLabels();
+        tugLabels[key] = {
+          tugs,
+          date: `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(base.getDate()).padStart(2, '0')}`,
+          // Instantané des facteurs au moment de l'étiquette : c'est la
+          // matière des statistiques, et la structure d'une future synchro.
+          name: v.name,
+          movement: v.movement,
+          port: v.port,
+          berthCode: v.berthCode,
+          origin: v.origin,
+          destination: v.destination,
+          pilotClass: v.pilotClass,
+          movementTime: v.movementTime,
+          source: 'gordon-local',
+          labelledAt: new Date().toISOString(),
+        };
+        saveTugLabels();
+        showToast(`${v.name} : ${tugWord(tugs)} noté.`);
+        renderAll();
+      });
+    });
+    const removeBtn = box.querySelector('.tug-remove');
+    if (removeBtn) removeBtn.addEventListener('click', () => {
+      loadTugLabels();
+      delete tugLabels[key];
+      saveTugLabels();
+      showToast(`${v.name} : étiquette tugs retirée.`);
+      renderAll();
+    });
+  });
+}
+
+// Sélecteur de priorité du quart (carte dans index.html).
+function renderPriorityCard() {
+  const card = $('priorityCard');
+  if (!card) return;
+  const priority = loadPriority();
+  card.querySelectorAll('[data-priority]').forEach((btn) => {
+    const active = Number(btn.dataset.priority) === priority;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  const sub = $('prioritySub');
+  if (sub) {
+    sub.textContent = priority === 2
+      ? 'Priorité 2 : seules les manœuvres à 2 tugs sont mises en évidence (★).'
+      : priority === 1
+        ? 'Priorité 1 : toutes les manœuvres avec remorquage sont mises en évidence (★).'
+        : 'Déclare ta priorité pour mettre tes manœuvres en évidence (★).';
+  }
+}
+
+// Config + échantillons : meilleur effort, l'app continue sans.
+async function tryFetchTugData() {
+  const fetchJson = async (url) => {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  };
+  try { tugConfig = await fetchJson(TUG_CONFIG_URL); } catch (e) { tugConfig = tugConfig || null; }
+  try { tugSamples = await fetchJson(SAMPLES_URL); } catch (e) { tugSamples = tugSamples || null; }
 }
 
 /* ---------- Vérification : liens manuels + badge AIS ---------- */
@@ -708,8 +1079,10 @@ function timelineBlockHTML(b) {
   const widthPct = 100 / b.cols;
   const leftPct = b.col * widthPct;
   const style = `top:${b.top.toFixed(1)}px;height:${b.height}px;left:calc(${leftPct.toFixed(2)}% + ${b.col * 4}px);width:calc(${widthPct.toFixed(2)}% - ${b.cols > 1 ? 4 : 0}px);`;
-  return `<button type="button" class="tl-block ${moveCls}${selectedBlockId === v.id ? ' selected' : ''}" data-block="${v.id}" style="${style}" aria-label="${v.name}, ${movementBadge(v)}${getAdjustment(v) ? ', heure ajustée par toi' : ''}${v.prospectCount >= 2 ? `, entré en Prospect ${v.prospectCount} fois` : ''}">
+  const mine = isMineByPriority(v);
+  return `<button type="button" class="tl-block ${moveCls}${mine ? ' mine' : ''}${selectedBlockId === v.id ? ' selected' : ''}" data-block="${v.id}" style="${style}" aria-label="${v.name}, ${movementBadge(v)}${mine ? ', ta manœuvre selon ta priorité' : ''}${getAdjustment(v) ? ', heure ajustée par toi' : ''}${v.prospectCount >= 2 ? `, entré en Prospect ${v.prospectCount} fois` : ''}">
     <span class="tl-block-row1">
+      ${mine ? '<span class="tl-mine-star" aria-hidden="true">★</span>' : ''}
       <span class="tl-block-time">${time}</span>
       <span class="tl-block-name">${v.name}</span>
       ${flag}
@@ -719,6 +1092,7 @@ function timelineBlockHTML(b) {
       ${v.pilotClass && v.pilotClass !== '—' ? `<span class="cls" title="Classe pilote">(${v.pilotClass})</span>` : ''}
       ${prospectBadgeHTML(v)}
       ${adjustBadgeHTML(v)}
+      ${tugBadgeHTML(v)}
       <span class="cd" data-time="${date.getTime()}">${relativeTimeLabel(date)}</span>
       <span class="mv">${isArr ? '↓ Arrivée' : v.movement === 'shift' ? '↔ Déplacement' : '↑ Départ'}${getAdjustment(v) ? ' ajustée' : v.movementTimeEstimated ? ' estimée' : ''}</span>
     </span>
@@ -766,11 +1140,13 @@ function renderTimelineDetail(v, date) {
     </div>
     ${adjustInfoHTML(v)}
     ${adjustControlHTML(v)}
+    ${tugDetailHTML(v)}
     ${prospectDetailHTML(v)}
     ${aisDetailHTML(v)}
     <div class="man-verify">${aisBadgeHTML(v)}${verifyLinksHTML(v)}</div>`;
   detail.hidden = false;
   bindAdjustControls(detail);
+  bindTugControls(detail);
   $('tlDetailClose').addEventListener('click', () => {
     selectedBlockId = null;
     renderTimeline();
@@ -990,7 +1366,7 @@ function updateFreshness() {
 
 function saveCache() {
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ vessels, meta: feedMeta, ais: serializeAis() }));
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ vessels, meta: feedMeta, ais: serializeAis(), tugConfig, tugSamples }));
   } catch (e) { /* stockage indisponible : on continue sans cache */ }
 }
 
@@ -999,6 +1375,8 @@ function loadCache() {
     const parsed = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
     if (parsed && Array.isArray(parsed.vessels) && parsed.vessels.length) {
       aisVerification = restoreAis(parsed.ais);
+      if (parsed.tugConfig) tugConfig = parsed.tugConfig;
+      if (parsed.tugSamples) tugSamples = parsed.tugSamples;
       return { vessels: parsed.vessels.map(normalizeVessel), meta: parsed.meta || {} };
     }
   } catch (e) { /* cache illisible : on l'ignore */ }
@@ -1021,6 +1399,7 @@ async function tryFetchAutoFeed(silent) {
     };
     applyNewFeed(vessels);
     await tryFetchAisVerification();
+    await tryFetchTugData();
     $('offlineNote').classList.remove('visible');
     saveCache();
     updateFreshness();
@@ -1104,6 +1483,7 @@ function renderVessels() {
               ${v.pilotClass !== '—' ? `<span class="chip class">Classe ${v.pilotClass}</span>` : ''}
               <span class="chip ${moveCls}">${movementBadge(v)}</span>
               ${adjustBadgeHTML(v)}
+              ${tugBadgeHTML(v)}
             </div>
             <p class="vessel-sub">${v.berthDesc}${v.transitDuration !== '—' ? ` • Transit ${v.transitDuration}` : ''}${getAdjustment(v) ? ` • e-fiche : ${formatMovementTime(v.movementTime)}` : ''}</p>
           </div>
@@ -1115,14 +1495,17 @@ function renderVessels() {
         </div>
         ${adjustInfoHTML(v)}
         ${adjustControlHTML(v)}
+        ${tugDetailHTML(v)}
         <div class="vessel-verify">${aisBadgeHTML(v)}${verifyLinksHTML(v)}</div>
       </article>`;
     })
     .join('');
   bindAdjustControls(container);
+  bindTugControls(container);
 }
 
 function renderAll() {
+  renderPriorityCard();
   renderTimeline();
   renderVessels();
 }
@@ -1267,6 +1650,15 @@ document.addEventListener('DOMContentLoaded', () => {
   $('searchInput').addEventListener('input', (e) => {
     searchQuery = e.target.value.trim();
     renderVessels();
+  });
+
+  // Priorité du quart : re-taper la même la retire (pas déclarée).
+  document.querySelectorAll('[data-priority]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = Number(btn.dataset.priority);
+      setPriority(loadPriority() === p ? 0 : p);
+      renderAll();
+    });
   });
 
   const importModal = $('importModal');

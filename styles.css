@@ -219,6 +219,41 @@ a { color: var(--sky); }
 .tl-flag.changed { background: rgba(251, 191, 36, 0.2); color: #fde68a; border-color: rgba(251, 191, 36, 0.4); }
 .tl-flag.prospect { background: rgba(244, 114, 182, 0.18); color: #f9a8d4; border-color: rgba(244, 114, 182, 0.45); }
 .tl-flag.adjusted { background: rgba(56, 189, 248, 0.28); color: #bae6fd; border-color: rgba(56, 189, 248, 0.7); }
+.tl-flag.tugs { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border-color: rgba(245, 158, 11, 0.6); white-space: nowrap; }
+.tl-flag.tugs.labelled { background: rgba(245, 158, 11, 0.4); color: #fff7ed; }
+/* Ta manœuvre selon ta priorité : étoile + halo doré, sans cacher la couleur du mouvement. */
+.tl-block.mine { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.85), 0 0 14px rgba(245, 158, 11, 0.35); z-index: 3; }
+.tl-mine-star { color: #f59e0b; font-size: 0.95rem; flex-shrink: 0; }
+
+/* ---- Priorité du quart + étiquetage tugs : gros boutons au pouce ---- */
+.priority-btns { display: flex; gap: 0.4rem; flex-shrink: 0; }
+.priority-btn {
+  min-height: 3rem; padding: 0.6rem 0.8rem; border-radius: 0.75rem;
+  background: rgba(17, 32, 58, 0.8); color: #cbd5e1;
+  border: 1px solid rgba(100, 116, 139, 0.6);
+  font-size: 0.85rem; font-weight: 800; cursor: pointer;
+}
+.priority-btn.active { background: #f59e0b; color: #451a03; border-color: #f59e0b; }
+.tug-detail { margin-top: 0.6rem; font-size: 0.75rem; color: #cbd5e1; line-height: 1.5; }
+.tug-detail p { margin: 0; }
+.tug-detail strong { color: #fcd34d; }
+.tug-box { margin-top: 0.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.tug-label { font-size: 0.8rem; font-weight: 800; color: #e2e8f0; }
+.tug-btns { display: flex; gap: 0.4rem; }
+.tug-btn {
+  min-height: 3rem; min-width: 4.2rem; padding: 0.6rem 0.7rem; border-radius: 0.75rem;
+  background: rgba(17, 32, 58, 0.8); color: #cbd5e1;
+  border: 1px solid rgba(100, 116, 139, 0.6);
+  font-size: 0.9rem; font-weight: 800; cursor: pointer;
+}
+.tug-btn.active { background: #f59e0b; color: #451a03; border-color: #f59e0b; }
+.tug-remove {
+  min-height: 3rem; padding: 0.6rem 0.9rem; border-radius: 0.75rem;
+  background: transparent; color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  font-size: 0.85rem; font-weight: 800; cursor: pointer;
+}
+.tug-note { margin-top: 0.35rem !important; font-size: 0.65rem; color: var(--muted); }
 
 /* ---- Ajustement manuel d'heure : gros contrôles, utilisables sur un bateau ---- */
 .adjust-info { margin: 0.6rem 0 0; font-size: 0.75rem; color: #bae6fd; line-height: 1.5; }

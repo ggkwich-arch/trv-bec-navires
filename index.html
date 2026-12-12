@@ -89,6 +89,18 @@
       </button>
     </div>
 
+    <!-- Priorité du quart : 1 = tout le remorquage, 2 = seulement les 2-tugs -->
+    <div class="glass filter-card" id="priorityCard">
+      <div>
+        <div class="title">⚓ Mon quart</div>
+        <div class="sub" id="prioritySub">Déclare ta priorité pour mettre tes manœuvres en évidence (★).</div>
+      </div>
+      <div class="priority-btns" role="group" aria-label="Ma priorité ce quart">
+        <button type="button" data-priority="1" class="priority-btn" aria-pressed="false">Priorité 1</button>
+        <button type="button" data-priority="2" class="priority-btn" aria-pressed="false">Priorité 2</button>
+      </div>
+    </div>
+
     <!-- Onglets principaux : Timeline / Navires -->
     <div class="main-tabs" role="tablist" aria-label="Vue principale">
       <button type="button" data-view="timeline" class="main-tab active" role="tab">🕐 Timeline</button>
@@ -156,6 +168,7 @@
     <footer class="source-footer">
       <strong>Données : e-fiche — Pilotage Saint-Laurent (APL) — information seulement, pas pour la navigation.</strong><br />
       Vérification supplémentaire : liens MarineTraffic / VesselFinder par navire, et badge « Confirmé AIS » (AISStream) quand le robot l'a activée.<br />
+      Météo des échantillons tugs : <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0).<br />
       Dernière mise à jour : <span id="footerUpdatedAt">inconnue</span>
     </footer>
   </main>
