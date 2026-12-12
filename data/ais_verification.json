@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-12T10:54:19.942Z",
-  "checkedLabel": "Auto • 05 h 54",
+  "checkedAt": "2026-12-12T11:58:10.503Z",
+  "checkedLabel": "Auto • 06 h 58",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 60 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 61 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -52,17 +52,17 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 60,
+      "vesselsInArea": 61,
       "matched": 0,
       "bySource": {
-        "aishub": 45,
-        "aisstream": 15
+        "aisstream": 37,
+        "aishub": 24
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 24,
+      "messages": 32,
       "matched": 0,
       "error": null
     }

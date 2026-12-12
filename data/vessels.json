@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-12T10:51:19.792Z",
-  "updatedLabel": "Auto • 05 h 51",
+  "updatedAt": "2026-12-12T11:55:10.407Z",
+  "updatedLabel": "Auto • 06 h 55",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 5,
   "harvest": {
-    "rows": 136,
-    "announced": 136
+    "rows": 131,
+    "announced": 131
   },
   "horizon": {
     "windowHours": 48,
@@ -52,7 +52,7 @@
       "port": "BEC",
       "name": "FEDERAL FRANKLIN",
       "pilotClass": "B2",
-      "pilotStatus": "Dispatched(PAF)",
+      "pilotStatus": "Sailing (DDS)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
@@ -68,7 +68,7 @@
       "origin": "QBCSTN",
       "destination": "BEC5",
       "finalDestination": "BEC5 - Bécancour Q/W5",
-      "waypoint": "IBL (Mouvement) 2026-12-11 22:35",
+      "waypoint": "QBCSTN (Mouvement) 2026-12-12 06:20",
       "berthCode": "BEC5",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,
@@ -90,7 +90,7 @@
       "port": "TRV",
       "name": "FAGELGRACHT",
       "pilotClass": "C0",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
@@ -144,7 +144,7 @@
       "origin": "QBCSTN",
       "destination": "TRV19",
       "finalDestination": "TRV19 - T-R B19",
-      "waypoint": "Email (Mouvement) 2026-12-11 09:58",
+      "waypoint": "66W (Mouvement) 2026-12-12 06:40",
       "berthCode": "TRV19",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,
