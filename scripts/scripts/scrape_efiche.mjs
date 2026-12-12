@@ -1,8 +1,15 @@
 // Scrape e-fiche — Pilotage Saint-Laurent (TRV & BEC).
 //
-// Principe : on lit le tableau de https://efiche.live.pilotagestlaurent.gc.ca/
-// en mappant les colonnes PAR LEUR EN-TÊTE (pas par leur position), puis on
-// nettoie chaque champ séparément :
+// Principe : on lit la grille de https://efiche.live.pilotagestlaurent.gc.ca/
+// (Tidalis PortControl) en mappant les colonnes PAR LEUR EN-TÊTE (pas par
+// leur position), puis on nettoie chaque champ séparément.
+// ATTENTION : e-fiche n'utilise PAS un vrai <table> — c'est une grille
+// JavaScript avec des rôles ARIA (row / gridcell / columnheader), chargée
+// en ~10 s et virtualisée (seules les lignes visibles sont dans le DOM).
+// Le scraper attend donc des [role="gridcell"], défile jusqu'en bas pour
+// charger les ~113 entrées, puis lit les lignes par leurs rôles ARIA.
+// Un waitForSelector('table') ne trouve jamais rien ici (c'est ce qui a
+// fait échouer l'exécution #26 le 2026-11-24 au soir).
 //   - nom : juste le nom du navire (sans classe, sans statut, sans pilotes)
 //   - pilotClass : la classe (A, B1, B2, C1, C2, C0…) dans son propre champ
 //   - pilotStatus : le vrai statut (Sailing, Dispatched, Order confirmed…)
@@ -88,6 +95,7 @@ function mapColumns(headers) {
     ['status', /(statut|status|pilote|pilot)/],
     ['draft', /(tirant|draft)/],
     ['speed', /(vitesse|speed|noeud|nds)/],
+    ['transit', /(transit)/],
     ['berth', /(quai|berth|poste|port)/],
     ['movement', /(mouvement|movement|direction|type)/],
     ['time', /(heure|time|date|eta)/],
@@ -155,6 +163,16 @@ function cleanStatus(raw) {
   return status;
 }
 
+// Statut pilote : dans la grille e-fiche, il est dans la cellule du nom
+// (« POLSTEAM KOPROWO (B2) : 1 plt — Sailing (DDS) »), pas dans une
+// colonne dédiée. On le récupère là quand la colonne statut est vide.
+function extractStatusFromName(raw) {
+  const m = (raw || '').match(
+    /(SAILING|DISPATCHED|ORDER CONFIRMED|ORDER CONFIRME|PROSPECT|ANCHORED|ANCRÉ|ANCRE|ARRIVED|ARRIVÉ|DEPARTED|DÉPART|EN TRANSIT)\s*(\([^)]*\))?/i
+  );
+  return m ? m[0].replace(/\s+/g, ' ').trim() : null;
+}
+
 // Vitesse : seulement si la valeur est vraiment une vitesse en nœuds.
 function parseSpeed(cell) {
   const text = (cell || '').trim();
@@ -162,6 +180,13 @@ function parseSpeed(cell) {
   const speedMatch = text.match(SPEED_RE);
   if (speedMatch) {
     const knots = Number.parseFloat(speedMatch[1].replace(',', '.'));
+    return { speed: `${knots} nds`, speedKnots: knots, transitDuration: null };
+  }
+  // Nombre seul dans la colonne Vitesse : ce sont des nœuds (ex. « 12.5 » —
+  // la grille e-fiche n'écrit pas l'unité dans cette colonne).
+  const bareMatch = text.match(/^(\d{1,2}(?:[.,]\d{1,2})?)$/);
+  if (bareMatch) {
+    const knots = Number.parseFloat(bareMatch[1].replace(',', '.'));
     return { speed: `${knots} nds`, speedKnots: knots, transitDuration: null };
   }
   // Une durée n'est jamais une vitesse : elle va dans transitDuration.
@@ -201,15 +226,23 @@ function parseRow(cells, columnMap) {
 
   const pilotClass = extractClass(get('name'), get('status'), cells[0]);
   const pilots = extractPilots(get('status'), get('name'), cells[0]);
-  const pilotStatus = cleanStatus(get('status'));
+  const pilotStatus =
+    cleanStatus(get('status')) || extractStatusFromName(get('name') || cells[0]);
 
   // Tirant d'eau : colonne dédiée si elle existe, sinon rien (pas de devinette).
   const draft = parseDraft(get('draft'));
 
   // Vitesse : colonne dédiée si elle existe.
   const { speed, speedKnots, transitDuration } = parseSpeed(get('speed'));
-  // Si la colonne vitesse n'existe pas, une durée trouvée ailleurs reste une durée.
+  // Durée de transit : colonne dédiée « Temps de transit » si elle existe.
   let transit = transitDuration;
+  if (!transit && 'transit' in columnMap) {
+    const durationMatch = (get('transit') || '').match(DURATION_RE);
+    if (durationMatch) {
+      transit = `${durationMatch[1]}h ${durationMatch[2].padStart(2, '0')}m`;
+    }
+  }
+  // Si la colonne vitesse n'existe pas, une durée trouvée ailleurs reste une durée.
   if (!transit && !('speed' in columnMap)) {
     const durationMatch = rawText.match(DURATION_RE);
     if (durationMatch) transit = `${durationMatch[1]}h ${durationMatch[2].padStart(2, '0')}m`;
@@ -264,25 +297,49 @@ async function scrapeOnce(browser) {
   const page = await browser.newPage();
   try {
     await page.goto(EFICHE_URL, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-    // On attend le vrai tableau, pas juste un mot dans la page.
-    await page.waitForSelector('table, [role="grid"], [role="table"]', { timeout: 30_000 });
-    await page.waitForTimeout(2000);
+    // On attend les cellules de la grille ARIA, pas un <table> (il n'y en
+    // a pas sur cette page). La grille met ~10 s à se remplir (« Chargement... »
+    // puis « Affichage 113 entrées »).
+    await page.waitForFunction(
+      () => document.querySelectorAll('[role="row"] [role="gridcell"]').length > 0,
+      { timeout: 60_000 }
+    );
+
+    // La grille est virtualisée : seules les lignes visibles sont dans le
+    // DOM. On défile jusqu'en bas jusqu'à ce que le nombre de cellules
+    // n'augmente plus, sinon on ne lit qu'un sous-ensemble des navires.
+    for (let i = 0; i < 12; i++) {
+      const before = await page.evaluate(
+        () => document.querySelectorAll('[role="row"] [role="gridcell"]').length
+      );
+      await page.evaluate(() => {
+        const grid = document.querySelector('[role="grid"], [role="treegrid"]');
+        const target = grid || document.scrollingElement || document.body;
+        target.scrollTop = target.scrollHeight;
+        window.scrollTo(0, document.body.scrollHeight);
+      });
+      await page.waitForTimeout(1500);
+      const after = await page.evaluate(
+        () => document.querySelectorAll('[role="row"] [role="gridcell"]').length
+      );
+      if (after <= before) break;
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
 
     return await page.evaluate(() => {
-      const table = document.querySelector('table, [role="grid"], [role="table"]');
-      if (!table) return { headers: [], rows: [] };
-      const headerCells = Array.from(
-        table.querySelectorAll('thead th, thead [role="columnheader"], tr:first-child th')
-      ).map((el) => (el.innerText || '').trim());
-      const rowEls = Array.from(table.querySelectorAll('tbody tr, [role="row"]'));
-      const rows = rowEls
+      const headers = Array.from(document.querySelectorAll('[role="columnheader"]')).map(
+        (el) => (el.innerText || '').trim()
+      );
+      // Lignes de données : celles qui ont des cellules (les lignes de
+      // groupe de secteur n'ont qu'une seule cellule et sont écartées).
+      const rows = Array.from(document.querySelectorAll('[role="row"]'))
         .map((el) =>
-          Array.from(el.querySelectorAll('td, [role="gridcell"], [role="cell"]')).map((c) =>
+          Array.from(el.querySelectorAll('[role="gridcell"]')).map((c) =>
             (c.innerText || '').trim()
           )
         )
-        .filter((cells) => cells.some(Boolean));
-      return { headers: headerCells, rows };
+        .filter((cells) => cells.length >= 2 && cells.some(Boolean));
+      return { headers, rows };
     });
   } finally {
     await page.close().catch(() => {});
