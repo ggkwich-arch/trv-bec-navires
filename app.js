@@ -113,6 +113,11 @@ function normalizeVessel(raw) {
   v.finalDestination = v.finalDestination || null;
   v.waypoint = v.waypoint || null;
   v.berthDesc = v.berthDesc || (v.port === 'BEC' ? 'Port de Bécancour' : 'Port de Trois-Rivières');
+  // Suivi des entrées en Prospect (robot) : absent des vieux flux/caches.
+  v.prospectCount = Number.isFinite(v.prospectCount) ? v.prospectCount : 0;
+  v.prospectSeeded = v.prospectSeeded === true;
+  v.prospectEntries = Array.isArray(v.prospectEntries) ? v.prospectEntries : [];
+  v.prospectTrackingSince = v.prospectTrackingSince || null;
   return v;
 }
 
@@ -136,6 +141,46 @@ function pilotLabel(v) {
   if (v.pilotStatus && v.pilotStatus !== '—') parts.push(v.pilotStatus);
   if (v.pilots) parts.push(`${v.pilots} plt`);
   return parts.join(' • ') || '—';
+}
+
+/* ---------- Suivi des entrées en Prospect ----------
+ * Le robot compte combien de fois une manœuvre est entrée en Prospect
+ * (transition seulement, jamais à chaque run) et annote vessels.json.
+ * Badge seulement à partir de 2 : à l'amorçage du suivi, un « 1 » peut
+ * ne pas être un vrai premier, on ne le crie donc pas dans le bloc. */
+function prospectBadgeHTML(v) {
+  if (!v.prospectCount || v.prospectCount < 2) return '';
+  return `<span class="tl-flag prospect" title="Entré en Prospect ${v.prospectCount} fois depuis le début du suivi">Prospect ×${v.prospectCount}</span>`;
+}
+
+function formatObservedAt(iso) {
+  const date = new Date(iso || '');
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleDateString('fr-CA', { weekday: 'short', day: 'numeric', month: 'short' }) +
+    ` • ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+}
+
+function prospectDetailHTML(v) {
+  if (!v.prospectCount) return '';
+  const since = formatObservedAt(v.prospectTrackingSince);
+  const entries = v.prospectEntries
+    .map((e) => {
+      const when = formatObservedAt(e.observedAt);
+      if (!when) return '';
+      const route = e.origin && e.destination ? ` (${e.origin} → ${e.destination})` : '';
+      const seeded = e.seeded ? ' — déjà en Prospect au début du suivi' : '';
+      return `<li>${when}${route}${seeded}</li>`;
+    })
+    .filter(Boolean)
+    .join('');
+  const ordinal = v.prospectCount === 1 ? '1re entrée' : `${v.prospectCount}e entrée`;
+  return `<div class="prospect-detail">
+      <strong>Prospect : ${ordinal} observée</strong>${since ? ` — suivi depuis le ${since}` : ''}.
+      ${v.prospectSeeded && v.prospectCount === 1
+        ? 'Le suivi a commencé pendant cette manœuvre : ce n’est pas forcément sa première fois en Prospect.'
+        : 'Un retour en Prospect, c’est souvent un horaire qui glisse.'}
+      ${entries ? `<ul>${entries}</ul>` : ''}
+    </div>`;
 }
 
 /* ---------- Vérification : liens manuels + badge AIS ---------- */
@@ -492,7 +537,7 @@ function timelineBlockHTML(b) {
   const widthPct = 100 / b.cols;
   const leftPct = b.col * widthPct;
   const style = `top:${b.top.toFixed(1)}px;height:${b.height}px;left:calc(${leftPct.toFixed(2)}% + ${b.col * 4}px);width:calc(${widthPct.toFixed(2)}% - ${b.cols > 1 ? 4 : 0}px);`;
-  return `<button type="button" class="tl-block ${moveCls}${selectedBlockId === v.id ? ' selected' : ''}" data-block="${v.id}" style="${style}" aria-label="${v.name}, ${movementBadge(v)}">
+  return `<button type="button" class="tl-block ${moveCls}${selectedBlockId === v.id ? ' selected' : ''}" data-block="${v.id}" style="${style}" aria-label="${v.name}, ${movementBadge(v)}${v.prospectCount >= 2 ? `, entré en Prospect ${v.prospectCount} fois` : ''}">
     <span class="tl-block-row1">
       <span class="tl-block-time">${time}</span>
       <span class="tl-block-name">${v.name}</span>
@@ -501,6 +546,7 @@ function timelineBlockHTML(b) {
     <span class="tl-block-row2">
       <span class="berth">${v.berthCode}</span>
       ${v.pilotClass && v.pilotClass !== '—' ? `<span class="cls" title="Classe pilote">(${v.pilotClass})</span>` : ''}
+      ${prospectBadgeHTML(v)}
       <span class="cd" data-time="${date.getTime()}">${relativeTimeLabel(date)}</span>
       <span class="mv">${isArr ? '↓ Arrivée' : v.movement === 'shift' ? '↔ Déplacement' : '↑ Départ'}${v.movementTimeEstimated ? ' estimée' : ''}</span>
     </span>
@@ -542,6 +588,7 @@ function renderTimelineDetail(v, date) {
       <div><span class="lbl">Transit</span><strong>${v.transitDuration}</strong></div>
       <div><span class="lbl">Classe pilote</span><strong>${v.pilotClass}</strong></div>
     </div>
+    ${prospectDetailHTML(v)}
     ${aisDetailHTML(v)}
     <div class="man-verify">${aisBadgeHTML(v)}${verifyLinksHTML(v)}</div>`;
   detail.hidden = false;
