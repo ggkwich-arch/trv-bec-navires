@@ -1,7 +1,7 @@
-/* Service worker — TRV & BEC Navires (v9).
- * v9 = retour au look d'origine (photo du fleuve, Inter, verre dépoli) :
+/* Service worker — TRV & BEC Navires (v10).
+ * v10 = refonte épurée 2.0 (Timeline du jour, en-tête sans photo) :
  * le cache change de nom pour que les téléphones prennent la nouvelle
- * version des fichiers.
+ * version des fichiers. Plus de hero.jpg à mettre en cache.
  * Stratégie :
  * - data/vessels.json et data/ais_verification.json : réseau d'abord,
  *   repli sur le cache (dernières données connues). Sans réseau, l'appli
@@ -9,14 +9,13 @@
  * - pages et ressources du site : cache d'abord, puis réseau.
  * - à chaque nouvelle version du cache, les anciens caches sont supprimés.
  */
-const CACHE = 'trv-bec-v9';
+const CACHE = 'trv-bec-v10';
 
 const PRECACHE = [
   './',
   './index.html',
   './styles.css',
   './app.js',
-  './hero.jpg',
   './manifest.json',
   './icon.svg',
   './icon-192.png',

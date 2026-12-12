@@ -1,4 +1,9 @@
-/* TRV & BEC Navires — app.js
+/* TRV & BEC Navires — app.js (version 2.0)
+ *
+ * Refonte épurée : la vue principale est une Timeline d'un jour
+ * (flèches ← → pour changer de jour), avec une ligne « maintenant »
+ * et des blocs colorés par manœuvre. L'onglet Navires garde la liste
+ * des navires (recherche, filtres, vérification).
  *
  * Une seule source de vérité : data/vessels.json, produit par le robot
  * GitHub Actions. Aucune donnée embarquée dans cette page.
@@ -9,13 +14,16 @@
 
 const FEED_URL = './data/vessels.json';
 const AIS_URL = './data/ais_verification.json';
+// Mêmes clés que la v1.4 : le téléphone garde ses dernières données
+// connues et son historique de changements en passant à la v2.
 const CACHE_KEY = 'trv_bec_v6_data';
-const PIN_KEY = 'trv_bec_v6_pin';
 const PREV_KEY = 'trv_bec_v6_manoeuvres_prev';
 const DIFF_KEY = 'trv_bec_v6_manoeuvres_diff';
 const STALE_MINUTES = 60;
 const REFRESH_MS = 5 * 60 * 1000;
-const MANOEUVRE_WINDOW_HOURS = 48;
+const HOUR_PX = 64; // hauteur d'une heure dans la timeline (4rem)
+const BLOCK_PX = 66; // hauteur fixe d'un bloc de manœuvre
+const TIMELINE_PX = 24 * HOUR_PX;
 
 const CLASS_RE = /\(([ABC]\d?)\)/i;
 const PILOTS_RE = /(\d+)\s*(?:PLT|PILOTE|PILOT)/i;
@@ -27,11 +35,13 @@ let feedMeta = { updatedAt: null, updatedLabel: '', source: '', offline: false, 
 let aisVerification = null; // { status, statusReason, checkedAt, checkedLabel, byId: Map(id -> entrée AIS) }
 let activePort = 'ALL';
 let activeFilter = 'all';
-let activeManoeuvreFilter = 'all';
+let activeTimelineFilter = 'all';
 let manoeuvreDiff = { newIds: [], timeChanged: {}, disappeared: [] };
 let commercialOnly = true;
-let compactMode = false;
 let searchQuery = '';
+let activeView = 'timeline';
+let viewDate = startOfDay(new Date()); // jour affiché dans la timeline
+let selectedBlockId = null; // manœuvre dont le détail est ouvert
 
 const $ = (id) => document.getElementById(id);
 
@@ -84,28 +94,41 @@ function normalizeVessel(raw) {
   v.pilots = typeof v.pilots === 'number' ? v.pilots : null;
   v.transitDuration = v.transitDuration || '—';
   v.orderTime = v.orderTime || 'En cours';
-  // Heure de mouvement telle que publiée par e-fiche, sans la deviner :
-  // null quand e-fiche n'en publie pas (la manœuvre ne peut pas être
-  // placée dans les 48 h et ne doit jamais recevoir une heure inventée).
-  const timeMatch = String(v.orderTime || '').match(DATE_TIME_RE);
-  v.movementTime = timeMatch ? `${timeMatch[1]} ${timeMatch[2]}` : null;
+  // Heure de manœuvre fournie par le robot : pour une arrivée avec
+  // transit publié, c'est l'heure de l'ordre + le transit, marquée
+  // estimée. Il ne faut surtout pas la réécraser avec l'heure de l'ordre
+  // (ancien défaut) ; on ne retombe sur l'ordre que si le flux n'a pas
+  // d'heure de mouvement valide (vieux cache, import collé).
+  const movementMatch = String(v.movementTime || '').match(DATE_TIME_RE);
+  const orderMatch = String(v.orderTime || '').match(DATE_TIME_RE);
+  v.movementTime = movementMatch
+    ? `${movementMatch[1]} ${movementMatch[2]}`
+    : orderMatch
+      ? `${orderMatch[1]} ${orderMatch[2]}`
+      : null;
+  v.movementTimeEstimated = v.movementTimeEstimated === true && Boolean(movementMatch);
+  v.movementTimeBasis = v.movementTimeBasis || null;
   v.origin = v.origin || null;
+  v.destination = v.destination || null;
+  v.finalDestination = v.finalDestination || null;
   v.waypoint = v.waypoint || null;
   v.berthDesc = v.berthDesc || (v.port === 'BEC' ? 'Port de Bécancour' : 'Port de Trois-Rivières');
   return v;
 }
 
 function movementTime(v) {
-  const m = String(v.orderTime || '').match(DATE_TIME_RE);
+  const m = String(v.movementTime || v.orderTime || '').match(DATE_TIME_RE);
   return m ? `${m[1]} ${m[2]}` : '9999';
 }
 
 function movementBadge(v) {
-  const m = String(v.orderTime || '').match(DATE_TIME_RE);
+  const m = String(v.movementTime || v.orderTime || '').match(DATE_TIME_RE);
   const time = m ? m[2] : '';
   const label =
     v.movement === 'departure' ? '↑ Départ' : v.movement === 'shift' ? '↔ Déplacement' : '↓ Arrivée';
-  return `${label}${time ? ` ${time}` : ''}`;
+  // Une heure estimée (ordre + transit) ne doit jamais passer pour une
+  // heure publiée telle quelle par e-fiche.
+  return `${label}${time ? ` ${time}` : ''}${v.movementTimeEstimated ? ' (estimée)' : ''}`;
 }
 
 function pilotLabel(v) {
@@ -191,13 +214,25 @@ async function tryFetchAisVerification() {
   }
 }
 
-/* ---------- Prochaines manœuvres — 48 h ---------- */
+/* ---------- Heures et jours ---------- */
 
 // L'heure publiée est une heure locale de Trois-Rivières / Bécancour
 // (America/Toronto) : on l'interprète dans le fuseau de l'appareil, qui
 // est celui de Gordon sur son téléphone.
 function parseMovementDate(v) {
   const m = String(v.movementTime || v.orderTime || '').match(DATE_TIME_RE);
+  if (!m) return null;
+  const [y, mo, d] = m[1].split('-').map(Number);
+  const [hh, mm] = m[2].split(':').map(Number);
+  const date = new Date(y, mo - 1, d, hh, mm);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+// Heure de l'ordre seule : c'est elle qui dit jusqu'où e-fiche publie.
+// Une arrivée estimée (ordre + transit) peut tomber plus tard sans que
+// e-fiche ait rien publié jusque-là.
+function parseOrderDate(v) {
+  const m = String(v.orderTime || '').match(DATE_TIME_RE);
   if (!m) return null;
   const [y, mo, d] = m[1].split('-').map(Number);
   const [hh, mm] = m[2].split(':').map(Number);
@@ -216,32 +251,42 @@ function formatMovementTime(str) {
     ` • ${m[2]}`;
 }
 
-function countdownLabel(date) {
-  const diffMin = Math.round((date.getTime() - Date.now()) / 60000);
-  if (diffMin < 0) return 'heure passée';
-  if (diffMin < 60) return `dans ${diffMin} min`;
-  const hours = Math.floor(diffMin / 60);
-  const mins = diffMin % 60;
-  if (hours < 24) return mins ? `dans ${hours} h ${String(mins).padStart(2, '0')}` : `dans ${hours} h`;
-  const days = Math.floor(hours / 24);
-  const restH = hours % 24;
-  return restH ? `dans ${days} j ${restH} h` : `dans ${days} j`;
+function startOfDay(date) {
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+function dayKey(date) {
+  return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
 }
 
 function dayLabel(date) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const today = startOfDay(new Date());
   const tomorrow = new Date(today);
   tomorrow.setDate(tomorrow.getDate() + 1);
-  const day = new Date(date);
-  day.setHours(0, 0, 0, 0);
+  const day = startOfDay(date);
   if (day.getTime() === today.getTime()) return "Aujourd'hui";
   if (day.getTime() === tomorrow.getTime()) return 'Demain';
   return date.toLocaleDateString('fr-CA', { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
-function dayKey(date) {
-  return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+// « dans 2 h 15 » avant l'heure, « il y a 30 min » après : la timeline
+// montre aussi les manœuvres déjà passées du jour.
+function relativeTimeLabel(date) {
+  const diffMin = Math.round((date.getTime() - Date.now()) / 60000);
+  const abs = Math.abs(diffMin);
+  const fmt = (min) => {
+    if (min < 60) return `${min} min`;
+    const hours = Math.floor(min / 60);
+    const mins = min % 60;
+    if (hours < 24) return mins ? `${hours} h ${String(mins).padStart(2, '0')}` : `${hours} h`;
+    const days = Math.floor(hours / 24);
+    const restH = hours % 24;
+    return restH ? `${days} j ${restH} h` : `${days} j`;
+  };
+  if (diffMin >= 0) return `dans ${fmt(abs)}`;
+  return `il y a ${fmt(abs)}`;
 }
 
 /* --- Détection des changements entre deux versions d'e-fiche ---
@@ -321,89 +366,197 @@ function applyNewFeed(nextVessels) {
   } catch (e) { /* stockage indisponible */ }
 }
 
-function getManoeuvres() {
-  const now = Date.now();
-  const end = now + MANOEUVRE_WINDOW_HOURS * 3600 * 1000;
+/* ---------- Timeline du jour ---------- */
+
+// Jours navigables : aujourd'hui + chaque jour où e-fiche publie une
+// manœuvre (selon le port affiché). On ne navigue jamais au-delà des
+// données chargées — pas de jour vide inventé au bout de la timeline.
+function getAvailableDays() {
+  const days = new Map();
+  days.set(dayKey(startOfDay(new Date())), startOfDay(new Date()));
+  for (const v of vessels) {
+    if (commercialOnly && !v.isCommercial) continue;
+    if (activePort !== 'ALL' && v.port !== activePort) continue;
+    const d = parseMovementDate(v);
+    if (!d) continue;
+    const key = dayKey(d);
+    if (!days.has(key)) days.set(key, startOfDay(d));
+  }
+  return [...days.values()].sort((a, b) => a - b);
+}
+
+function clampViewDate() {
+  const days = getAvailableDays();
+  if (!days.length) return;
+  if (viewDate < days[0]) viewDate = days[0];
+  if (viewDate > days[days.length - 1]) viewDate = days[days.length - 1];
+}
+
+function getDayManoeuvres() {
+  const key = dayKey(viewDate);
   return vessels
     .filter((v) => !commercialOnly || v.isCommercial)
     .filter((v) => activePort === 'ALL' || v.port === activePort)
     .map((v) => ({ v, date: parseMovementDate(v) }))
-    .filter(({ date }) => date && date.getTime() >= now && date.getTime() <= end)
+    .filter(({ date }) => date && dayKey(date) === key)
     .sort((a, b) => a.date - b.date);
 }
 
-function manoeuvreCardHTML(v, date, flag) {
+// Position verticale d'une heure dans la timeline (00:00 en haut).
+function topForDate(date) {
+  const minutes = date.getHours() * 60 + date.getMinutes();
+  return (minutes / 1440) * TIMELINE_PX;
+}
+
+// Quand deux blocs se chevauchent, on les met côte à côte (colonnes).
+function layoutBlocks(items) {
+  const positioned = items.map(({ v, date }) => ({
+    v, date, top: topForDate(date), height: BLOCK_PX, col: 0, cols: 1,
+  }));
+  // Groupes de chevauchement : un bloc rejoint le groupe si son haut
+  // tombe avant la fin du bloc le plus bas du groupe.
+  let group = [];
+  let groupBottom = -Infinity;
+  const flush = (g) => {
+    if (!g.length) return;
+    const colBottoms = [];
+    for (const b of g) {
+      let col = colBottoms.findIndex((bottom) => bottom <= b.top + 1);
+      if (col === -1) { col = colBottoms.length; colBottoms.push(0); }
+      b.col = col;
+      colBottoms[col] = b.top + b.height;
+    }
+    const cols = colBottoms.length;
+    for (const b of g) b.cols = cols;
+  };
+  for (const b of positioned) {
+    if (group.length && b.top >= groupBottom) { flush(group); group = []; groupBottom = -Infinity; }
+    group.push(b);
+    groupBottom = Math.max(groupBottom, b.top + b.height);
+  }
+  flush(group);
+  return positioned;
+}
+
+function timelineBlockHTML(b) {
+  const { v, date } = b;
+  const isArr = v.movement === 'arrival';
+  const moveCls = v.movement === 'shift' ? 'shift' : isArr ? 'arrival' : 'departure';
+  const flag = manoeuvreDiff.newIds.includes(v.id)
+    ? '<span class="tl-flag new">Nouveau</span>'
+    : manoeuvreDiff.timeChanged[v.id]
+      ? '<span class="tl-flag changed">Heure changée</span>'
+      : '';
+  const time = `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+  const widthPct = 100 / b.cols;
+  const leftPct = b.col * widthPct;
+  const style = `top:${b.top.toFixed(1)}px;height:${b.height}px;left:calc(${leftPct.toFixed(2)}% + ${b.col * 4}px);width:calc(${widthPct.toFixed(2)}% - ${b.cols > 1 ? 4 : 0}px);`;
+  return `<button type="button" class="tl-block ${moveCls}${selectedBlockId === v.id ? ' selected' : ''}" data-block="${v.id}" style="${style}" aria-label="${v.name}, ${movementBadge(v)}">
+    <span class="tl-block-row1">
+      <span class="tl-block-time">${time}</span>
+      <span class="tl-block-name">${v.name}</span>
+      ${flag}
+    </span>
+    <span class="tl-block-row2">
+      <span class="berth">${v.berthCode}</span>
+      <span class="cd" data-time="${date.getTime()}">${relativeTimeLabel(date)}</span>
+      <span class="mv">${isArr ? '↓ Arrivée' : v.movement === 'shift' ? '↔ Déplacement' : '↑ Départ'}${v.movementTimeEstimated ? ' estimée' : ''}</span>
+    </span>
+  </button>`;
+}
+
+function renderTimelineDetail(v, date) {
+  const detail = $('tlDetail');
+  if (!v) { detail.hidden = true; detail.innerHTML = ''; return; }
   const isArr = v.movement === 'arrival';
   const portCls = v.port === 'BEC' ? 'port-bec' : 'port-trv';
   const moveCls = v.movement === 'shift' ? 'shift' : isArr ? 'arrival' : 'departure';
-  const flagHTML =
-    flag === 'new'
-      ? '<span class="man-flag new">Nouveau</span>'
-      : flag === 'changed'
-        ? '<span class="man-flag changed">Heure changée</span>'
-        : '';
-  const oldTime = flag === 'changed' && manoeuvreDiff.timeChanged[v.id];
-  return `<article class="glass man-card">
-    <div class="man-top">
+  const flag = manoeuvreDiff.newIds.includes(v.id)
+    ? '<span class="man-flag new">Nouveau</span>'
+    : manoeuvreDiff.timeChanged[v.id]
+      ? '<span class="man-flag changed">Heure changée</span>'
+      : '';
+  const oldTime = manoeuvreDiff.timeChanged[v.id];
+  detail.innerHTML = `<div class="detail-head">
       <div>
-        <div class="man-name-row">
-          <span class="man-name">${v.name}</span>
+        <div class="detail-name">${v.name}
           <span class="chip ${portCls}">${v.port}</span>
           <span class="chip ${moveCls}">${movementBadge(v)}</span>
+          ${flag}
         </div>
-        <p class="man-time"><strong>${formatMovementTime(v.movementTime)}</strong> •
-          <span class="man-countdown" data-time="${date.getTime()}">${countdownLabel(date)}</span></p>
+        <p class="detail-time"><strong>${formatMovementTime(v.movementTime)}</strong>${v.movementTimeEstimated ? ' (heure estimée : ordre + transit)' : ''} •
+          <span class="detail-countdown" data-time="${date.getTime()}">${relativeTimeLabel(date)}</span></p>
       </div>
-      ${flagHTML}
+      <button type="button" class="detail-close" id="tlDetailClose" aria-label="Fermer le détail">✕</button>
     </div>
-    ${oldTime ? `<span class="man-old-time">Ancienne heure publiée : ${formatMovementTime(oldTime)}</span>` : ''}
+    ${oldTime ? `<span class="detail-old-time">Ancienne heure publiée : ${formatMovementTime(oldTime)}</span>` : ''}
     <div class="man-grid">
       <div><span class="lbl">Quai</span><strong>${v.berthCode} • ${v.berthDesc}</strong></div>
+      <div><span class="lbl">Heure de l’ordre (e-fiche)</span><strong>${formatMovementTime(v.orderTime)}</strong></div>
+      ${v.origin && v.destination ? `<div><span class="lbl">Tronçon</span><strong>${v.origin} → ${v.destination}</strong></div>` : ''}
       <div><span class="lbl">Tirant d’eau</span><strong>${v.draft}</strong></div>
       <div><span class="lbl">Pilotes</span><strong>${pilotLabel(v)}</strong></div>
+      <div><span class="lbl">Vitesse</span><strong>${v.speed}</strong></div>
+      <div><span class="lbl">Transit</span><strong>${v.transitDuration}</strong></div>
+      <div><span class="lbl">Classe pilote</span><strong>${v.pilotClass}</strong></div>
     </div>
-    <div class="man-verify">${aisBadgeHTML(v)}${verifyLinksHTML(v)}</div>
-  </article>`;
+    <div class="man-verify">${aisBadgeHTML(v)}${verifyLinksHTML(v)}</div>`;
+  detail.hidden = false;
+  $('tlDetailClose').addEventListener('click', () => {
+    selectedBlockId = null;
+    renderTimeline();
+  });
 }
 
-function renderManoeuvres() {
-  const section = $('manoeuvresSection');
-  if (!section) return;
-  const all = getManoeuvres();
+function renderTimeline() {
+  clampViewDate();
+  const days = getAvailableDays();
+  const isToday = dayKey(viewDate) === dayKey(new Date());
+
+  // Navigation de jour : flèches limitées aux jours présents dans les données.
+  $('tlDayLabel').textContent = dayLabel(viewDate);
+  $('tlDaySub').textContent = viewDate.toLocaleDateString('fr-CA', { weekday: 'short', day: 'numeric', month: 'long' });
+  $('tlPrevDay').disabled = !days.length || viewDate <= days[0];
+  $('tlNextDay').disabled = !days.length || viewDate >= days[days.length - 1];
+  $('tlTodayBtn').hidden = isToday;
+
+  const all = getDayManoeuvres();
   const hasShift = all.some(({ v }) => v.movement === 'shift');
-  $('manFilterShift').hidden = !hasShift;
-  if (activeManoeuvreFilter === 'shift' && !hasShift) activeManoeuvreFilter = 'all';
+  $('tlFilterShift').hidden = !hasShift;
+  if (activeTimelineFilter === 'shift' && !hasShift) activeTimelineFilter = 'all';
 
-  const filtered =
-    activeManoeuvreFilter === 'all' ? all : all.filter(({ v }) => v.movement === activeManoeuvreFilter);
+  const filtered = activeTimelineFilter === 'all'
+    ? all
+    : all.filter(({ v }) => v.movement === activeTimelineFilter);
 
-  $('manoeuvreCount').textContent =
-    `${all.length} manœuvre${all.length > 1 ? 's' : ''} dans les prochaines 48 h` +
+  $('tlCount').textContent =
+    `${all.length} manœuvre${all.length > 1 ? 's' : ''} ce jour` +
     (filtered.length !== all.length ? ` — ${filtered.length} affichée${filtered.length > 1 ? 's' : ''}` : '');
 
-  // Honnêteté sur l'horizon : jusqu'où e-fiche publie vraiment.
-  const allCommercial = vessels.filter((v) => !commercialOnly || v.isCommercial);
-  const latestDates = allCommercial
-    .map((v) => parseMovementDate(v))
-    .filter(Boolean)
-    .sort((a, b) => a - b);
+  // Honnêteté sur l'horizon : jusqu'où e-fiche publie vraiment, et si
+  // ça couvre le jour affiché.
+  const allCommercial = vessels.filter((v) => !commercialOnly || v.isCommercial)
+    .filter((v) => activePort === 'ALL' || v.port === activePort);
+  // Jusqu'où e-fiche publie = dernier ORDRE publié, pas la dernière
+  // arrivée estimée (ordre + transit), qui tombe plus tard.
+  const latestDates = allCommercial.map((v) => parseOrderDate(v)).filter(Boolean).sort((a, b) => a - b);
   const latest = latestDates.length ? latestDates[latestDates.length - 1] : null;
-  const windowEnd = Date.now() + MANOEUVRE_WINDOW_HOURS * 3600 * 1000;
-  const horizonEl = $('manoeuvreHorizon');
-  const warnEl = $('manoeuvreHorizonWarn');
+  const horizonEl = $('tlHorizon');
+  const warnEl = $('tlHorizonWarn');
   if (!latest) {
-    horizonEl.textContent = 'Aucune heure de mouvement publiée par e-fiche pour le moment.';
+    horizonEl.textContent = 'Aucune heure d’ordre publiée par e-fiche pour le moment.';
     warnEl.hidden = true;
   } else {
     const latestLabel = latest.toLocaleDateString('fr-CA', { weekday: 'short', day: 'numeric', month: 'short' }) +
       ` • ${String(latest.getHours()).padStart(2, '0')}:${String(latest.getMinutes()).padStart(2, '0')}`;
-    horizonEl.textContent = `e-fiche publiée jusqu’au ${latestLabel} (heure de Trois-Rivières).`;
-    const covers = latest.getTime() >= windowEnd;
-    warnEl.hidden = covers;
-    if (!covers) {
+    horizonEl.textContent = `Dernier ordre e-fiche publié : ${latestLabel} (heure de Trois-Rivières). Les arrivées estimées peuvent tomber plus tard.`;
+    const dayEnd = new Date(viewDate);
+    dayEnd.setHours(23, 59, 59, 999);
+    warnEl.hidden = latest.getTime() >= dayEnd.getTime();
+    if (!warnEl.hidden) {
       warnEl.textContent =
-        `⚠️ L’e-fiche ne publie que jusqu’au ${latestLabel} : la vue ne couvre pas les 48 h complètes. ` +
-        'Les manœuvres au-delà n’y sont pas encore publiées.';
+        `⚠️ L’e-fiche ne publie que jusqu’au ${latestLabel} : d’autres manœuvres pour ce jour ` +
+        'pourraient ne pas encore être publiées.';
     }
   }
 
@@ -427,39 +580,60 @@ function renderManoeuvres() {
     aisLine.hidden = false;
   }
 
-  // Navires sans heure publiée : impossibles à placer dans les 48 h.
+  // Navires sans heure publiée : impossibles à placer dans la timeline.
   const noTimeCount = vessels.filter(
     (v) => (!commercialOnly || v.isCommercial) && (activePort === 'ALL' || v.port === activePort) && !parseMovementDate(v)
   ).length;
-  $('manoeuvresNoTime').textContent = noTimeCount
-    ? `${noTimeCount} navire${noTimeCount > 1 ? 's' : ''} dans e-fiche sans heure publiée — ${noTimeCount > 1 ? 'ils' : 'il'} ne ${noTimeCount > 1 ? 'peuvent' : 'peut'} pas être placé${noTimeCount > 1 ? 's' : ''} dans les 48 h.`
+  $('tlNoTime').textContent = noTimeCount
+    ? `${noTimeCount} navire${noTimeCount > 1 ? 's' : ''} dans e-fiche sans heure publiée — ${noTimeCount > 1 ? 'ils' : 'il'} ne ${noTimeCount > 1 ? 'peuvent' : 'peut'} pas être placé${noTimeCount > 1 ? 's' : ''} dans la timeline.`
     : '';
 
-  const container = $('manoeuvresList');
-  if (!filtered.length) {
-    container.innerHTML =
-      '<div class="glass empty-state">Aucune manœuvre dans les prochaines 48 h pour ce filtre.</div>';
-  } else {
-    let html = '';
-    let currentDay = null;
-    for (const { v, date } of filtered) {
-      const key = dayKey(date);
-      if (key !== currentDay) {
-        currentDay = key;
-        html += `<h3 class="man-day">${dayLabel(date)} · ${date.toLocaleDateString('fr-CA', { day: 'numeric', month: 'short' })}</h3>`;
-      }
-      const flag = manoeuvreDiff.newIds.includes(v.id)
-        ? 'new'
-        : manoeuvreDiff.timeChanged[v.id]
-          ? 'changed'
-          : null;
-      html += manoeuvreCardHTML(v, date, flag);
-    }
-    container.innerHTML = html;
+  // Grille des heures (00:00 – 23:00), une seule fois par rendu.
+  const track = $('tlTrack');
+  track.querySelectorAll('.tl-hour').forEach((el) => el.remove());
+  const hoursFrag = document.createDocumentFragment();
+  for (let h = 0; h < 24; h++) {
+    const row = document.createElement('div');
+    row.className = 'tl-hour';
+    row.innerHTML = `<span class="tl-h-label">${String(h).padStart(2, '0')}:00</span>`;
+    hoursFrag.appendChild(row);
   }
+  track.insertBefore(hoursFrag, $('tlNowLine'));
+
+  // Blocs de manœuvres.
+  const blocksEl = $('tlBlocks');
+  const positioned = layoutBlocks(filtered);
+  blocksEl.innerHTML = positioned.map(timelineBlockHTML).join('');
+  blocksEl.querySelectorAll('.tl-block').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.block;
+      const found = filtered.find(({ v }) => v.id === id);
+      if (!found) return;
+      selectedBlockId = selectedBlockId === id ? null : id;
+      renderTimeline();
+      if (selectedBlockId) {
+        $('tlDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  });
+
+  // Ligne « maintenant » (seulement sur le jour courant).
+  updateNowLine();
+
+  // Détail de la manœuvre sélectionnée (conservé entre les rendus).
+  const selected = selectedBlockId
+    ? filtered.find(({ v }) => v.id === selectedBlockId)
+    : null;
+  if (selected) renderTimelineDetail(selected.v, selected.date);
+  else if (selectedBlockId) { selectedBlockId = null; renderTimelineDetail(null); }
+  else renderTimelineDetail(null);
+
+  // État vide : le jour n'a aucune manœuvre publiée.
+  $('tlEmpty').hidden = filtered.length > 0;
+  $('tlBody').style.display = filtered.length ? '' : 'none';
 
   // Manœuvres disparues de l'e-fiche (heure encore à venir).
-  const goneEl = $('manoeuvresGone');
+  const goneEl = $('tlGone');
   const gone = manoeuvreDiff.disappeared
     .map((v) => ({ v, date: parseMovementDate(v) }))
     .filter(({ date }) => date && date.getTime() >= Date.now());
@@ -472,16 +646,32 @@ function renderManoeuvres() {
       '<h3>Disparues de l’e-fiche</h3>' +
       '<p>Ces manœuvres étaient dans la dernière version d’e-fiche et n’y sont plus. ' +
       'Aucune raison connue — vérifie auprès du dispatch ou sur e-fiche direct.</p>' +
-      gone
-        .map(({ v, date }) => manoeuvreCardHTML({ ...v, name: v.name }, date, null))
-        .join('');
+      '<ul>' +
+      gone.map(({ v, date }) =>
+        `<li><strong>${v.name}</strong> — ${movementBadge(v)} • ${v.berthCode} • ${formatMovementTime(v.movementTime)}</li>`
+      ).join('') +
+      '</ul>';
   }
 }
 
-function updateCountdowns() {
-  document.querySelectorAll('.man-countdown[data-time]').forEach((el) => {
+function updateNowLine() {
+  const nowLine = $('tlNowLine');
+  const isToday = dayKey(viewDate) === dayKey(new Date());
+  if (!isToday) { nowLine.hidden = true; return; }
+  const now = new Date();
+  nowLine.style.top = `${topForDate(now).toFixed(1)}px`;
+  $('tlNowLabel').textContent =
+    `maintenant ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  nowLine.hidden = false;
+}
+
+// Rafraîchit la ligne « maintenant » et les comptes à rebours sans
+// reconstruire toute la timeline (toutes les 60 s).
+function updateTimelineLive() {
+  updateNowLine();
+  document.querySelectorAll('[data-time]').forEach((el) => {
     const date = new Date(Number(el.dataset.time));
-    if (!Number.isNaN(date.getTime())) el.textContent = countdownLabel(date);
+    if (!Number.isNaN(date.getTime())) el.textContent = relativeTimeLabel(date);
   });
 }
 
@@ -609,66 +799,15 @@ function showToast(msg) {
   setTimeout(() => banner.classList.remove('visible'), 2800);
 }
 
-function renderAll() {
-  renderManoeuvres();
+function renderVessels() {
   const visibleAll = vessels.filter((v) => !commercialOnly || v.isCommercial);
-  const visiblePort = visibleAll.filter((v) => activePort === 'ALL' || v.port === activePort);
-  const excludedCount = vessels.filter((v) => !v.isCommercial).length;
-
   $('countPortAll').textContent = visibleAll.length;
   $('countPortTrv').textContent = visibleAll.filter((v) => v.port === 'TRV').length;
   $('countPortBec').textContent = visibleAll.filter((v) => v.port === 'BEC').length;
-  $('statArrivals').textContent = visiblePort.filter((v) => v.movement === 'arrival').length;
-  $('statDepartures').textContent = visiblePort.filter((v) => v.movement === 'departure').length;
-  $('excludedCountLabel').textContent = `${excludedCount} remorqueurs/taxis masqués`;
-
-  const becList = sortedVessels(visibleAll.filter((v) => v.port === 'BEC'));
-  const trvList = sortedVessels(visibleAll.filter((v) => v.port === 'TRV'));
-  $('quickBecCount').textContent = `${becList.length} navires`;
-  $('quickTrvCount').textContent = `${trvList.length} navires`;
-  if (becList[0]) {
-    $('quickBecName').textContent = becList[0].name;
-    $('quickBecMeta').textContent = `${becList[0].berthCode} • ${String(becList[0].orderTime).slice(5)}`;
-  }
-  if (trvList[0]) {
-    $('quickTrvName').textContent = trvList[0].name;
-    $('quickTrvMeta').textContent = `${trvList[0].berthCode} • ${String(trvList[0].orderTime).slice(5)}`;
-  }
-
-  // Vedette : le navire épinglé par l'utilisateur d'abord, sinon le prochain
-  // mouvement vérifié (heure la plus proche), jamais un choix arbitraire.
-  const pinnedId = localStorage.getItem(PIN_KEY);
-  const sortedPort = sortedVessels(visiblePort);
-  const spot = (pinnedId && sortedPort.find((v) => v.id === pinnedId)) || sortedPort[0];
-  if (spot) {
-    $('spotlightSection').classList.remove('hidden');
-    $('spotName').textContent = spot.name;
-    const badge = $('spotBadge');
-    badge.textContent = movementBadge(spot);
-    badge.classList.toggle('departure', spot.movement === 'departure');
-    $('spotPilotStatus').textContent = pilotLabel(spot);
-    const route = [spot.origin, spot.waypoint, spot.berthCode].filter(Boolean).join(' → ');
-    $('spotSub').textContent =
-      `${spot.pilotClass !== '—' ? `Classe ${spot.pilotClass} • ` : ''}Tirant d’eau ${spot.draft}` +
-      `${spot.transitDuration !== '—' ? ` • Transit ${spot.transitDuration}` : ''}`;
-    $('spotBerth').textContent = spot.berthCode;
-    $('spotBerthDesc').textContent = spot.berthDesc;
-    $('spotOrigin').textContent = spot.origin || '—';
-    $('spotWaypoint').textContent = spot.waypoint ? `📍 ${spot.waypoint}` : '📍 —';
-    $('spotSpeed').textContent = spot.speed === '—' ? 'Vitesse —' : `${spot.speed}`;
-    $('spotDest').textContent = route || spot.berthCode;
-    $('spotVerifyRow').innerHTML = `${aisBadgeHTML(spot)}${verifyLinksHTML(spot)}`;
-  } else {
-    $('spotlightSection').classList.add('hidden');
-    $('spotVerifyRow').innerHTML = '';
-  }
+  $('excludedCountLabel').textContent = `${vessels.filter((v) => !v.isCommercial).length} remorqueurs/taxis masqués`;
 
   const list = sortedVessels(getFilteredVessels());
   const container = $('vesselListContainer');
-  if (compactMode) {
-    container.innerHTML = '';
-    return;
-  }
   if (!list.length) {
     container.innerHTML =
       '<div class="glass empty-state">Aucun navire commercial ne correspond à ce filtre.</div>';
@@ -678,8 +817,7 @@ function renderAll() {
     .map((v) => {
       const isArr = v.movement === 'arrival';
       const portCls = v.port === 'BEC' ? 'port-bec' : 'port-trv';
-      const moveCls = isArr ? 'arrival' : 'departure';
-      const pinned = localStorage.getItem(PIN_KEY) === v.id;
+      const moveCls = v.movement === 'shift' ? 'shift' : isArr ? 'arrival' : 'departure';
       return `<article class="glass vessel-card">
         <div class="vessel-head">
           <div>
@@ -691,9 +829,6 @@ function renderAll() {
             </div>
             <p class="vessel-sub">${v.berthDesc}${v.transitDuration !== '—' ? ` • Transit ${v.transitDuration}` : ''}</p>
           </div>
-          <button type="button" data-pin="${v.id}" class="pin-btn${pinned ? ' pinned' : ''}" title="Épingler en vedette">
-            ${pinned ? '★ Vedette' : '☆ Épingler'}
-          </button>
         </div>
         <div class="vessel-grid">
           <div><span class="lbl">Quai</span><strong>${v.berthCode}</strong></div>
@@ -704,16 +839,11 @@ function renderAll() {
       </article>`;
     })
     .join('');
+}
 
-  container.querySelectorAll('.pin-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.pin;
-      if (localStorage.getItem(PIN_KEY) === id) localStorage.removeItem(PIN_KEY);
-      else localStorage.setItem(PIN_KEY, id);
-      renderAll();
-      showToast('Vedette mise à jour ✓');
-    });
-  });
+function renderAll() {
+  renderTimeline();
+  renderVessels();
 }
 
 /* ---------- Import collé depuis e-fiche (même nettoyage que le robot) ---------- */
@@ -783,28 +913,62 @@ document.addEventListener('DOMContentLoaded', () => {
     pwaBtn.classList.remove('visible');
   });
 
+  // Onglets de port.
   document.querySelectorAll('.port-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
       activePort = tab.dataset.port;
       document.querySelectorAll('.port-tab').forEach((t) => t.classList.toggle('active', t === tab));
       $('headerPortCodeLabel').textContent = activePort === 'ALL' ? 'TRV + BEC' : activePort;
+      selectedBlockId = null;
       renderAll();
     });
   });
 
+  // Onglets principaux : Timeline / Navires.
+  document.querySelectorAll('.main-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeView = tab.dataset.view;
+      document.querySelectorAll('.main-tab').forEach((t) => t.classList.toggle('active', t === tab));
+      $('timelineView').hidden = activeView !== 'timeline';
+      $('naviresView').hidden = activeView !== 'navires';
+      if (activeView === 'timeline') renderTimeline();
+      else renderVessels();
+    });
+  });
+
+  // Navigation de jour de la timeline.
+  $('tlPrevDay').addEventListener('click', () => {
+    const days = getAvailableDays();
+    const prev = [...days].reverse().find((d) => d < viewDate);
+    if (prev) { viewDate = prev; selectedBlockId = null; renderTimeline(); }
+  });
+  $('tlNextDay').addEventListener('click', () => {
+    const days = getAvailableDays();
+    const next = days.find((d) => d > viewDate);
+    if (next) { viewDate = next; selectedBlockId = null; renderTimeline(); }
+  });
+  $('tlTodayBtn').addEventListener('click', () => {
+    viewDate = startOfDay(new Date());
+    selectedBlockId = null;
+    renderTimeline();
+  });
+
+  // Filtres de la timeline.
+  document.querySelectorAll('[data-tfilter]').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      activeTimelineFilter = pill.dataset.tfilter;
+      document.querySelectorAll('[data-tfilter]').forEach((p) => p.classList.toggle('active', p === pill));
+      selectedBlockId = null;
+      renderTimeline();
+    });
+  });
+
+  // Filtres de la vue Navires.
   document.querySelectorAll('.filter-pill[data-filter]').forEach((pill) => {
     pill.addEventListener('click', () => {
       activeFilter = pill.dataset.filter;
       document.querySelectorAll('.filter-pill[data-filter]').forEach((p) => p.classList.toggle('active', p === pill));
-      renderAll();
-    });
-  });
-
-  document.querySelectorAll('[data-mfilter]').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      activeManoeuvreFilter = pill.dataset.mfilter;
-      document.querySelectorAll('[data-mfilter]').forEach((p) => p.classList.toggle('active', p === pill));
-      renderManoeuvres();
+      renderVessels();
     });
   });
 
@@ -812,21 +976,13 @@ document.addEventListener('DOMContentLoaded', () => {
     commercialOnly = !commercialOnly;
     $('toggleCommercialOnly').classList.toggle('off', !commercialOnly);
     $('commercialBadgeState').textContent = commercialOnly ? 'ACTIF' : 'TOUS';
+    selectedBlockId = null;
     renderAll();
   });
 
-  $('btnToggleLayout').addEventListener('click', () => {
-    compactMode = !compactMode;
-    $('layoutModeLabel').textContent = compactMode ? 'Vue Complète' : 'Mode Widget';
-    $('fullControlsBar').classList.toggle('hidden', compactMode);
-    renderAll();
-  });
-
-  $('quickCardBec').addEventListener('click', () => document.querySelector('[data-port="BEC"]').click());
-  $('quickCardTrv').addEventListener('click', () => document.querySelector('[data-port="TRV"]').click());
   $('searchInput').addEventListener('input', (e) => {
     searchQuery = e.target.value.trim();
-    renderAll();
+    renderVessels();
   });
 
   const importModal = $('importModal');
@@ -859,7 +1015,6 @@ document.addEventListener('DOMContentLoaded', () => {
   $('btnResetSeed').addEventListener('click', () => {
     try {
       localStorage.removeItem(CACHE_KEY);
-      localStorage.removeItem(PIN_KEY);
       localStorage.removeItem(PREV_KEY);
       localStorage.removeItem(DIFF_KEY);
       manoeuvreDiff = { newIds: [], timeChanged: {}, disappeared: [] };
@@ -888,5 +1043,5 @@ document.addEventListener('DOMContentLoaded', () => {
   tryFetchAutoFeed(true);
   setInterval(() => tryFetchAutoFeed(true), REFRESH_MS);
   setInterval(updateFreshness, 60_000);
-  setInterval(updateCountdowns, 60_000);
+  setInterval(updateTimelineLive, 60_000);
 });

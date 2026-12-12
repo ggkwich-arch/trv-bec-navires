@@ -9,16 +9,24 @@ d'après l'e-fiche du Pilotage Saint-Laurent (APL).
 
 ## Ce que fait l'appli
 
-- **Mes prochaines manœuvres — 48 h :** la vue principale pour le travail sur
-  remorqueur. Arrivées, départs (et déplacements entre postes quand e-fiche
-  les publie), triés par heure, regroupés par jour (« Aujourd'hui », « Demain »),
-  avec compte à rebours (« dans 3 h 20 »), poste, tirant d'eau, statut pilote
-  et nombre de pilotes. Filtres Toutes / Arrivées / Départs.
-  Les changements depuis la dernière version d'e-fiche sont marqués :
-  « Nouveau », « Heure changée » (avec l'ancienne heure) et « Disparues de
-  l'e-fiche ». La vue dit honnêtement jusqu'où e-fiche publie : si elle ne
-  publie pas 48 h à l'avance, un avertissement l'indique au lieu de prétendre
-  couvrir les 48 h complètes.
+- **Timeline du jour :** la vue principale pour le travail sur
+  remorqueur. Une journée à la fois (flèches ← → pour changer de jour),
+  avec une ligne rouge « maintenant » et des blocs colorés placés à leur
+  heure : arrivées en vert, départs en ambre, déplacements entre postes
+  en violet (quand e-fiche les publie). Chaque bloc montre l'heure, le
+  nom du navire, le quai et le compte à rebours (« dans 2 h 15 » / « il y
+  a 30 min ») ; un toucher sur le bloc ouvre le détail complet (tirant
+  d'eau, vitesse, transit, pilotes, liens de vérification, badge AIS).
+  Filtres Toutes / Arrivées / Départs. Les changements depuis la
+  dernière version d'e-fiche sont marqués : « Nouveau », « Heure
+  changée » (avec l'ancienne heure) et « Disparues de l'e-fiche ». La
+  vue dit honnêtement jusqu'où e-fiche publie : si elle ne publie pas
+  jusqu'à la fin du jour affiché, un avertissement l'indique au lieu de
+  prétendre que le jour est complet. Les navires sans heure publiée sont
+  comptés à part sous la timeline, jamais avec une heure devinée.
+- **Onglet Navires :** tous les navires commerciaux d'e-fiche, par port
+  (TRV / BEC / les deux), avec recherche par nom ou par quai et filtres
+  arrivées / départs.
 - **Vérification supplémentaire, par navire et par manœuvre :** liens
   « Vérifier sur MarineTraffic » et « VesselFinder » (gratuits, sans clé),
   et badge « Confirmé AIS • il y a X min » (vert) ou « Non confirmé par AIS »
@@ -28,6 +36,30 @@ d'après l'e-fiche du Pilotage Saint-Laurent (APL).
 - Recherche par nom de navire ou par quai, filtres arrivées / départs.
 - Mode hors-ligne : sans réseau, les dernières données connues s'affichent avec leur date.
 - Installable sur Android (PWA).
+
+## Ce qui a changé (version 2.0.0)
+
+- **Refonte épurée (« repartir de 0 ») :** l'appli est reconstruite plus
+  simple et plus lisible. Plus de grande photo d'en-tête : un titre
+  simple, le point « en direct » et la fraîcheur des données. Le reste
+  du look est celui de la v1.4 (bleu marine profond, verre dépoli,
+  police Inter).
+- **Onglet « Timeline » (vue principale) :** la journée, un jour à la
+  fois, avec flèches ← → pour changer de jour (limitées aux jours
+  présents dans les données — pas de navigation au-delà de ce qu'e-fiche
+  a publié) et un bouton « Revenir à aujourd'hui ». Ligne rouge
+  « maintenant » quand on regarde le jour courant, blocs colorés à leur
+  heure (arrivées vert, départs ambre, déplacements violet), détail
+  complet en touchant un bloc. Les manœuvres déjà passées du jour
+  restent visibles, avec « il y a X min ».
+- **Onglet « Navires » :** la liste des navires (recherche, filtres,
+  badges AIS, liens de vérification) est conservée telle quelle.
+- **Le reste ne change pas :** robot e-fiche toutes les 15 minutes
+  (scraper grille ARIA v1.4.1), vérification AISStream, liens
+  MarineTraffic / VesselFinder, détection des changements (Nouveau,
+  Heure changée, Disparues), horizon honnête, mode hors-ligne.
+  Service worker passé en `trv-bec-v10` pour que les téléphones
+  prennent la nouvelle version (vider le cache si l'ancien persiste).
 
 ## Ce qui a changé (version 1.4.0)
 
@@ -133,10 +165,10 @@ d'après l'e-fiche du Pilotage Saint-Laurent (APL).
 - Les heures sont celles d'e-fiche ; si e-fiche change de mise en page, le robot
   peut échouer — le workflow ouvre alors une issue GitHub d'alerte et les
   anciennes données restent affichées avec leur date.
-- **Horizon 48 h :** l'e-fiche ne publie pas forcément 48 h à l'avance — la
-  vue l'affiche (« e-fiche publiée jusqu'au … ») au lieu de prétendre couvrir
-  les 48 h. La portée réelle ne sera connue qu'après le premier lancement du
-  robot en production.
+- **Horizon de publication :** l'e-fiche ne publie pas forcément 48 h à
+  l'avance — la timeline l'affiche (« e-fiche publiée jusqu'au … ») au
+  lieu de prétendre que le jour affiché est complet. La navigation de
+  jour s'arrête au dernier jour présent dans les données.
 - **Déplacements entre postes :** ils n'apparaissent que si e-fiche les
   publie comme tels. Si e-fiche ne les distingue pas des arrivées/départs,
   la vue ne peut pas les deviner.
@@ -144,8 +176,8 @@ d'après l'e-fiche du Pilotage Saint-Laurent (APL).
   calculés en comparant avec la dernière version connue gardée sur le
   téléphone (localStorage). Au tout premier chargement, rien n'est marqué.
   Une manœuvre disparue n'a jamais de raison inventée.
-- Un navire sans heure publiée dans e-fiche ne peut pas être placé dans les
-  48 h : il est compté à part sous la liste, jamais avec une heure devinée.
+- Un navire sans heure publiée dans e-fiche ne peut pas être placé dans la
+  timeline : il est compté à part sous la timeline, jamais avec une heure devinée.
 
 ## Appliquer cette version
 

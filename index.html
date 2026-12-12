@@ -17,7 +17,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <!-- Aucune dépendance externe : pas de Tailwind CDN, pas de Google Fonts.
+  <!-- Aucune dépendance externe : pas de Tailwind CDN.
        Tout le style est dans styles.css, tout le code est dans app.js :
        le site fonctionne hors-ligne et pèse quelques dizaines de Ko. -->
   <link rel="stylesheet" href="styles.css" />
@@ -26,24 +26,26 @@
 <body>
   <main class="app">
 
-    <!-- Barre du haut -->
-    <div class="topbar">
+    <!-- En-tête épuré : titre, point « en direct », fraîcheur -->
+    <header class="slim-header">
+      <div class="slim-title-row">
+        <h1>TRV &amp; BEC <span class="hl">Navires</span></h1>
+        <div class="top-actions">
+          <button id="btnOpenImportModal" type="button" class="icon-btn" title="Coller ou synchroniser depuis e-fiche" aria-label="Coller depuis e-fiche">↻</button>
+          <button id="btnOpenInstallModal" type="button" class="pill-btn green" title="Installer en Application / Mises à jour auto">
+            <span aria-hidden="true">▣</span><span>App</span>
+          </button>
+          <a href="https://efiche.live.pilotagestlaurent.gc.ca/" target="_blank" rel="noopener noreferrer" class="hero-link">
+            <span>e-fiche direct</span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
       <div class="status-pill">
         <span id="liveDot" class="live-dot"></span>
         <span>e-fiche APL • <strong id="headerPortCodeLabel">TRV + BEC</strong></span>
-        <span class="fresh"><span id="lastSyncLabel">…</span> <span id="freshLabel"></span></span>
+        <span class="fresh"><span id="freshLabel"></span></span>
       </div>
-      <div class="top-actions">
-        <button id="btnToggleLayout" type="button" class="pill-btn" title="Basculer entre la Vue Complète et le Mode Widget">
-          <span aria-hidden="true">▦</span>
-          <span id="layoutModeLabel">Mode Widget</span>
-        </button>
-        <button id="btnOpenImportModal" type="button" class="icon-btn" title="Coller ou synchroniser depuis e-fiche" aria-label="Coller depuis e-fiche">↻</button>
-        <button id="btnOpenInstallModal" type="button" class="pill-btn green" title="Installer en Application / Mises à jour auto">
-          <span aria-hidden="true">▣</span><span>App</span>
-        </button>
-      </div>
-    </div>
+    </header>
 
     <!-- Bouton d'installation PWA (apparaît quand le navigateur le propose) -->
     <button id="btnNativePwaInstall" type="button" class="install-banner">
@@ -59,36 +61,6 @@
     <div id="offlineNote" class="offline-note" role="status">
       📶 <span id="offlineNoteText"></span>
     </div>
-
-    <!-- Hero : décor en CSS/SVG, aucune image intégrée de 1 Mo -->
-    <section class="hero" aria-label="Trois-Rivières et Bécancour">
-      <div class="hero-art" aria-hidden="true">
-        <img src="hero.jpg" alt="" />
-      </div>
-      <div class="hero-overlay"></div>
-      <div class="hero-top">
-        <span class="hero-chip">⚓ <span id="heroBadgeText">Trois-Rivières (TRV) &amp; Bécancour (BEC)</span></span>
-        <a href="https://efiche.live.pilotagestlaurent.gc.ca/" target="_blank" rel="noopener noreferrer" class="hero-link">
-          <span>e-fiche direct</span><span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div class="hero-bottom">
-        <div>
-          <p class="kicker">Rive-Nord (TRV) &amp; Rive-Sud (BEC)</p>
-          <h1>Mouvements <span class="hl">Commerciaux</span></h1>
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat green">
-            <div id="statArrivals" class="num">0</div>
-            <div class="lbl">Arrivées</div>
-          </div>
-          <div class="hero-stat blue">
-            <div id="statDepartures" class="num">0</div>
-            <div class="lbl">Départs</div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- Onglets de port -->
     <div class="port-tabs" role="tablist" aria-label="Port">
@@ -114,90 +86,73 @@
       </button>
     </div>
 
-    <!-- Vue principale : mes prochaines manœuvres — 48 h -->
-    <section id="manoeuvresSection" class="manoeuvres" aria-label="Prochaines manœuvres — 48 heures">
-      <div class="man-head">
-        <div>
-          <h2>⚓ Mes prochaines manœuvres</h2>
-          <p id="manoeuvreCount" class="man-count">Chargement…</p>
+    <!-- Onglets principaux : Timeline / Navires -->
+    <div class="main-tabs" role="tablist" aria-label="Vue principale">
+      <button type="button" data-view="timeline" class="main-tab active" role="tab">🕐 Timeline</button>
+      <button type="button" data-view="navires" class="main-tab" role="tab">🚢 Navires</button>
+    </div>
+
+    <!-- Vue principale : Timeline d'un jour -->
+    <section id="timelineView" class="view" aria-label="Timeline des manœuvres du jour">
+      <div class="day-nav">
+        <button id="tlPrevDay" type="button" class="day-arrow" aria-label="Jour précédent">←</button>
+        <div class="day-label-wrap">
+          <div id="tlDayLabel" class="day-label">Aujourd'hui</div>
+          <div id="tlDaySub" class="day-sub">—</div>
         </div>
-        <span class="man-horizon-badge">48 h</span>
+        <button id="tlNextDay" type="button" class="day-arrow" aria-label="Jour suivant">→</button>
+        <button id="tlTodayBtn" type="button" class="today-btn" hidden>Revenir à aujourd'hui</button>
       </div>
-      <p id="manoeuvreHorizon" class="man-horizon"></p>
-      <p id="manoeuvreHorizonWarn" class="man-horizon-warn" role="status" hidden></p>
+
+      <p id="tlCount" class="tl-count">Chargement…</p>
+      <p id="tlHorizon" class="tl-horizon"></p>
+      <p id="tlHorizonWarn" class="tl-horizon-warn" role="status" hidden></p>
       <p id="aisStatusLine" class="ais-status-line" role="status" hidden></p>
-      <div class="filter-pills man-filters" role="group" aria-label="Filtrer les manœuvres">
-        <button type="button" data-mfilter="all" class="filter-pill active">Toutes</button>
-        <button type="button" data-mfilter="arrival" class="filter-pill">↓ Arrivées</button>
-        <button type="button" data-mfilter="departure" class="filter-pill">↑ Départs</button>
-        <button type="button" data-mfilter="shift" class="filter-pill" id="manFilterShift" hidden>↔ Déplacements</button>
+
+      <div class="filter-pills tl-filters" role="group" aria-label="Filtrer les manœuvres">
+        <button type="button" data-tfilter="all" class="filter-pill active">Toutes</button>
+        <button type="button" data-tfilter="arrival" class="filter-pill">↓ Arrivées</button>
+        <button type="button" data-tfilter="departure" class="filter-pill">↑ Départs</button>
+        <button type="button" data-tfilter="shift" class="filter-pill" id="tlFilterShift" hidden>↔ Déplacements</button>
       </div>
-      <div id="manoeuvresList" class="man-list"></div>
-      <div id="manoeuvresGone" class="man-gone" hidden></div>
-      <p id="manoeuvresNoTime" class="man-notime"></p>
+
+      <div class="timeline" id="tlBody">
+        <div class="tl-track" id="tlTrack">
+          <div id="tlNowLine" class="tl-now" hidden><span id="tlNowLabel" class="tl-now-label"></span></div>
+          <div id="tlBlocks" class="tl-blocks"></div>
+        </div>
+      </div>
+
+      <div id="tlDetail" class="tl-detail" hidden></div>
+      <div id="tlEmpty" class="glass empty-state" hidden>Aucune manœuvre publiée pour ce jour.</div>
+
+      <div id="tlGone" class="tl-gone" hidden></div>
+      <p id="tlNoTime" class="tl-notime"></p>
     </section>
 
-    <!-- Vedette : prochain mouvement vérifié (ou navire épinglé par l'utilisateur) -->
-    <section id="spotlightSection" class="card-compact spotlight" aria-label="Prochain mouvement">
-      <div class="spot-head">
-        <span class="live-label"><span class="live-dot"></span> Prochain mouvement en direct (TRV &amp; BEC)</span>
-        <span id="spotPilotStatus" class="spot-status">—</span>
+    <!-- Vue Navires : liste des navires -->
+    <section id="naviresView" class="view" aria-label="Liste des navires" hidden>
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="mag" aria-hidden="true">🔍</span>
+          <input id="searchInput" type="text" placeholder="Rechercher un navire ou un quai (ex : TANJA, BEC5, TRV19)…" autocomplete="off" />
+        </div>
+        <div class="filter-pills">
+          <button type="button" data-filter="all" class="filter-pill active">Tous</button>
+          <button type="button" data-filter="arrival" class="filter-pill">↓ Arrivées</button>
+          <button type="button" data-filter="departure" class="filter-pill">↑ Départs</button>
+        </div>
       </div>
-      <div class="spot-name-row">
-        <h2 id="spotName" class="spot-name">—</h2>
-        <span id="spotBadge" class="spot-badge">—</span>
+
+      <div id="vesselListContainer" class="vessel-list">
+        <div class="glass empty-state">Chargement des navires depuis e-fiche…</div>
       </div>
-      <p id="spotSub" class="spot-sub">—</p>
-      <div class="spot-route">
-        <span id="spotOrigin">—</span>
-        <span id="spotWaypoint" class="way">📍 —</span>
-        <span id="spotSpeed">Vitesse —</span>
-        <span id="spotDest">—</span>
-      </div>
-      <div class="spot-berth" style="margin-top:0.5rem; text-align:left;">
-        <span id="spotBerth" class="code">—</span>
-        <span id="spotBerthDesc" class="desc">—</span>
-      </div>
-      <div id="spotVerifyRow" class="spot-verify"></div>
     </section>
-
-    <!-- Raccourcis par port -->
-    <div id="compactQuickGrid" class="quick-grid">
-      <button type="button" id="quickCardBec" class="glass quick-card">
-        <div class="q-head"><span>🏭 Bécancour</span><span class="q-count" id="quickBecCount">0 navires</span></div>
-        <div class="q-name" id="quickBecName">—</div>
-        <div class="q-meta" id="quickBecMeta">—</div>
-      </button>
-      <button type="button" id="quickCardTrv" class="glass quick-card">
-        <div class="q-head"><span>⚓ Trois-Rivières</span><span class="q-count" id="quickTrvCount">0 navires</span></div>
-        <div class="q-name" id="quickTrvName">—</div>
-        <div class="q-meta" id="quickTrvMeta">—</div>
-      </button>
-    </div>
-
-    <!-- Recherche et filtres -->
-    <div id="fullControlsBar" class="controls">
-      <div class="search-wrap">
-        <span class="mag" aria-hidden="true">🔍</span>
-        <input id="searchInput" type="text" placeholder="Rechercher un navire ou un quai (ex : TANJA, BEC5, TRV19)…" autocomplete="off" />
-      </div>
-      <div class="filter-pills">
-        <button type="button" data-filter="all" class="filter-pill active">Tous</button>
-        <button type="button" data-filter="arrival" class="filter-pill">↓ Arrivées</button>
-        <button type="button" data-filter="departure" class="filter-pill">↑ Départs</button>
-      </div>
-    </div>
-
-    <!-- Liste des navires (remplie depuis data/vessels.json uniquement) -->
-    <div id="vesselListContainer" class="vessel-list">
-      <div class="glass empty-state">Chargement des navires depuis e-fiche…</div>
-    </div>
 
     <!-- Source et limites, toujours visibles -->
     <footer class="source-footer">
-      <strong>Données e-fiche — Pilotage Saint-Laurent (APL) : c'est le planning, pas de l'AIS en direct.</strong><br />
+      <strong>Données : e-fiche — Pilotage Saint-Laurent (APL) — information seulement, pas pour la navigation.</strong><br />
       Vérification supplémentaire : liens MarineTraffic / VesselFinder par navire, et badge « Confirmé AIS » (AISStream) quand le robot l'a activée.<br />
-      Outil d'information seulement, pas pour naviguer ni éviter les collisions.<br />
       Dernière mise à jour : <span id="footerUpdatedAt">inconnue</span>
     </footer>
   </main>
