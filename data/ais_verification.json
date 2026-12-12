@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-12T01:18:26.377Z",
-  "checkedLabel": "Auto • 20 h 18",
+  "checkedAt": "2026-12-12T01:27:08.762Z",
+  "checkedLabel": "Auto • 20 h 27",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS pendant l’écoute (180 s, Montréal à Matane) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 54 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -48,6 +48,25 @@
   "listenSeconds": 180,
   "confirmedCount": 0,
   "expectedCount": 5,
+  "attributions": [],
+  "sources": {
+    "openwaters": {
+      "ok": true,
+      "vesselsInArea": 54,
+      "matched": 0,
+      "bySource": {
+        "aishub": 23,
+        "aisstream": 31
+      },
+      "error": null
+    },
+    "aisstream": {
+      "ok": true,
+      "messages": 38,
+      "matched": 0,
+      "error": null
+    }
+  },
   "vessels": [
     {
       "id": "federal-satsuki-qbcstn-trv10-202612112035",
@@ -56,8 +75,9 @@
       "confirmed": false,
       "lastSeenAt": null,
       "lastSeenLabel": null,
-      "latitude": null,
-      "longitude": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
       "speedKnots": null,
       "course": null,
       "navigationalStatus": null,
@@ -72,8 +92,9 @@
       "confirmed": false,
       "lastSeenAt": null,
       "lastSeenLabel": null,
-      "latitude": null,
-      "longitude": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
       "speedKnots": null,
       "course": null,
       "navigationalStatus": null,
@@ -88,8 +109,9 @@
       "confirmed": false,
       "lastSeenAt": null,
       "lastSeenLabel": null,
-      "latitude": null,
-      "longitude": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
       "speedKnots": null,
       "course": null,
       "navigationalStatus": null,
@@ -104,8 +126,9 @@
       "confirmed": false,
       "lastSeenAt": null,
       "lastSeenLabel": null,
-      "latitude": null,
-      "longitude": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
       "speedKnots": null,
       "course": null,
       "navigationalStatus": null,
@@ -120,8 +143,9 @@
       "confirmed": false,
       "lastSeenAt": null,
       "lastSeenLabel": null,
-      "latitude": null,
-      "longitude": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
       "speedKnots": null,
       "course": null,
       "navigationalStatus": null,
