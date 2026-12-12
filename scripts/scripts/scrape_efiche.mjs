@@ -47,7 +47,8 @@
 // au compte annoncé par e-fiche, avant le filtrage TRV/BEC.
 //
 // Usage : node scripts/scripts/scrape_efiche.mjs
-// Sortie : data/vessels.json
+// Sorties : data/vessels.json + data/prospect_history.json (suivi des
+// entrées en Prospect, voir plus bas).
 //
 // Les fonctions de parsing sont exportées et Playwright n'est importé que
 // dans main() : un test de parsing isolé peut donc importer ce fichier
@@ -59,6 +60,7 @@ import { fileURLToPath } from 'node:url';
 
 const EFICHE_URL = 'https://efiche.live.pilotagestlaurent.gc.ca/';
 const OUT_FILE = path.join('data', 'vessels.json');
+const PROSPECT_HISTORY_FILE = path.join('data', 'prospect_history.json');
 const MAX_ATTEMPTS = 3;
 const RETRY_DELAY_MS = 10_000;
 
@@ -323,6 +325,332 @@ export function parseRow(cells, columnMap) {
       berthDesc: isBec ? 'Port de Bécancour' : 'Port de Trois-Rivières',
     },
     reason: null,
+  };
+}
+
+/* ---------- Suivi des entrées en Prospect ----------
+ *
+ * Gordon veut savoir combien de fois une manœuvre s'est « mise en
+ * prospect » (1er, 2e, 3e…) : un navire remis en prospect plusieurs fois,
+ * c'est un horaire qui glisse. Le robot n'a pas de mémoire entre deux
+ * runs GitHub Actions, donc l'état vit dans data/prospect_history.json,
+ * commité par le workflow à chaque run (voir git add dans le workflow).
+ *
+ * Identité d'une manœuvre à travers les runs : l'id de vessels.json
+ * contient l'heure d'ordre, qui change justement quand ça glisse — il ne
+ * peut donc pas servir d'identité. On apparie plutôt chaque manœuvre du
+ * run courant à une entrée suivie par : même nom de navire, même type de
+ * mouvement (arrivée/départ/déplacement), heure d'ordre à ±72 h de la
+ * DERNIÈRE heure d'ordre vue pour cette entrée (un glissement graduel,
+ * run après run, reste donc apparié même s'il dépasse 72 h au total),
+ * et au moins un point commun de route (origine, destination, quai ou
+ * port). Parmi les candidates, la plus proche en heure d'ordre gagne,
+ * chaque entrée ne sert qu'une fois par run, et l'appariement global se
+ * fait du plus petit écart au plus grand — deux tronçons du même navire
+ * dans le même run ne se volent pas leur historique.
+ *
+ * Cas limites, tranchés ainsi :
+ * - Changement de quai (TRV9 → TRV10, même origine) : même manœuvre,
+ *   l'entrée suit le nouveau quai.
+ * - TRV9 → TRVA (mouillage) : ce tronçon ne touche plus un quai, il
+ *   sort de vessels.json; la manœuvre est « disparue ». Si elle revient
+ *   vers un quai en Prospect, c'est une réapparition = nouvelle entrée.
+ * - Même navire, deux visites rapprochées : si la première manœuvre a
+ *   disparu après un statut Sailing/Dispatched, elle est fermée et ne
+ *   peut plus être réappariée — la visite suivante repart à 1. Si elle a
+ *   disparu en Prospect/Order Confirmed puis réapparaît, on considère
+ *   que c'est la même manœuvre annulée puis redéposée.
+ * - Glissement d'un coup de plus de 72 h entre deux runs, ou changement
+ *   de type de mouvement : nouvelle entrée suivie, compteur reparti.
+ *   C'est une limite assumée plutôt qu'un appariement deviné.
+ *
+ * Comptage — une « entrée en Prospect » est comptée seulement sur
+ * transition, jamais à chaque run :
+ * - manœuvre jamais vue, en Prospect : 1 (voir amorçage ci-dessous);
+ * - présente au run précédent avec un autre statut, maintenant
+ *   Prospect : +1;
+ * - absente au run précédent, réapparaît en Prospect : +1 (même si son
+ *   dernier statut vu était déjà Prospect : elle avait disparu);
+ * - Prospect stable d'un run à l'autre : rien;
+ * - statut inconnu (« — ») : ni transition ni mise à jour du dernier
+ *   statut, pour ne pas fabriquer un aller-retour sur un trou de lecture.
+ * Un run rejoué ne recompte pas : à heure d'observation égale ou
+ * antérieure au dernier run enregistré, l'état est retourné tel quel;
+ * et même rejoué plus tard avec les mêmes données, les transitions
+ * ci-dessus ne se redéclenchent pas (statut et présence déjà à jour).
+ *
+ * Amorçage honnête : au tout premier run (fichier absent ou corrompu),
+ * les prospects déjà là reçoivent count=1 avec seeded=true. Ce n'est pas
+ * un vrai « premier » historique — on ne sait pas ce qui s'est passé
+ * avant le suivi. L'interface n'affiche donc le badge « Prospect ×N »
+ * qu'à partir de 2 (une 2e entrée vraiment observée), et le détail dit
+ * depuis quand le suivi existe.
+ *
+ * Élagage : entrées absentes et non vues depuis plus de 14 jours
+ * retirées; l'historique d'heures d'entrée est plafonné aux 10
+ * dernières (le compteur, lui, reste le total).
+ */
+
+const PROSPECT_MATCH_WINDOW_MS = 72 * 3600 * 1000;
+const PROSPECT_PRUNE_MS = 14 * 24 * 3600 * 1000;
+const PROSPECT_MAX_ENTRIES_KEPT = 10;
+
+export function isProspectStatus(status) {
+  return /^prospect\b/i.test(String(status || '').trim());
+}
+
+function isKnownStatus(status) {
+  const s = String(status || '').trim();
+  return Boolean(s) && s !== '—' && s !== '-';
+}
+
+function isClosedStatus(status) {
+  return /^(sailing|dispatched)\b/i.test(String(status || '').trim());
+}
+
+// État vide d'amorçage. trackingSince = première observation du suivi.
+export function emptyProspectState(observedAt) {
+  return {
+    version: 1,
+    trackingSince: observedAt,
+    lastRunAt: null,
+    entries: [],
+  };
+}
+
+// Lit l'état commité. Absent, illisible ou forme inattendue = amorçage
+// propre (null), jamais un plantage du robot.
+export function parseProspectState(text) {
+  if (!text) return null;
+  try {
+    const data = JSON.parse(text);
+    if (!data || typeof data !== 'object' || !Array.isArray(data.entries)) return null;
+    const entries = data.entries.filter(
+      (e) =>
+        e &&
+        typeof e === 'object' &&
+        typeof e.id === 'string' &&
+        typeof e.name === 'string' &&
+        typeof e.movement === 'string' &&
+        Number.isFinite(e.prospectCount)
+    );
+    return {
+      version: 1,
+      trackingSince:
+        typeof data.trackingSince === 'string' ? data.trackingSince : null,
+      lastRunAt: typeof data.lastRunAt === 'string' ? data.lastRunAt : null,
+      entries,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function loadProspectState() {
+  try {
+    const text = fs.readFileSync(PROSPECT_HISTORY_FILE, 'utf8');
+    const state = parseProspectState(text);
+    if (!state) {
+      console.warn(
+        `${PROSPECT_HISTORY_FILE} illisible ou forme inattendue : suivi des prospects réamorcé.`
+      );
+    }
+    return state;
+  } catch {
+    return null; // absent au premier run : normal
+  }
+}
+
+function prospectEntryId(vessel, taken) {
+  const base =
+    `${slugify(vessel.name)}-${vessel.movement}-` +
+    (vessel.orderTime ? vessel.orderTime.replace(/[^0-9]/g, '') : 'sans-heure');
+  let id = base;
+  let n = 2;
+  while (taken.has(id)) id = `${base}-${n++}`;
+  return id;
+}
+
+// Écart d'appariement entre une manœuvre du run et une entrée suivie,
+// ou null si ce n'est pas la même manœuvre. Plus petit = plus proche.
+function prospectMatchScore(entry, vessel) {
+  if (entry.closed) return null;
+  if (entry.name !== vessel.name || entry.movement !== vessel.movement) return null;
+  const routeCommon =
+    (entry.origin && vessel.origin && entry.origin === vessel.origin) ||
+    (entry.destination && vessel.destination && entry.destination === vessel.destination) ||
+    (entry.berthCode && vessel.berthCode && entry.berthCode === vessel.berthCode) ||
+    (entry.port && vessel.port && entry.port === vessel.port);
+  if (!routeCommon) return null;
+  const entryOrder = parseWallTime(entry.lastOrderTime);
+  const vesselOrder = parseWallTime(vessel.orderTime);
+  if (!entryOrder || !vesselOrder) return 0; // sans heure des deux côtés : nom+route suffisent
+  const diff = Math.abs(vesselOrder.getTime() - entryOrder.getTime());
+  if (diff > PROSPECT_MATCH_WINDOW_MS) return null;
+  // À écart d'heure comparable, même quai/destination d'abord.
+  const routePenalty =
+    entry.destination === vessel.destination && entry.origin === vessel.origin ? 0 : 3600 * 1000;
+  return diff + routePenalty;
+}
+
+// Met à jour le suivi avec les manœuvres d'un run et annote chaque
+// manœuvre (prospectCount, prospectEntries, prospectSeeded,
+// prospectTrackingSince). Fonction pure : ni fichier, ni réseau —
+// l'heure d'observation est fournie par l'appelant.
+export function updateProspectHistory(previousState, vessels, observedAt) {
+  const observedMs = Date.parse(observedAt);
+  const bootstrap = !previousState;
+  const state = bootstrap
+    ? emptyProspectState(observedAt)
+    : JSON.parse(JSON.stringify(previousState));
+  if (!state.trackingSince) state.trackingSince = observedAt;
+
+  // Appariement global, du plus petit écart au plus grand.
+  const pairs = [];
+  vessels.forEach((vessel, vi) => {
+    state.entries.forEach((entry, ei) => {
+      const score = prospectMatchScore(entry, vessel);
+      if (score !== null) pairs.push({ vi, ei, score });
+    });
+  });
+  pairs.sort((a, b) => a.score - b.score);
+  const vesselToEntry = new Map();
+  const usedEntries = new Set();
+  for (const { vi, ei } of pairs) {
+    if (vesselToEntry.has(vi) || usedEntries.has(ei)) continue;
+    vesselToEntry.set(vi, ei);
+    usedEntries.add(ei);
+  }
+
+  // Run rejoué à la même heure (ou plus vieux) : ne rien recompter,
+  // mais annoter quand même avec les compteurs déjà enregistrés.
+  if (state.lastRunAt && Number.isFinite(observedMs) && observedMs <= Date.parse(state.lastRunAt)) {
+    return {
+      state,
+      vessels: vessels.map((v, vi) =>
+        annotateProspect(v, vesselToEntry.has(vi) ? state.entries[vesselToEntry.get(vi)] : null, state)
+      ),
+      replayed: true,
+      bootstrap: false,
+      stats: { tracked: state.entries.length, newEntries: 0, prospectTransitions: 0, pruned: 0 },
+    };
+  }
+
+  const takenIds = new Set(state.entries.map((e) => e.id));
+  let newEntries = 0;
+  let prospectTransitions = 0;
+
+  const annotated = vessels.map((vessel, vi) => {
+    let entry = vesselToEntry.has(vi) ? state.entries[vesselToEntry.get(vi)] : null;
+    const status = vessel.pilotStatus;
+    const known = isKnownStatus(status);
+    const prospect = known && isProspectStatus(status);
+
+    if (!entry) {
+      entry = {
+        id: prospectEntryId(vessel, takenIds),
+        name: vessel.name,
+        movement: vessel.movement,
+        port: vessel.port || null,
+        origin: vessel.origin || null,
+        destination: vessel.destination || null,
+        berthCode: vessel.berthCode || null,
+        firstSeenAt: observedAt,
+        lastSeenAt: observedAt,
+        present: true,
+        closed: false,
+        lastStatus: known ? status : null,
+        lastOrderTime: vessel.orderTime || null,
+        prospectCount: 0,
+        // Amorçage : ce premier « 1 » peut ne pas être un vrai premier.
+        prospectSeeded: bootstrap,
+        prospectEntries: [],
+      };
+      takenIds.add(entry.id);
+      state.entries.push(entry);
+      newEntries += 1;
+      if (prospect) {
+        entry.prospectCount = 1;
+        entry.prospectEntries.push(prospectEntryRecord(vessel, observedAt, bootstrap));
+        prospectTransitions += 1;
+      }
+    } else {
+      const wasPresent = entry.present === true;
+      if (prospect && (!wasPresent || !isProspectStatus(entry.lastStatus))) {
+        entry.prospectCount += 1;
+        entry.prospectEntries.push(prospectEntryRecord(vessel, observedAt, false));
+        if (entry.prospectEntries.length > PROSPECT_MAX_ENTRIES_KEPT) {
+          entry.prospectEntries = entry.prospectEntries.slice(-PROSPECT_MAX_ENTRIES_KEPT);
+        }
+        prospectTransitions += 1;
+      }
+      entry.present = true;
+      entry.closed = false;
+      entry.lastSeenAt = observedAt;
+      if (known) entry.lastStatus = status;
+      if (vessel.orderTime) entry.lastOrderTime = vessel.orderTime;
+      entry.port = vessel.port || entry.port;
+      entry.origin = vessel.origin || entry.origin;
+      entry.destination = vessel.destination || entry.destination;
+      entry.berthCode = vessel.berthCode || entry.berthCode;
+    }
+    return annotateProspect(vessel, entry, state);
+  });
+
+  // Disparitions : absentes ce run. Fermées si parties en navigation,
+  // pour qu'une visite suivante du même navire reparte à neuf.
+  for (const entry of state.entries) {
+    if (entry.lastSeenAt === observedAt && entry.present) continue;
+    if (entry.present) {
+      entry.present = false;
+      entry.missedSinceAt = observedAt;
+      if (isClosedStatus(entry.lastStatus)) entry.closed = true;
+    }
+  }
+
+  // Élagage : absentes et non vues depuis plus de 14 jours.
+  const beforePrune = state.entries.length;
+  state.entries = state.entries.filter((entry) => {
+    if (entry.present) return true;
+    const lastSeenMs = Date.parse(entry.lastSeenAt || '');
+    return !Number.isFinite(lastSeenMs) || !Number.isFinite(observedMs)
+      ? true
+      : observedMs - lastSeenMs <= PROSPECT_PRUNE_MS;
+  });
+
+  state.lastRunAt = observedAt;
+  return {
+    state,
+    vessels: annotated,
+    replayed: false,
+    bootstrap,
+    stats: {
+      tracked: state.entries.length,
+      newEntries,
+      prospectTransitions,
+      pruned: beforePrune - state.entries.length,
+    },
+  };
+}
+
+function prospectEntryRecord(vessel, observedAt, seeded) {
+  return {
+    observedAt,
+    orderTime: vessel.orderTime || null,
+    origin: vessel.origin || null,
+    destination: vessel.destination || null,
+    berthCode: vessel.berthCode || null,
+    seeded: seeded === true,
+  };
+}
+
+function annotateProspect(vessel, entry, state) {
+  return {
+    ...vessel,
+    prospectCount: entry ? entry.prospectCount : 0,
+    prospectSeeded: entry ? entry.prospectSeeded === true : false,
+    prospectEntries: entry ? entry.prospectEntries : [],
+    prospectTrackingSince: state.trackingSince,
   };
 }
 
@@ -604,7 +932,7 @@ async function main() {
   }
 
   const seen = new Set();
-  const vessels = [];
+  let vessels = [];
   const rejected = { 'no-name': 0, 'no-route': 0, 'no-berth-leg': 0, 'non-commercial': 0, duplicate: 0 };
   for (const cells of scraped.rows) {
     const { vessel, reason } = parseRow(cells, scraped.columnMap);
@@ -671,17 +999,38 @@ async function main() {
   };
   console.log('Horizon e-fiche :', JSON.stringify(horizon));
 
+  // Suivi des entrées en Prospect : état persistant relu du dépôt,
+  // mis à jour avec ce run, réécrit pour le prochain. Une seule heure
+  // d'observation pour tout le run, la même que updatedAt.
+  const observedAt = new Date().toISOString();
+  const prospect = updateProspectHistory(loadProspectState(), vessels, observedAt);
+  vessels = prospect.vessels;
+  console.log(
+    `Suivi prospects : ${prospect.stats.tracked} manœuvre(s) suivie(s), ` +
+      `${prospect.stats.newEntries} nouvelle(s), ` +
+      `${prospect.stats.prospectTransitions} entrée(s) en Prospect ce run, ` +
+      `${prospect.stats.pruned} élaguée(s)` +
+      (prospect.bootstrap ? ' (amorçage du suivi)' : '')
+  );
+
   const now = new Date().toLocaleTimeString('fr-CA', {
     timeZone: 'America/Toronto',
     hour: '2-digit',
     minute: '2-digit',
   });
   fs.mkdirSync('data', { recursive: true });
-  fs.writeFileSync(
+  // Écritures atomiques (fichier temporaire + renommage) : un robot tué
+  // en pleine écriture ne laisse ni JSON tronqué ni état corrompu.
+  const writeJsonAtomic = (file, data) => {
+    const tmp = `${file}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\n');
+    fs.renameSync(tmp, file);
+  };
+  writeJsonAtomic(PROSPECT_HISTORY_FILE, prospect.state);
+  writeJsonAtomic(
     OUT_FILE,
-    JSON.stringify(
       {
-        updatedAt: new Date().toISOString(),
+        updatedAt: observedAt,
         updatedLabel: `Auto • ${now}`,
         source: 'e-fiche — Pilotage Saint-Laurent (APL)',
         sourceUrl: EFICHE_URL,
@@ -690,12 +1039,11 @@ async function main() {
         harvest: { rows: scraped.rows.length, announced: scraped.announced },
         horizon,
         vessels,
-      },
-      null,
-      2
-    )
+      }
   );
-  console.log(`Écrit ${vessels.length} manœuvres dans ${OUT_FILE}`);
+  console.log(
+    `Écrit ${vessels.length} manœuvres dans ${OUT_FILE} et le suivi prospects dans ${PROSPECT_HISTORY_FILE}`
+  );
 }
 
 // Exécuté seulement en ligne de commande ; un import (test de parsing)
