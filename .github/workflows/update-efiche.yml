@@ -2,7 +2,7 @@ name: Mise à jour e-fiche TRV & BEC
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
