@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-12T17:28:13.958Z",
-  "updatedLabel": "Auto • 12 h 28",
+  "updatedAt": "2026-12-12T18:22:45.491Z",
+  "updatedLabel": "Auto • 13 h 22",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 4,
+  "count": 3,
   "harvest": {
-    "rows": 126,
-    "announced": 126
+    "rows": 127,
+    "announced": 127
   },
   "horizon": {
     "windowHours": 48,
@@ -18,45 +18,6 @@
     "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 13 déc. • 22:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
-    {
-      "id": "federal-franklin-qbcstn-bec5-202612120610",
-      "port": "BEC",
-      "name": "FEDERAL FRANKLIN",
-      "pilotClass": "B2",
-      "pilotStatus": "Sailing (DDS)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "arrival",
-      "movementBadge": "↓ Arrivée 10:41 (estimée)",
-      "movementTime": "2026-12-12 10:41",
-      "movementTimeEstimated": true,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
-      "draft": "10.4 m",
-      "speed": "13.5 nds",
-      "speedKnots": 13.5,
-      "transitDuration": "4h 31m",
-      "orderTime": "2026-12-12 06:10",
-      "origin": "QBCSTN",
-      "destination": "BEC5",
-      "finalDestination": "BEC5 - Bécancour Q/W5",
-      "waypoint": "QBCSTN (Mouvement) 2026-12-12 06:20",
-      "berthCode": "BEC5",
-      "berthDesc": "Port de Bécancour",
-      "prospectCount": 1,
-      "prospectSeeded": true,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-12T01:48:06.892Z",
-          "orderTime": "2026-12-12 06:00",
-          "origin": "QBCSTN",
-          "destination": "BEC5",
-          "berthCode": "BEC5",
-          "seeded": true
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
     {
       "id": "fagelgracht-qbcstn-trv9-202612120945",
       "port": "TRV",
