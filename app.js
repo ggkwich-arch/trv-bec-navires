@@ -694,6 +694,140 @@ function bindTugControls(container) {
   });
 }
 
+/* ---------- Appui long sur un bloc timeline (demandé par Gordon) ----------
+ * Appui long (ou clic droit) sur un bateau dans la timeline → menu au
+ * pouce avec deux choix, sans ouvrir le détail :
+ *   1. « Ajuster l'heure d'arrivée » → le même contrôle que le détail
+ *      (adjustControlHTML / bindAdjustControls) ;
+ *   2. « Échantillonnage 1/2 tug » → le même étiquetage 0/1/2 que le
+ *      détail (tugDetailHTML / bindTugControls).
+ * Aucun stockage nouveau : ce sont les mêmes clés localStorage, donc
+ * ce qui est posé ici se voit dans le détail, et inversement.
+ * Un tap court garde son comportement (ouvrir/fermer le détail) : le
+ * clic qui suit un appui long est avalé. */
+const LONG_PRESS_MS = 500;
+let suppressNextBlockClick = 0; // horodatage jusqu'auquel avaler le clic
+
+function closeLongPressMenu() {
+  const menu = document.getElementById('longPressMenu');
+  if (menu) menu.remove();
+  document.removeEventListener('keydown', longPressEscape);
+}
+
+function longPressEscape(e) {
+  if (e.key === 'Escape') closeLongPressMenu();
+}
+
+function openLongPressMenu(v) {
+  closeLongPressMenu();
+  const menu = document.createElement('div');
+  menu.id = 'longPressMenu';
+  menu.className = 'modal open lp-menu';
+  menu.setAttribute('role', 'dialog');
+  menu.setAttribute('aria-modal', 'true');
+  menu.setAttribute('aria-label', `Actions pour ${v.name}`);
+
+  const showChoices = () => {
+    const adj = getAdjustment(v);
+    const label = getTugLabel(v);
+    menu.innerHTML = `<div class="glass modal-box">
+        <div class="modal-head">
+          <h2>${v.name} • ${v.berthCode}</h2>
+          <button type="button" class="modal-close lp-close" aria-label="Fermer">✕</button>
+        </div>
+        <button type="button" class="lp-choice" data-lp="adjust">
+          ✎ Ajuster l’heure d’arrivée
+          <span>${adj ? `Ton heure : ${adj.time} (e-fiche : ${formatMovementTime(v.movementTime).split('•')[0].trim()})` : 'Corriger l’heure e-fiche avec la vraie heure'}</span>
+        </button>
+        <button type="button" class="lp-choice" data-lp="tugs">
+          ⚓ Échantillonnage 1/2 tug
+          <span>${label ? `Noté par toi : ${tugWord(label.tugs)}` : 'Noter combien de tugs ça a réellement pris (0, 1 ou 2)'}</span>
+        </button>
+      </div>`;
+    bindMenuChrome();
+    menu.querySelector('[data-lp="adjust"]').addEventListener('click', () => showPanel('adjust'));
+    menu.querySelector('[data-lp="tugs"]').addEventListener('click', () => showPanel('tugs'));
+  };
+
+  const showPanel = (kind) => {
+    menu.innerHTML = `<div class="glass modal-box">
+        <div class="modal-head">
+          <h2>${kind === 'adjust' ? '✎ Ajuster l’heure' : '⚓ Échantillonnage 1/2 tug'} — ${v.name}</h2>
+          <button type="button" class="modal-close lp-close" aria-label="Fermer">✕</button>
+        </div>
+        ${kind === 'adjust' ? adjustInfoHTML(v) + adjustControlHTML(v) : tugDetailHTML(v)}
+        <button type="button" class="lp-back">← Retour aux choix</button>
+      </div>`;
+    bindMenuChrome();
+    if (kind === 'adjust') bindAdjustControls(menu);
+    else bindTugControls(menu);
+    menu.querySelector('.lp-back').addEventListener('click', showChoices);
+    // Après un enregistrement, les contrôles existants re-rendent l'app
+    // mais pas ce menu : on rafraîchit le panneau pour montrer l'état
+    // réel (heure gardée, étiquette active, bouton Retirer).
+    menu.querySelectorAll('.adjust-save, .adjust-remove, .tug-btn, .tug-remove')
+      .forEach((btn) => btn.addEventListener('click', () => {
+        // Heure invalide : le toast l'explique, on ne réinitialise pas le champ.
+        if (btn.classList.contains('adjust-save')) {
+          const input = menu.querySelector('.adjust-input');
+          if (!input || !/^([01]\d|2[0-3]):[0-5]\d$/.test(input.value)) return;
+        }
+        setTimeout(() => { if (document.body.contains(menu)) showPanel(kind); }, 0);
+      }));
+    const input = menu.querySelector('.adjust-input');
+    if (input) input.focus();
+  };
+
+  const bindMenuChrome = () => {
+    menu.querySelector('.lp-close').addEventListener('click', closeLongPressMenu);
+  };
+
+  menu.addEventListener('click', (e) => {
+    if (e.target === menu) closeLongPressMenu();
+  });
+  document.addEventListener('keydown', longPressEscape);
+  document.body.appendChild(menu);
+  showChoices();
+  const closeBtn = menu.querySelector('.lp-close');
+  if (closeBtn) closeBtn.focus();
+}
+
+// Branche l'appui long sur un bloc timeline. Le déplacement du doigt
+// (défilement) annule : seul un appui tenu immobile ouvre le menu.
+function bindLongPress(btn, v) {
+  let timer = null;
+  let startX = 0;
+  let startY = 0;
+  const cancel = () => { if (timer) { clearTimeout(timer); timer = null; } };
+  btn.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button > 0) return; // clic droit : contextmenu s'en occupe
+    startX = e.clientX;
+    startY = e.clientY;
+    cancel();
+    timer = setTimeout(() => {
+      timer = null;
+      suppressNextBlockClick = Date.now() + 700;
+      if (navigator.vibrate) navigator.vibrate(30);
+      openLongPressMenu(v);
+    }, LONG_PRESS_MS);
+  });
+  btn.addEventListener('pointermove', (e) => {
+    if (Math.abs(e.clientX - startX) > 12 || Math.abs(e.clientY - startY) > 12) cancel();
+  });
+  btn.addEventListener('pointerup', cancel);
+  btn.addEventListener('pointercancel', cancel);
+  btn.addEventListener('pointerleave', cancel);
+  // Android peut aussi tirer un contextmenu sur l'appui long : on
+  // l'empêche de montrer le menu du navigateur, et sur ordinateur le
+  // clic droit ouvre le même menu.
+  btn.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    if (Date.now() < suppressNextBlockClick) return; // déjà ouvert par l'appui long
+    suppressNextBlockClick = Date.now() + 700;
+    openLongPressMenu(v);
+  });
+}
+
 // Sélecteur de priorité du quart (carte dans index.html).
 function renderPriorityCard() {
   const card = $('priorityCard');
@@ -1254,7 +1388,11 @@ function renderTimeline() {
   const positioned = layoutBlocks(filtered);
   blocksEl.innerHTML = positioned.map(timelineBlockHTML).join('');
   blocksEl.querySelectorAll('.tl-block').forEach((btn) => {
+    const foundBlock = filtered.find(({ v }) => v.id === btn.dataset.block);
+    if (foundBlock) bindLongPress(btn, foundBlock.v);
     btn.addEventListener('click', () => {
+      // Le clic qui suit un appui long ne doit pas ouvrir le détail.
+      if (Date.now() < suppressNextBlockClick) return;
       const id = btn.dataset.block;
       const found = filtered.find(({ v }) => v.id === id);
       if (!found) return;
