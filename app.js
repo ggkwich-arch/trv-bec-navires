@@ -176,6 +176,45 @@ function aisBadgeHTML(v) {
   return `<span class="ais-badge confirmed" title="${title}">✓ Confirmé AIS${ago}</span>`;
 }
 
+// Détail AIS d'une manœuvre : où le navire est vraiment, et une ETA AIS
+// À CÔTÉ de l'estimée e-fiche, jamais à sa place — l'heure de la timeline
+// reste celle d'e-fiche. Le robot n'écrit une ETA que si le navire bouge
+// vraiment vers le port ; sinon il dit pourquoi il n'y en a pas.
+function aisDetailHTML(v) {
+  if (!aisVerification) return '';
+  const e = aisVerification.byId.get(v.id);
+  if (!e || !e.confirmed) return '';
+  const parts = [];
+  if (typeof e.distanceKm === 'number') {
+    parts.push(`à ~${Math.round(e.distanceKm)} km le long du fleuve`);
+  }
+  if (typeof e.speedKnots === 'number') parts.push(`${String(e.speedKnots).replace('.', ',')} nœuds`);
+  if (typeof e.course === 'number') parts.push(`cap ${e.course}°`);
+  const ago = freshnessLabel(e.lastSeenAt);
+  let html = `<p class="ais-detail">Vu par AIS${ago ? ` ${ago}` : ''}` +
+    `${parts.length ? ` — ${parts.join(', ')}` : ''}.`;
+  if (e.etaAt) {
+    const eta = new Date(e.etaAt);
+    if (!Number.isNaN(eta.getTime())) {
+      const label =
+        eta.toLocaleDateString('fr-CA', {
+          weekday: 'short', day: 'numeric', month: 'short', timeZone: 'America/Toronto',
+        }) +
+        ' • ' +
+        // HH:MM comme partout dans l'app, pas « 01 h 24 ».
+        eta.toLocaleTimeString('en-GB', {
+          hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Toronto',
+        });
+      html += `<br><strong>ETA AIS approximative : ${label}</strong> ` +
+        `(vitesse du moment tenue jusqu’au port — ignore pilote, ralentissements et mouillage). ` +
+        `Estimée e-fiche : ${formatMovementTime(v.movementTime)}.`;
+    }
+  } else if (e.etaUnavailableReason) {
+    html += `<br>ETA AIS non calculable : ${e.etaUnavailableReason}.`;
+  }
+  return html + '</p>';
+}
+
 function serializeAis() {
   if (!aisVerification) return null;
   return {
@@ -500,6 +539,7 @@ function renderTimelineDetail(v, date) {
       <div><span class="lbl">Transit</span><strong>${v.transitDuration}</strong></div>
       <div><span class="lbl">Classe pilote</span><strong>${v.pilotClass}</strong></div>
     </div>
+    ${aisDetailHTML(v)}
     <div class="man-verify">${aisBadgeHTML(v)}${verifyLinksHTML(v)}</div>`;
   detail.hidden = false;
   $('tlDetailClose').addEventListener('click', () => {
