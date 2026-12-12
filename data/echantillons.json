@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-12T20:46:21.061Z",
+  "lastRunAt": "2026-12-12T21:50:43.215Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -74,10 +74,10 @@
       "name": "FAGELGRACHT",
       "movement": "arrival",
       "firstSeenAt": "2026-12-12T15:18:44.773Z",
-      "lastSeenAt": "2026-12-12T20:46:21.061Z",
+      "lastSeenAt": "2026-12-12T21:50:43.215Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 6,
+      "observations": 7,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -107,10 +107,10 @@
       "name": "VEZHEN",
       "movement": "arrival",
       "firstSeenAt": "2026-12-12T15:18:44.773Z",
-      "lastSeenAt": "2026-12-12T20:46:21.061Z",
+      "lastSeenAt": "2026-12-12T21:50:43.215Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 6,
+      "observations": 7,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -128,8 +128,8 @@
       "destination": "TRV19",
       "pilotClass": "B1",
       "draftM": 10.4,
-      "orderTime": "2026-12-13 08:05",
-      "movementTime": "2026-12-13 13:42",
+      "orderTime": "2026-12-13 08:00",
+      "movementTime": "2026-12-13 13:37",
       "movementTimeEstimated": true,
       "finalStatus": "Prospect",
       "prospectCount": 1,
@@ -140,10 +140,10 @@
       "name": "GINGA ENDURANCE",
       "movement": "arrival",
       "firstSeenAt": "2026-12-12T15:18:44.773Z",
-      "lastSeenAt": "2026-12-12T20:46:21.061Z",
+      "lastSeenAt": "2026-12-12T21:50:43.215Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 6,
+      "observations": 7,
       "tugs": null,
       "tugsSource": null,
       "weather": {
