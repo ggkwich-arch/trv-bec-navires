@@ -58,14 +58,16 @@ jobs:
         timeout-minutes: 6
         run: node scripts/scripts/scrape_efiche.mjs
 
-      # Vérification AIS (AISStream, gratuit) : écoute le flux AIS en direct
-      # sur la zone TRV / BEC et note lesquels des navires d'e-fiche sont
-      # réellement vus par AIS. La clé arrive par le secret AISSTREAM_API_KEY
+      # Vérification AIS (AISStream, gratuit) : écoute 3 minutes le flux AIS
+      # en direct de Montréal à Matane et note lesquels des navires d'e-fiche
+      # sont réellement vus, avec distance le long du fleuve et ETA AIS quand
+      # elle est défendable. La clé arrive par le secret AISSTREAM_API_KEY
       # — elle n'apparaît JAMAIS dans les journaux (le script ne log que des
       # compteurs). Sans secret, le script écrit un fichier « non configuré »
-      # et ne fait jamais échouer le workflow.
+      # et ne fait jamais échouer le workflow. Attention : AISStream a
+      # annoncé sa fermeture le 31 décembre 2026.
       - name: Vérifier les navires par AIS (AISStream)
-        timeout-minutes: 3
+        timeout-minutes: 5
         env:
           AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
         run: node scripts/verify_ais.mjs
