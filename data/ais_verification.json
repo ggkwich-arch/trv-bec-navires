@@ -1,1 +1,52 @@
-{"bbox":{"latMax":46.6,"latMin":46.1,"lonMax":-72.1,"lonMin":-73},"checkedAt":null,"checkedLabel":"Jamais vérifié","confirmedCount":0,"expectedCount":3,"status":"not_configured","statusReason":"Clé AISStream absente : ajoute le secret AISSTREAM_API_KEY au dépôt (voir APPLIQUER.md). Les liens MarineTraffic / VesselFinder fonctionnent sans clé.","vessels":[{"confirmed":false,"course":null,"id":"port-nara-bec4","lastSeenAt":null,"lastSeenLabel":null,"latitude":null,"longitude":null,"mmsi":null,"name":"PORT NARA","speedKnots":null},{"confirmed":false,"course":null,"id":"thebe-trv19","lastSeenAt":null,"lastSeenLabel":null,"latitude":null,"longitude":null,"mmsi":null,"name":"THEBE","speedKnots":null},{"confirmed":false,"course":null,"id":"rf-marina-trv13","lastSeenAt":null,"lastSeenLabel":null,"latitude":null,"longitude":null,"mmsi":null,"name":"RF MARINA","speedKnots":null}]}
+{
+  "checkedAt": "2026-12-12T00:18:19.246Z",
+  "checkedLabel": "Auto • 19 h 18",
+  "status": "no_data",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS pendant l’écoute (75 s) — ils sont peut-être hors de portée AIS, à quai sans émission, ou l’e-fiche a changé.",
+  "bbox": {
+    "latMin": 46.1,
+    "lonMin": -73,
+    "latMax": 46.6,
+    "lonMax": -72.1
+  },
+  "confirmedCount": 0,
+  "expectedCount": 3,
+  "vessels": [
+    {
+      "id": "federal-satsuki-trv10",
+      "name": "FEDERAL SATSUKI",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "latitude": null,
+      "longitude": null,
+      "speedKnots": null,
+      "course": null
+    },
+    {
+      "id": "federal-franklin-bec5",
+      "name": "FEDERAL FRANKLIN",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "latitude": null,
+      "longitude": null,
+      "speedKnots": null,
+      "course": null
+    },
+    {
+      "id": "fagelgracht-trv9",
+      "name": "FAGELGRACHT",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "latitude": null,
+      "longitude": null,
+      "speedKnots": null,
+      "course": null
+    }
+  ]
+}
