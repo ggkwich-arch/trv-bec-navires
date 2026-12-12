@@ -48,7 +48,8 @@
 //
 // Usage : node scripts/scripts/scrape_efiche.mjs
 // Sorties : data/vessels.json + data/prospect_history.json (suivi des
-// entrées en Prospect, voir plus bas).
+// entrées en Prospect) + data/echantillons.json (échantillonnage pour
+// la logique 1 ou 2 tugs, voir plus bas).
 //
 // Les fonctions de parsing sont exportées et Playwright n'est importé que
 // dans main() : un test de parsing isolé peut donc importer ce fichier
@@ -61,6 +62,7 @@ import { fileURLToPath } from 'node:url';
 const EFICHE_URL = 'https://efiche.live.pilotagestlaurent.gc.ca/';
 const OUT_FILE = path.join('data', 'vessels.json');
 const PROSPECT_HISTORY_FILE = path.join('data', 'prospect_history.json');
+const SAMPLES_FILE = path.join('data', 'echantillons.json');
 const MAX_ATTEMPTS = 3;
 const RETRY_DELAY_MS = 10_000;
 
@@ -654,6 +656,319 @@ function annotateProspect(vessel, entry, state) {
   };
 }
 
+/* ---------- Échantillonnage pour la logique 1 ou 2 tugs ----------
+ *
+ * Gordon (2026-12-12) : 2 remorqueurs à Trois-Rivières, priorité 1 fait
+ * tous les navires qui ont besoin de remorquage, priorité 2 seulement
+ * ceux qui en ont besoin de 2. Facteurs : classe du navire, espace au
+ * quai (serré, mal placé, 180°), météo. Pour prédire un jour, il faut
+ * d'abord des échantillons : chaque manœuvre à quai TRV/BEC est archivée
+ * ici, un échantillon par manœuvre, mis à jour à chaque run jusqu'à sa
+ * finalisation (disparue de l'e-fiche). Le résultat réel (0/1/2 tugs)
+ * n'est PAS connu du robot — l'e-fiche ne le publie pas (colonne
+ * « Tug / Barge Info » vue vide) : le champ `tugs` reste null, prêt pour
+ * une future synchro des étiquettes que Gordon pose dans l'app (pour
+ * l'instant locales à son téléphone).
+ *
+ * Identité : même appariement que le suivi Prospect (nom + mouvement +
+ * route commune + heure d'ordre à ±72 h de la dernière vue). Un
+ * échantillon finalisé n'est plus réapparié : une visite suivante du
+ * même navire crée un nouvel échantillon.
+ *
+ * Météo : Open-Meteo (https://open-meteo.com), gratuit sans clé pour
+ * usage non commercial, données CC BY 4.0 — attribution requise, elle
+ * est dans le fichier et dans le pied de page de l'app. Un seul appel
+ * par run (prévision horaire, passé 2 jours + 4 jours), un seul point
+ * (Trois-Rivières, 46.34/-72.54 — Bécancour est de l'autre côté du
+ * fleuve, même météo à cette échelle). La météo attachée est celle de
+ * l'heure la plus proche de l'heure de manœuvre ; elle est rafraîchie
+ * à chaque run tant que la manœuvre est présente (la prévision se
+ * précise), puis figée à la finalisation. Si l'appel échoue, weather
+ * reste ce qu'il était (null au départ) — jamais de météo inventée, et
+ * jamais un plantage du robot pour l'échantillonnage.
+ *
+ * Bornes : élagage des échantillons finalisés dont la manœuvre date de
+ * plus de 12 mois, plafond dur de 3000 échantillons (les plus vieux
+ * finalisés partent d'abord). À ~5-10 manœuvres/jour, 12 mois ≈
+ * 2000-3500 entrées de ~400 octets : fichier de l'ordre du Mo, raisonnable.
+ */
+
+const SAMPLE_MATCH_WINDOW_MS = 72 * 3600 * 1000;
+const SAMPLE_PRUNE_MS = 365 * 24 * 3600 * 1000;
+const SAMPLE_MAX_ENTRIES = 3000;
+const WEATHER_ATTRIBUTION = 'Météo : Open-Meteo.com (CC BY 4.0)';
+
+export function emptySampleState(observedAt) {
+  return {
+    version: 1,
+    samplingSince: observedAt,
+    lastRunAt: null,
+    weatherAttribution: WEATHER_ATTRIBUTION,
+    samples: [],
+  };
+}
+
+export function parseSampleState(text) {
+  if (!text) return null;
+  try {
+    const data = JSON.parse(text);
+    if (!data || typeof data !== 'object' || !Array.isArray(data.samples)) return null;
+    const samples = data.samples.filter(
+      (s) =>
+        s &&
+        typeof s === 'object' &&
+        typeof s.id === 'string' &&
+        typeof s.name === 'string' &&
+        typeof s.movement === 'string'
+    );
+    return {
+      version: 1,
+      samplingSince: typeof data.samplingSince === 'string' ? data.samplingSince : null,
+      lastRunAt: typeof data.lastRunAt === 'string' ? data.lastRunAt : null,
+      weatherAttribution: WEATHER_ATTRIBUTION,
+      samples,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function loadSampleState() {
+  try {
+    const text = fs.readFileSync(SAMPLES_FILE, 'utf8');
+    const state = parseSampleState(text);
+    if (!state) {
+      console.warn(`${SAMPLES_FILE} illisible ou forme inattendue : échantillonnage réamorcé.`);
+    }
+    return state;
+  } catch {
+    return null; // absent au premier run : normal
+  }
+}
+
+function sampleMatchScore(sample, vessel) {
+  if (sample.finalizedAt) return null;
+  if (sample.name !== vessel.name || sample.movement !== vessel.movement) return null;
+  const routeCommon =
+    (sample.origin && vessel.origin && sample.origin === vessel.origin) ||
+    (sample.destination && vessel.destination && sample.destination === vessel.destination) ||
+    (sample.berthCode && vessel.berthCode && sample.berthCode === vessel.berthCode) ||
+    (sample.port && vessel.port && sample.port === vessel.port);
+  if (!routeCommon) return null;
+  const sampleOrder = parseWallTime(sample.orderTime);
+  const vesselOrder = parseWallTime(vessel.orderTime);
+  if (!sampleOrder || !vesselOrder) return 0;
+  const diff = Math.abs(vesselOrder.getTime() - sampleOrder.getTime());
+  if (diff > SAMPLE_MATCH_WINDOW_MS) return null;
+  const routePenalty =
+    sample.destination === vessel.destination && sample.origin === vessel.origin ? 0 : 3600 * 1000;
+  return diff + routePenalty;
+}
+
+// Météo Open-Meteo (réponse horaire) -> météo de l'heure la plus proche
+// de l'heure de manœuvre (heure murale locale des deux côtés : l'API est
+// interrogée avec timezone=America/Toronto). null si rien de défendable.
+export function weatherForMovement(weather, movementTime) {
+  if (!weather || !Array.isArray(weather.time) || !movementTime) return null;
+  const target = parseWallTime(movementTime);
+  if (!target) return null;
+  let best = -1;
+  let bestDiff = Infinity;
+  weather.time.forEach((t, i) => {
+    const m = String(t).match(/(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+    if (!m) return;
+    const date = parseWallTime(`${m[1]} ${m[2]}`);
+    if (!date) return;
+    const diff = Math.abs(date.getTime() - target.getTime());
+    if (diff < bestDiff) { bestDiff = diff; best = i; }
+  });
+  // Au-delà de 90 min de l'heure visée, ce n'est plus « la météo de la
+  // manœuvre » : on préfère null à un chiffre à côté.
+  if (best < 0 || bestDiff > 90 * 60 * 1000) return null;
+  const num = (arr) => {
+    const val = Array.isArray(arr) ? arr[best] : null;
+    return typeof val === 'number' && Number.isFinite(val) ? val : null;
+  };
+  const windKmh = num(weather.wind_speed_10m);
+  if (windKmh === null) return null;
+  const t = String(weather.time[best]).match(/(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+  return {
+    at: `${t[1]} ${t[2]}`,
+    windKmh,
+    gustKmh: num(weather.wind_gusts_10m),
+    windDirDeg: num(weather.wind_direction_10m),
+    tempC: num(weather.temperature_2m),
+    precipMm: num(weather.precipitation),
+    source: 'Open-Meteo (prévision horaire)',
+  };
+}
+
+// Un appel par run. Échec = null, jamais d'exception qui remonte.
+export async function fetchWeather(fetchImpl = fetch) {
+  const url =
+    'https://api.open-meteo.com/v1/forecast?latitude=46.34&longitude=-72.54' +
+    '&hourly=temperature_2m,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m' +
+    '&timezone=America%2FToronto&past_days=2&forecast_days=4';
+  try {
+    const res = await fetchImpl(url, {
+      signal: AbortSignal.timeout(10_000),
+      headers: { 'User-Agent': 'trv-bec-navires (app personnelle, echantillonnage tugs)' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!data || !data.hourly || !Array.isArray(data.hourly.time)) return null;
+    return data.hourly;
+  } catch (error) {
+    console.warn(`Météo Open-Meteo indisponible ce run (${error.message}) : échantillons sans météo fraîche.`);
+    return null;
+  }
+}
+
+function draftNumber(vessel) {
+  const m = String(vessel.draft || '').match(/(\d{1,2}(?:[.,]\d{1,3})?)/);
+  return m ? Number.parseFloat(m[1].replace(',', '.')) : null;
+}
+
+// Met à jour les échantillons avec les manœuvres d'un run. Fonction
+// pure : ni fichier, ni réseau — météo et heure d'observation fournies.
+export function updateSamples(previousState, vessels, observedAt, weather = null) {
+  const observedMs = Date.parse(observedAt);
+  const bootstrap = !previousState;
+  const state = bootstrap
+    ? emptySampleState(observedAt)
+    : JSON.parse(JSON.stringify(previousState));
+  if (!state.samplingSince) state.samplingSince = observedAt;
+  state.weatherAttribution = WEATHER_ATTRIBUTION;
+
+  const pairs = [];
+  vessels.forEach((vessel, vi) => {
+    state.samples.forEach((sample, si) => {
+      const score = sampleMatchScore(sample, vessel);
+      if (score !== null) pairs.push({ vi, si, score });
+    });
+  });
+  pairs.sort((a, b) => a.score - b.score);
+  const vesselToSample = new Map();
+  const usedSamples = new Set();
+  for (const { vi, si } of pairs) {
+    if (vesselToSample.has(vi) || usedSamples.has(si)) continue;
+    vesselToSample.set(vi, si);
+    usedSamples.add(si);
+  }
+
+  // Run rejoué : rien à réécrire.
+  if (state.lastRunAt && Number.isFinite(observedMs) && observedMs <= Date.parse(state.lastRunAt)) {
+    return { state, replayed: true, bootstrap: false,
+      stats: { total: state.samples.length, created: 0, updated: 0, finalized: 0, pruned: 0, withWeather: 0 } };
+  }
+
+  const takenIds = new Set(state.samples.map((s) => s.id));
+  let created = 0;
+  let updated = 0;
+  let withWeather = 0;
+
+  vessels.forEach((vessel, vi) => {
+    let sample = vesselToSample.has(vi) ? state.samples[vesselToSample.get(vi)] : null;
+    if (!sample) {
+      const base =
+        `${slugify(vessel.name)}-${vessel.movement}-` +
+        (vessel.orderTime ? vessel.orderTime.replace(/[^0-9]/g, '') : 'sans-heure');
+      let id = base;
+      let n = 2;
+      while (takenIds.has(id)) id = `${base}-${n++}`;
+      takenIds.add(id);
+      sample = {
+        id,
+        name: vessel.name,
+        movement: vessel.movement,
+        firstSeenAt: observedAt,
+        lastSeenAt: observedAt,
+        present: true,
+        finalizedAt: null,
+        observations: 0,
+        // Résultat réel inconnu du robot : prêt pour une future synchro
+        // des étiquettes de Gordon, jamais deviné ici.
+        tugs: null,
+        tugsSource: null,
+        weather: null,
+      };
+      state.samples.push(sample);
+      created += 1;
+    } else {
+      updated += 1;
+    }
+    // Dernières valeurs connues = valeurs finales à la finalisation.
+    sample.port = vessel.port || sample.port || null;
+    sample.berthCode = vessel.berthCode || sample.berthCode || null;
+    sample.origin = vessel.origin || sample.origin || null;
+    sample.destination = vessel.destination || sample.destination || null;
+    sample.pilotClass = vessel.pilotClass && vessel.pilotClass !== '—'
+      ? vessel.pilotClass
+      : sample.pilotClass || null;
+    const draft = draftNumber(vessel);
+    if (draft !== null) sample.draftM = draft;
+    else if (sample.draftM === undefined) sample.draftM = null;
+    if (vessel.orderTime) sample.orderTime = vessel.orderTime;
+    if (vessel.movementTime) sample.movementTime = vessel.movementTime;
+    sample.movementTimeEstimated = vessel.movementTimeEstimated === true;
+    if (isKnownStatus(vessel.pilotStatus)) sample.finalStatus = vessel.pilotStatus;
+    else if (sample.finalStatus === undefined) sample.finalStatus = null;
+    if (Number.isFinite(vessel.prospectCount)) sample.prospectCount = vessel.prospectCount;
+    sample.present = true;
+    sample.lastSeenAt = observedAt;
+    sample.observations += 1;
+    const w = weatherForMovement(weather, sample.movementTime);
+    if (w) { sample.weather = w; withWeather += 1; }
+  });
+
+  // Finalisation : disparue de l'e-fiche = échantillon clos, valeurs
+  // figées telles que vues au dernier run où elle était présente.
+  let finalized = 0;
+  for (const sample of state.samples) {
+    if (sample.present && sample.lastSeenAt !== observedAt) {
+      sample.present = false;
+      sample.finalizedAt = observedAt;
+      finalized += 1;
+    }
+  }
+
+  // Élagage 12 mois (finalisés seulement), puis plafond dur.
+  const beforePrune = state.samples.length;
+  state.samples = state.samples.filter((sample) => {
+    if (!sample.finalizedAt) return true;
+    const ref = parseWallTime(sample.movementTime) || new Date(sample.lastSeenAt || '');
+    const refMs = ref instanceof Date ? ref.getTime() : NaN;
+    // movementTime est une heure murale : comparaison approximative au
+    // jour près, largement assez pour un élagage à 12 mois.
+    return !Number.isFinite(refMs) || !Number.isFinite(observedMs)
+      ? true
+      : observedMs - refMs <= SAMPLE_PRUNE_MS;
+  });
+  if (state.samples.length > SAMPLE_MAX_ENTRIES) {
+    const finalizedSorted = state.samples
+      .filter((s) => s.finalizedAt)
+      .sort((a, b) => String(a.movementTime || a.lastSeenAt).localeCompare(String(b.movementTime || b.lastSeenAt)));
+    const excess = state.samples.length - SAMPLE_MAX_ENTRIES;
+    const drop = new Set(finalizedSorted.slice(0, excess).map((s) => s.id));
+    state.samples = state.samples.filter((s) => !drop.has(s.id));
+  }
+
+  state.lastRunAt = observedAt;
+  return {
+    state,
+    replayed: false,
+    bootstrap,
+    stats: {
+      total: state.samples.length,
+      created,
+      updated,
+      finalized,
+      pruned: beforePrune - state.samples.length,
+      withWeather,
+    },
+  };
+}
+
 /* ---------- Lecture de la grille virtualisée ---------- */
 
 // En-têtes, en respectant aria-colindex quand la grille le fournit (les
@@ -1013,6 +1328,25 @@ async function main() {
       (prospect.bootstrap ? ' (amorçage du suivi)' : '')
   );
 
+  // Échantillonnage 1/2 tugs : même heure d'observation, météo
+  // Open-Meteo en meilleur effort. Tout échec ici est absorbé : le
+  // robot publie vessels.json quoi qu'il arrive.
+  let sampleState = null;
+  try {
+    const weather = await fetchWeather();
+    const sampling = updateSamples(loadSampleState(), vessels, observedAt, weather);
+    sampleState = sampling.state;
+    console.log(
+      `Échantillonnage tugs : ${sampling.stats.total} échantillon(s) au total, ` +
+        `${sampling.stats.created} créé(s), ${sampling.stats.updated} mis à jour, ` +
+        `${sampling.stats.finalized} finalisé(s), ${sampling.stats.pruned} élagué(s), ` +
+        `${sampling.stats.withWeather} avec météo fraîche` +
+        (sampling.bootstrap ? ' (amorçage)' : '')
+    );
+  } catch (error) {
+    console.warn(`Échantillonnage tugs échoué ce run (${error.message}) : vessels.json publié quand même.`);
+  }
+
   const now = new Date().toLocaleTimeString('fr-CA', {
     timeZone: 'America/Toronto',
     hour: '2-digit',
@@ -1027,6 +1361,7 @@ async function main() {
     fs.renameSync(tmp, file);
   };
   writeJsonAtomic(PROSPECT_HISTORY_FILE, prospect.state);
+  if (sampleState) writeJsonAtomic(SAMPLES_FILE, sampleState);
   writeJsonAtomic(
     OUT_FILE,
       {
