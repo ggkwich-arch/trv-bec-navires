@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-12T08:27:11.663Z",
-  "updatedLabel": "Auto • 03 h 27",
+  "updatedAt": "2026-12-12T09:51:11.365Z",
+  "updatedLabel": "Auto • 04 h 51",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 5,
   "harvest": {
-    "rows": 135,
-    "announced": 135
+    "rows": 136,
+    "announced": 136
   },
   "horizon": {
     "windowHours": 48,
@@ -86,23 +86,23 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "fagelgracht-qbcstn-trv9-202612120945",
+      "id": "fagelgracht-qbcstn-trv9-202612121000",
       "port": "TRV",
       "name": "FAGELGRACHT",
       "pilotClass": "C0",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Arrivée 15:10 (estimée)",
-      "movementTime": "2026-12-12 15:10",
+      "movementBadge": "↓ Arrivée 15:28 (estimée)",
+      "movementTime": "2026-12-12 15:28",
       "movementTimeEstimated": true,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
       "draft": "8.7 m",
       "speed": "13.8 nds",
       "speedKnots": 13.8,
-      "transitDuration": "5h 25m",
-      "orderTime": "2026-12-12 09:45",
+      "transitDuration": "5h 28m",
+      "orderTime": "2026-12-12 10:00",
       "origin": "QBCSTN",
       "destination": "TRV9",
       "finalDestination": "TRV9 - T-R B9",
