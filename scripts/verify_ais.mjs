@@ -1,4 +1,4 @@
-// Vérification AIS automatique — AISStream.io (gratuit, côté serveur seulement).
+// Vérification AIS automatique — Open Waters AIS (principal) + AISStream (repli).
 //
 // Principe (amélioré le 2026-12-11, idée de Gordon : « les trouver peu
 // importe où ils sont ») : on écoute le flux AIS en direct sur tout le
@@ -16,7 +16,24 @@
 // jamais planté), donc l'app continuera sur l'e-fiche seule, mais il
 // faudra une autre source AIS pour garder ces badges en 2027.
 //
-// Protocole vérifié dans cette même documentation :
+// OPEN WATERS (doc officielle https://openwaters.io/api/ais/ , lue le
+// 2026-12-11) : le flux natif wss://ais.openwaters.io/v1/stream et
+// l'instantané GET /v1/vessels marchent SANS jeton (anonyme : 100 deg²,
+// 20 msg/s en flux, 120 requêtes HTTP/min ; nos 4 boîtes font ~13 deg²).
+// Le /v0/stream compatible AISStream exige, lui, un jeton. Pour un robot
+// périodique, l'instantané /v1/vessels est le bon outil plutôt qu'une
+// écoute : dernières positions connues (en mouvement <= 30 min par
+// défaut), nom/vitesse/cap/statut, source par navire et ligne
+// d'attribution par source. Un User-Agent nommant l'app est requis.
+// Jeton personnel gratuit optionnel (OPENWATERS_TOKEN) : limites plus
+// hautes, pas nécessaire pour notre zone. Conditions par source
+// (https://openwaters.io/ais/faq/license/) : AISHub permet les produits
+// dérivés crédités mais interdit de passer les positions brutes, et
+// aisstream n'a pas de conditions de réutilisation publiées — donc
+// AUCUNE lat/lon brute dans le JSON public, seulement distance le long
+// du fleuve, vitesse, cap, heure, ETA et attribution.
+//
+// Protocole AISStream vérifié dans sa documentation :
 // - wss://stream.aisstream.io/v0/stream, abonnement JSON complet dans les
 //   3 secondes, BoundingBoxes requis (paires de coins lat/lon),
 //   FilterMessageTypes optionnel, permessage-deflate recommandé (limites
@@ -56,6 +73,8 @@ import { fileURLToPath } from 'node:url';
 const VESSELS_FILE = path.join('data', 'vessels.json');
 const OUT_FILE = path.join('data', 'ais_verification.json');
 const AISSTREAM_URL = 'wss://stream.aisstream.io/v0/stream';
+export const OPENWATERS_URL = 'https://ais.openwaters.io/v1/vessels';
+const USER_AGENT = 'trv-bec-navires/2.2 (https://ggkwich-arch.github.io/trv-bec-navires/)';
 
 // Durée d'écoute : 180 s. Un commercial classe A en mouvement émet une
 // position toutes les quelques secondes, mais à l'ancre ou à quai c'est
@@ -335,6 +354,10 @@ export function parseAisMessage(parsed, receivedAt = new Date()) {
       type === 'PositionReport' && Number.isInteger(report.NavigationalStatus)
         ? report.NavigationalStatus
         : null,
+    provider: 'aisstream',
+    source: 'aisstream',
+    station: null,
+    attribution: 'aisstream.io',
   };
 }
 
@@ -358,7 +381,9 @@ export function createAisCollector(expected) {
       return matchedMessages;
     },
     ingest(parsed, receivedAt = new Date()) {
-      const obs = parseAisMessage(parsed, receivedAt);
+      return this.ingestObservation(parseAisMessage(parsed, receivedAt));
+    },
+    ingestObservation(obs) {
       if (!obs) return false;
       const byName = normaliseName(obs.shipName);
       const key = nameKeys.has(byName) ? byName : obs.mmsi ? keyByMmsi.get(obs.mmsi) : null;
@@ -375,6 +400,78 @@ export function createAisCollector(expected) {
       return true;
     },
   };
+}
+
+
+/* ---------- Open Waters AIS (instantané /v1/vessels, sans jeton) ---------- */
+
+// Boîtes au format Open Waters [minLat, minLon, maxLat, maxLon].
+export function openWatersBoxes() {
+  return BOUNDING_BOXES.map(([[aLat, aLon], [bLat, bLon]]) => [
+    Math.min(aLat, bLat), Math.min(aLon, bLon), Math.max(aLat, bLat), Math.max(aLon, bLon),
+  ]);
+}
+
+// Une feature GeoJSON -> observation interne (lat/lon en mémoire seulement,
+// jamais écrites dans le JSON public). L'attribution vient de la réponse,
+// par type de source (ex. source « aishub », « udp:xxxx » -> clé « udp »).
+export function parseOpenWatersFeature(feature, attribution = {}) {
+  const props = feature?.properties || {};
+  const coords = feature?.geometry?.coordinates;
+  if (!Array.isArray(coords)) return null;
+  const longitude = validNumber(coords[0], -180, 180);
+  const latitude = validNumber(coords[1], -90, 90);
+  const seen = props.seen ? new Date(props.seen) : null;
+  if (latitude === null || longitude === null || !seen || Number.isNaN(seen.getTime())) return null;
+  const source = typeof props.source === 'string' ? props.source : 'openwaters';
+  const sog = validNumber(props.sog, 0, 40);
+  const cog = validNumber(props.cog, 0, 359.9);
+  return {
+    type: 'PositionReport',
+    mmsi: validNumber(props.mmsi, 1, 999999999),
+    shipName: String(props.name || '').replace(/@+$/g, '').trim(),
+    lastSeenAt: seen.toISOString(),
+    latitude,
+    longitude,
+    speedKnots: sog === null ? null : Math.round(sog * 10) / 10,
+    course: cog === null ? null : Math.round(cog),
+    navigationalStatus: Number.isInteger(props.nav_status) ? props.nav_status : null,
+    provider: 'openwaters',
+    source,
+    station: typeof props.station === 'string' ? props.station : null,
+    attribution:
+      attribution[source] || attribution[source.split(':')[0]] ||
+      'Open Waters AIS (https://openwaters.io/ais/)',
+  };
+}
+
+// Instantané anonyme (jeton optionnel). max_age 2 h : un navire amarré vu
+// il y a 7 jours ne doit pas passer pour « confirmé » ; en mouvement, la
+// doc donne 30 min, et l'ETA exige de toute façon un signal <= 20 min.
+export async function fetchOpenWaters(collector, { token = '', fetchImpl = fetch } = {}) {
+  const url = new URL(OPENWATERS_URL);
+  for (const box of openWatersBoxes()) url.searchParams.append('bbox', box.join(','));
+  url.searchParams.set('kind', 'vessel');
+  url.searchParams.set('max_age', '2h');
+  url.searchParams.set('max_age_moving', '30m');
+  const headers = { 'User-Agent': USER_AGENT, Accept: 'application/json' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  try {
+    const res = await fetchImpl(url, { headers, signal: AbortSignal.timeout(30_000) });
+    if (!res.ok) return { ok: false, messages: 0, matched: 0, error: `HTTP ${res.status}` };
+    const data = await res.json();
+    const features = Array.isArray(data.features) ? data.features : [];
+    let matched = 0;
+    const bySource = {};
+    for (const feature of features) {
+      const obs = parseOpenWatersFeature(feature, data.attribution || {});
+      if (obs) bySource[obs.source] = (bySource[obs.source] || 0) + 1;
+      if (collector.ingestObservation(obs)) matched += 1;
+    }
+    return { ok: true, messages: features.length, matched, bySource, attribution: data.attribution || {} };
+  } catch (error) {
+    return { ok: false, messages: 0, matched: 0, error: error.message };
+  }
 }
 
 /* ---------- Fichiers et résultat ---------- */
@@ -410,7 +507,7 @@ function writeResult(result) {
   fs.writeFileSync(OUT_FILE, JSON.stringify(result, null, 2));
 }
 
-export function buildResult(status, reason, expected, seenByName, checkedAt = new Date()) {
+export function buildResult(status, reason, expected, seenByName, checkedAt = new Date(), sources = null) {
   const vessels = expected.map((exp) => {
     const seen = seenByName.get(normaliseName(exp.name)) || null;
     const { distanceKm, etaAt, etaUnavailableReason } = assessAis(exp, seen, checkedAt);
@@ -426,8 +523,10 @@ export function buildResult(status, reason, expected, seenByName, checkedAt = ne
       lastSeenLabel: seen
         ? new Date(seen.lastSeenAt).toLocaleString('fr-CA', { timeZone: 'America/Toronto' })
         : null,
-      latitude: seen ? seen.latitude : null,
-      longitude: seen ? seen.longitude : null,
+      // Pas de lat/lon brutes : conditions AISHub / aisstream (voir en-tête).
+      aisProvider: seen ? seen.provider || null : null,
+      aisSource: seen ? seen.source || null : null,
+      attribution: seen ? seen.attribution || null : null,
       speedKnots: seen ? seen.speedKnots : null,
       course: seen ? seen.course : null,
       navigationalStatus: seen ? seen.navigationalStatus : null,
@@ -448,113 +547,105 @@ export function buildResult(status, reason, expected, seenByName, checkedAt = ne
     listenSeconds: LISTEN_MS / 1000,
     confirmedCount: vessels.filter((v) => v.confirmed).length,
     expectedCount: expected.length,
+    // Crédits à afficher dans l'app, et diagnostic par source.
+    attributions: [...new Set(vessels.map((v) => v.attribution).filter(Boolean))],
+    sources,
     vessels,
   };
 }
 
-async function main() {
-  const expected = readExpectedVessels();
-  const apiKey = process.env.AISSTREAM_API_KEY || '';
-
-  if (!apiKey) {
-    writeResult(
-      buildResult(
-        'not_configured',
-        'Clé AISStream absente : ajoute le secret AISSTREAM_API_KEY au dépôt (voir APPLIQUER.md).',
-        expected,
-        new Map()
-      )
-    );
-    console.log('AISStream : clé absente — vérification non configurée, fichier écrit avec le statut.');
-    return;
-  }
-
+// Écoute AISStream (repli, seulement si la clé existe). Lancée EN
+// PARALLÈLE de l'instantané Open Waters : le robot ne dure pas plus
+// longtemps que les 180 s déjà en place, et l'observation la plus
+// récente gagne, peu importe la source. Open Waters inclut d'ailleurs
+// aisstream comme amont jusqu'à sa fermeture ; le direct peut être un
+// peu plus frais. Après le 31 décembre 2026, cette écoute échouera
+// proprement et Open Waters restera seule.
+async function listenAisStream(collector, apiKey) {
+  if (!apiKey) return { ok: false, messages: 0, matched: 0, error: 'clé absente' };
   const { default: WebSocket } = await import('ws');
-  const collector = createAisCollector(expected);
   let messageCount = 0;
-
-  const done = await new Promise((resolve) => {
+  let matched = 0;
+  const status = await new Promise((resolve) => {
     let socket;
     let settled = false;
     try {
-      // Compression demandée par la doc ; les trames restent du JSON UTF-8.
       socket = new WebSocket(AISSTREAM_URL, { perMessageDeflate: true });
     } catch (error) {
       console.error('AISStream : connexion impossible :', error.message);
       resolve('connection_failed');
       return;
     }
-
-    const finish = (status) => {
+    const finish = (value) => {
       if (settled) return;
       settled = true;
       clearTimeout(listenTimer);
       clearTimeout(hardTimeout);
-      try {
-        socket.close();
-      } catch {
-        /* déjà fermé */
-      }
-      resolve(status);
+      try { socket.close(); } catch { /* déjà fermé */ }
+      resolve(value);
     };
-
     const hardTimeout = setTimeout(() => finish('ok'), LISTEN_MS + 15_000);
     const listenTimer = setTimeout(() => finish('ok'), LISTEN_MS);
-
     socket.on('open', () => {
-      // Abonnement complet tout de suite : la limite est de 3 secondes.
-      socket.send(
-        JSON.stringify({
-          APIKey: apiKey,
-          BoundingBoxes: BOUNDING_BOXES,
-          FilterMessageTypes: ['PositionReport', 'ShipStaticData'],
-        })
-      );
+      socket.send(JSON.stringify({
+        APIKey: apiKey,
+        BoundingBoxes: BOUNDING_BOXES,
+        FilterMessageTypes: ['PositionReport', 'ShipStaticData'],
+      }));
     });
-
     socket.on('message', (data) => {
       messageCount += 1;
       let parsed;
-      try {
-        parsed = JSON.parse(data.toString());
-      } catch {
-        return; // trame non JSON : on l'ignore
-      }
-      collector.ingest(parsed);
+      try { parsed = JSON.parse(data.toString()); } catch { return; }
+      if (collector.ingest(parsed)) matched += 1;
     });
-
     socket.on('error', (error) => {
       console.error('AISStream : erreur de connexion :', error.message);
       finish('connection_failed');
     });
-
     socket.on('close', () => finish('ok'));
   });
+  return { ok: status === 'ok', messages: messageCount, matched, error: status === 'ok' ? null : status };
+}
 
-  const seenByName = collector.seenByName;
-  if (done === 'connection_failed' && seenByName.size === 0) {
-    writeResult(
-      buildResult(
-        'connection_failed',
-        'Connexion à AISStream impossible (réseau, clé invalide, ou service fermé — fermeture annoncée le 31 décembre 2026).',
-        expected,
-        seenByName
-      )
-    );
-    console.log('AISStream : connexion impossible — fichier écrit avec le statut.');
-    return;
-  }
-  const uniqueExpected = new Set(expected.map((v) => normaliseName(v.name))).size;
-  const status = seenByName.size > 0 ? 'ok' : 'no_data';
-  const reason =
-    status === 'ok'
-      ? `${seenByName.size} navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).`
-      : `Aucun navire d’e-fiche vu par AIS pendant l’écoute (${LISTEN_MS / 1000} s, Montréal à Matane) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.`;
-  writeResult(buildResult(status, reason, expected, seenByName));
+async function main() {
+  const expected = readExpectedVessels();
+  const collector = createAisCollector(expected);
+  const [openWaters, aisStream] = await Promise.all([
+    fetchOpenWaters(collector, { token: process.env.OPENWATERS_TOKEN || '' }),
+    listenAisStream(collector, process.env.AISSTREAM_API_KEY || ''),
+  ]);
   console.log(
-    `AISStream : ${messageCount} messages reçus, ${collector.matchedMessages} observation(s) de navires d’e-fiche, ` +
-      `${seenByName.size}/${uniqueExpected} navire(s) confirmé(s) (${expected.length} manœuvre(s)) — fichier écrit.`
+    `Open Waters : ${openWaters.ok ? `${openWaters.messages} navire(s) dans la zone, ` +
+      `sources ${JSON.stringify(openWaters.bySource || {})}, ${openWaters.matched} navire(s) d’e-fiche` : `échec (${openWaters.error})`}.`
   );
+  console.log(
+    `AISStream : ${aisStream.messages} messages, ${aisStream.matched} observation(s) d’e-fiche` +
+      `${aisStream.error ? ` (${aisStream.error})` : ''}.`
+  );
+  const seenByName = collector.seenByName;
+  for (const [key, obs] of seenByName) {
+    console.log(`  vu : ${obs.shipName || key} via ${obs.provider}/${obs.source} à ${obs.lastSeenAt}`);
+  }
+  const sources = {
+    openwaters: { ok: openWaters.ok, vesselsInArea: openWaters.messages, matched: openWaters.matched, bySource: openWaters.bySource || null, error: openWaters.error || null },
+    aisstream: { ok: aisStream.ok, messages: aisStream.messages, matched: aisStream.matched, error: aisStream.error || null },
+  };
+  const uniqueExpected = new Set(expected.map((v) => normaliseName(v.name))).size;
+  let status;
+  let reason;
+  if (seenByName.size > 0) {
+    status = 'ok';
+    reason = `${seenByName.size} navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).`;
+  } else if (!openWaters.ok && !aisStream.ok) {
+    status = 'connection_failed';
+    reason = 'Open Waters et AISStream injoignables pour le moment.';
+  } else {
+    status = 'no_data';
+    reason = `Aucun navire d’e-fiche vu par AIS (Open Waters : ${openWaters.messages} navire(s) dans la zone ; écoute AISStream ${LISTEN_MS / 1000} s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.`;
+  }
+  writeResult(buildResult(status, reason, expected, seenByName, new Date(), sources));
+  console.log(`AIS : ${seenByName.size}/${uniqueExpected} navire(s) confirmé(s) (${expected.length} manœuvre(s)) — fichier écrit.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -563,7 +654,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   } catch (error) {
     // Dernier filet : on écrit quand même un fichier, on ne fait jamais
     // échouer le workflow à cause de la vérification AIS.
-    console.error('AISStream : erreur inattendue :', error.message);
+    console.error('AIS : erreur inattendue :', error.message);
     try {
       writeResult(
         buildResult(
