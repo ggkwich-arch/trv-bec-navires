@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-12T01:24:08.610Z",
-  "updatedLabel": "Auto • 20 h 24",
+  "updatedAt": "2026-12-12T01:48:06.892Z",
+  "updatedLabel": "Auto • 20 h 48",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 5,
@@ -39,9 +39,13 @@
       "origin": "QBCSTN",
       "destination": "TRV10",
       "finalDestination": "TRV10 - T-R B10",
-      "waypoint": "IBL (Mouvement) 2026-12-11 14:30",
+      "waypoint": "QBCSTN (Mouvement) 2026-12-11 20:40",
       "berthCode": "TRV10",
-      "berthDesc": "Port de Trois-Rivières"
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 0,
+      "prospectSeeded": true,
+      "prospectEntries": [],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
       "id": "lowlands-hope-trv17-qbcstn-202612120600",
@@ -66,7 +70,11 @@
       "finalDestination": "LESSTN - Station Les Escoumins",
       "waypoint": null,
       "berthCode": "TRV17",
-      "berthDesc": "Port de Trois-Rivières"
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 0,
+      "prospectSeeded": true,
+      "prospectEntries": [],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
       "id": "federal-franklin-qbcstn-bec5-202612120600",
@@ -91,7 +99,20 @@
       "finalDestination": "BEC5 - Bécancour Q/W5",
       "waypoint": "MAN (Mouvement) 2026-12-11 12:55",
       "berthCode": "BEC5",
-      "berthDesc": "Port de Bécancour"
+      "berthDesc": "Port de Bécancour",
+      "prospectCount": 1,
+      "prospectSeeded": true,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-12T01:48:06.892Z",
+          "orderTime": "2026-12-12 06:00",
+          "origin": "QBCSTN",
+          "destination": "BEC5",
+          "berthCode": "BEC5",
+          "seeded": true
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
       "id": "fagelgracht-qbcstn-trv9-202612120945",
@@ -114,9 +135,22 @@
       "origin": "QBCSTN",
       "destination": "TRV9",
       "finalDestination": "TRV9 - T-R B9",
-      "waypoint": "MON (Mouvement) 2026-12-11 18:00",
+      "waypoint": "MAN (Mouvement) 2026-12-11 20:20",
       "berthCode": "TRV9",
-      "berthDesc": "Port de Trois-Rivières"
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 1,
+      "prospectSeeded": true,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-12T01:48:06.892Z",
+          "orderTime": "2026-12-12 09:45",
+          "origin": "QBCSTN",
+          "destination": "TRV9",
+          "berthCode": "TRV9",
+          "seeded": true
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
       "id": "vezhen-qbcstn-trv19-202612130805",
@@ -141,7 +175,20 @@
       "finalDestination": "TRV19 - T-R B19",
       "waypoint": "Email (Mouvement) 2026-12-11 09:58",
       "berthCode": "TRV19",
-      "berthDesc": "Port de Trois-Rivières"
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 1,
+      "prospectSeeded": true,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-12T01:48:06.892Z",
+          "orderTime": "2026-12-13 08:05",
+          "origin": "QBCSTN",
+          "destination": "TRV19",
+          "berthCode": "TRV19",
+          "seeded": true
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     }
   ]
 }

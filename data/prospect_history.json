@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "trackingSince": "2026-12-12T01:48:06.892Z",
+  "lastRunAt": "2026-12-12T01:48:06.892Z",
+  "entries": [
+    {
+      "id": "federal-satsuki-arrival-202612112035",
+      "name": "FEDERAL SATSUKI",
+      "movement": "arrival",
+      "port": "TRV",
+      "origin": "QBCSTN",
+      "destination": "TRV10",
+      "berthCode": "TRV10",
+      "firstSeenAt": "2026-12-12T01:48:06.892Z",
+      "lastSeenAt": "2026-12-12T01:48:06.892Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Dispatched(PAF)",
+      "lastOrderTime": "2026-12-11 20:35",
+      "prospectCount": 0,
+      "prospectSeeded": true,
+      "prospectEntries": []
+    },
+    {
+      "id": "lowlands-hope-departure-202612120600",
+      "name": "LOWLANDS HOPE",
+      "movement": "departure",
+      "port": "TRV",
+      "origin": "TRV17",
+      "destination": "QBCSTN",
+      "berthCode": "TRV17",
+      "firstSeenAt": "2026-12-12T01:48:06.892Z",
+      "lastSeenAt": "2026-12-12T01:48:06.892Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Order Confirmed",
+      "lastOrderTime": "2026-12-12 06:00",
+      "prospectCount": 0,
+      "prospectSeeded": true,
+      "prospectEntries": []
+    },
+    {
+      "id": "federal-franklin-arrival-202612120600",
+      "name": "FEDERAL FRANKLIN",
+      "movement": "arrival",
+      "port": "BEC",
+      "origin": "QBCSTN",
+      "destination": "BEC5",
+      "berthCode": "BEC5",
+      "firstSeenAt": "2026-12-12T01:48:06.892Z",
+      "lastSeenAt": "2026-12-12T01:48:06.892Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-12 06:00",
+      "prospectCount": 1,
+      "prospectSeeded": true,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-12T01:48:06.892Z",
+          "orderTime": "2026-12-12 06:00",
+          "origin": "QBCSTN",
+          "destination": "BEC5",
+          "berthCode": "BEC5",
+          "seeded": true
+        }
+      ]
+    },
+    {
+      "id": "fagelgracht-arrival-202612120945",
+      "name": "FAGELGRACHT",
+      "movement": "arrival",
+      "port": "TRV",
+      "origin": "QBCSTN",
+      "destination": "TRV9",
+      "berthCode": "TRV9",
+      "firstSeenAt": "2026-12-12T01:48:06.892Z",
+      "lastSeenAt": "2026-12-12T01:48:06.892Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-12 09:45",
+      "prospectCount": 1,
+      "prospectSeeded": true,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-12T01:48:06.892Z",
+          "orderTime": "2026-12-12 09:45",
+          "origin": "QBCSTN",
+          "destination": "TRV9",
+          "berthCode": "TRV9",
+          "seeded": true
+        }
+      ]
+    },
+    {
+      "id": "vezhen-arrival-202612130805",
+      "name": "VEZHEN",
+      "movement": "arrival",
+      "port": "TRV",
+      "origin": "QBCSTN",
+      "destination": "TRV19",
+      "berthCode": "TRV19",
+      "firstSeenAt": "2026-12-12T01:48:06.892Z",
+      "lastSeenAt": "2026-12-12T01:48:06.892Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-13 08:05",
+      "prospectCount": 1,
+      "prospectSeeded": true,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-12T01:48:06.892Z",
+          "orderTime": "2026-12-13 08:05",
+          "origin": "QBCSTN",
+          "destination": "TRV19",
+          "berthCode": "TRV19",
+          "seeded": true
+        }
+      ]
+    }
+  ]
+}
