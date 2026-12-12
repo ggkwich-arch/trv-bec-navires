@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-12T00:18:19.246Z",
-  "checkedLabel": "Auto • 19 h 18",
+  "checkedAt": "2026-12-12T00:30:15.089Z",
+  "checkedLabel": "Auto • 19 h 30",
   "status": "no_data",
   "statusReason": "Aucun navire d’e-fiche vu par AIS pendant l’écoute (75 s) — ils sont peut-être hors de portée AIS, à quai sans émission, ou l’e-fiche a changé.",
   "bbox": {
@@ -10,10 +10,10 @@
     "lonMax": -72.1
   },
   "confirmedCount": 0,
-  "expectedCount": 3,
+  "expectedCount": 6,
   "vessels": [
     {
-      "id": "federal-satsuki-trv10",
+      "id": "federal-satsuki-qbcstn-trv10-202612112035",
       "name": "FEDERAL SATSUKI",
       "mmsi": null,
       "confirmed": false,
@@ -25,7 +25,19 @@
       "course": null
     },
     {
-      "id": "federal-franklin-bec5",
+      "id": "lowlands-hope-trv17-qbcstn-202612120600",
+      "name": "LOWLANDS HOPE",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "latitude": null,
+      "longitude": null,
+      "speedKnots": null,
+      "course": null
+    },
+    {
+      "id": "federal-franklin-qbcstn-bec5-202612120600",
       "name": "FEDERAL FRANKLIN",
       "mmsi": null,
       "confirmed": false,
@@ -37,8 +49,32 @@
       "course": null
     },
     {
-      "id": "fagelgracht-trv9",
+      "id": "fagelgracht-qbcstn-trv9-202612120945",
       "name": "FAGELGRACHT",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "latitude": null,
+      "longitude": null,
+      "speedKnots": null,
+      "course": null
+    },
+    {
+      "id": "gadwall-qbcstn-trv9-202612121705",
+      "name": "GADWALL",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "latitude": null,
+      "longitude": null,
+      "speedKnots": null,
+      "course": null
+    },
+    {
+      "id": "vezhen-qbcstn-trv19-202612130805",
+      "name": "VEZHEN",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
