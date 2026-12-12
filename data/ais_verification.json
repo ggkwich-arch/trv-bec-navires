@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-12T11:58:10.503Z",
-  "checkedLabel": "Auto • 06 h 58",
+  "checkedAt": "2026-12-12T12:53:56.747Z",
+  "checkedLabel": "Auto • 07 h 53",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 61 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 62 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -52,17 +52,17 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 61,
+      "vesselsInArea": 62,
       "matched": 0,
       "bySource": {
-        "aisstream": 37,
-        "aishub": 24
+        "aisstream": 51,
+        "aishub": 11
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 32,
+      "messages": 30,
       "matched": 0,
       "error": null
     }
@@ -103,7 +103,7 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "fagelgracht-qbcstn-trv9-202612121000",
+      "id": "fagelgracht-qbcstn-trv9-202612120945",
       "name": "FAGELGRACHT",
       "mmsi": null,
       "confirmed": false,
