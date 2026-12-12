@@ -19,6 +19,7 @@ const AIS_URL = './data/ais_verification.json';
 const CACHE_KEY = 'trv_bec_v6_data';
 const PREV_KEY = 'trv_bec_v6_manoeuvres_prev';
 const DIFF_KEY = 'trv_bec_v6_manoeuvres_diff';
+const ADJUST_KEY = 'trv_bec_ajustements_heure';
 const STALE_MINUTES = 60;
 const REFRESH_MS = 5 * 60 * 1000;
 const HOUR_PX = 64; // hauteur d'une heure dans la timeline (4rem)
@@ -42,6 +43,7 @@ let searchQuery = '';
 let activeView = 'timeline';
 let viewDate = startOfDay(new Date()); // jour affiché dans la timeline
 let selectedBlockId = null; // manœuvre dont le détail est ouvert
+let timeAdjustments = null; // ajustements manuels d'heure (localStorage, chargés à la demande)
 
 const $ = (id) => document.getElementById(id);
 
@@ -127,13 +129,19 @@ function movementTime(v) {
 }
 
 function movementBadge(v) {
+  const adj = getAdjustment(v);
+  const eff = effectiveDate(v);
   const m = String(v.movementTime || v.orderTime || '').match(DATE_TIME_RE);
-  const time = m ? m[2] : '';
+  const time = eff
+    ? `${String(eff.getHours()).padStart(2, '0')}:${String(eff.getMinutes()).padStart(2, '0')}`
+    : m ? m[2] : '';
   const label =
     v.movement === 'departure' ? '↑ Départ' : v.movement === 'shift' ? '↔ Déplacement' : '↓ Arrivée';
   // Une heure estimée (ordre + transit) ne doit jamais passer pour une
-  // heure publiée telle quelle par e-fiche.
-  return `${label}${time ? ` ${time}` : ''}${v.movementTimeEstimated ? ' (estimée)' : ''}`;
+  // heure publiée telle quelle par e-fiche, et une heure ajustée par
+  // Gordon doit se distinguer des deux.
+  const suffix = adj ? ' (ajustée)' : v.movementTimeEstimated ? ' (estimée)' : '';
+  return `${label}${time ? ` ${time}` : ''}${suffix}`;
 }
 
 function pilotLabel(v) {
@@ -181,6 +189,169 @@ function prospectDetailHTML(v) {
         : 'Un retour en Prospect, c’est souvent un horaire qui glisse.'}
       ${entries ? `<ul>${entries}</ul>` : ''}
     </div>`;
+}
+
+/* ---------- Ajustement manuel d'heure (par Gordon, local seulement) ----------
+ * L'heure e-fiche d'une arrivée est un horaire prévu (ordre + transit) :
+ * en vrai, le navire peut arriver 2 h plus tard et l'AIS gratuit ne le
+ * voit pas toujours. Gordon peut donc corriger l'heure lui-même ; le
+ * bloc timeline, le compte à rebours et le tri suivent son heure, sans
+ * jamais écraser l'heure e-fiche, qui reste affichée à côté.
+ *
+ * Stockage : localStorage seulement, aucune donnée envoyée nulle part.
+ * L'id d'une manœuvre contient l'heure d'ordre (qui change), donc la clé
+ * est navire + mouvement + route/quai ; la date du jour visé est gardée
+ * dans l'entrée et doit correspondre au jour e-fiche actuel, pour ne pas
+ * réappliquer l'ajustement à une autre visite un autre jour. Un
+ * changement d'heure e-fiche le même jour conserve l'ajustement (l'écart
+ * affiché change, c'est tout). Élagage : passé de plus de 48 h, jeté. */
+function adjustmentKey(v) {
+  const route = v.origin || v.destination
+    ? `${v.origin || '?'}->${v.destination || v.berthCode || '?'}`
+    : (v.berthCode || '?');
+  return `${v.name}|${v.movement || 'arrival'}|${route}`;
+}
+
+function loadAdjustments() {
+  if (timeAdjustments) return timeAdjustments;
+  let parsed = {};
+  try {
+    parsed = JSON.parse(localStorage.getItem(ADJUST_KEY) || '{}') || {};
+  } catch (e) { parsed = {}; }
+  const cutoff = Date.now() - 48 * 3600 * 1000;
+  timeAdjustments = {};
+  let pruned = false;
+  for (const [key, adj] of Object.entries(parsed)) {
+    const valid = adj && /^\d{4}-\d{2}-\d{2}$/.test(adj.date || '') &&
+      /^([01]\d|2[0-3]):[0-5]\d$/.test(adj.time || '');
+    const target = valid ? new Date(`${adj.date}T${adj.time}:00`).getTime() : NaN;
+    if (!valid || Number.isNaN(target) || target < cutoff) { pruned = true; continue; }
+    timeAdjustments[key] = adj;
+  }
+  if (pruned) saveAdjustments();
+  return timeAdjustments;
+}
+
+function saveAdjustments() {
+  try {
+    localStorage.setItem(ADJUST_KEY, JSON.stringify(timeAdjustments || {}));
+  } catch (e) { /* stockage indisponible */ }
+}
+
+// L'ajustement applicable à cette manœuvre, ou null. Il ne s'applique
+// que si le jour visé est encore le jour de l'heure e-fiche actuelle.
+function getAdjustment(v) {
+  const base = parseMovementDate(v);
+  if (!base) return null;
+  const adj = loadAdjustments()[adjustmentKey(v)];
+  if (!adj) return null;
+  const baseDay = `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(base.getDate()).padStart(2, '0')}`;
+  return adj.date === baseDay ? adj : null;
+}
+
+// L'heure qui place le bloc : ajustée si Gordon en a mis une, sinon e-fiche.
+function effectiveDate(v) {
+  const base = parseMovementDate(v);
+  if (!base) return null;
+  const adj = getAdjustment(v);
+  if (!adj) return base;
+  const [hh, mm] = adj.time.split(':').map(Number);
+  const date = new Date(base);
+  date.setHours(hh, mm, 0, 0);
+  return date;
+}
+
+function formatDelta(minutes) {
+  const sign = minutes > 0 ? '+' : minutes < 0 ? '−' : '';
+  const abs = Math.abs(minutes);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  if (!h) return `${sign}${m} min`;
+  return m ? `${sign}${h} h ${String(m).padStart(2, '0')}` : `${sign}${h} h`;
+}
+
+function adjustBadgeHTML(v) {
+  if (!getAdjustment(v)) return '';
+  return '<span class="tl-flag adjusted" title="Heure ajustée par toi, pas celle de l’e-fiche">✎ ajusté</span>';
+}
+
+// Les deux heures côte à côte, avec l'écart. Si l'e-fiche a bougé depuis
+// l'ajustement, on le dit — l'ajustement n'est jamais écrasé en silence.
+function adjustInfoHTML(v) {
+  const adj = getAdjustment(v);
+  if (!adj) return '';
+  const base = parseMovementDate(v);
+  const eff = effectiveDate(v);
+  const deltaMin = Math.round((eff.getTime() - base.getTime()) / 60000);
+  const eFicheChanged = adj.eFicheTime && v.movementTime && adj.eFicheTime !== v.movementTime;
+  return `<p class="adjust-info">✎ <strong>Ton heure ajustée : ${adj.time}</strong> (écart ${formatDelta(deltaMin)})` +
+    ` • Heure e-fiche${v.movementTimeEstimated ? ' estimée' : ''} : ${formatMovementTime(v.movementTime)}.` +
+    (eFicheChanged
+      ? ' L’e-fiche a changé son heure depuis ton ajustement — ton heure est gardée.'
+      : '') +
+    '</p>';
+}
+
+// Contrôle au pouce : gros champ heure natif + gros boutons.
+function adjustControlHTML(v) {
+  const eff = effectiveDate(v);
+  if (!eff) return '';
+  const adj = getAdjustment(v);
+  const value = `${String(eff.getHours()).padStart(2, '0')}:${String(eff.getMinutes()).padStart(2, '0')}`;
+  const key = adjustmentKey(v).replace(/"/g, '&quot;');
+  return `<div class="adjust-box" data-adjust-key="${key}">
+      <label class="adjust-label">✎ Ajuster l’heure
+        <input type="time" class="adjust-input" value="${value}" aria-label="Heure ajustée pour ${v.name}" />
+      </label>
+      <button type="button" class="adjust-save">Enregistrer</button>
+      ${adj ? '<button type="button" class="adjust-remove">Retirer l’ajustement</button>' : ''}
+    </div>`;
+}
+
+function bindAdjustControls(container) {
+  if (!container) return;
+  container.querySelectorAll('.adjust-box').forEach((box) => {
+    const key = box.dataset.adjustKey;
+    const v = vessels.find((x) => adjustmentKey(x) === key);
+    if (!v) return;
+    const saveBtn = box.querySelector('.adjust-save');
+    if (saveBtn) saveBtn.addEventListener('click', () => {
+      const input = box.querySelector('.adjust-input');
+      const time = input ? input.value : '';
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+        showToast('Choisis une heure valide.');
+        return;
+      }
+      const base = parseMovementDate(v);
+      if (!base) return;
+      const baseTime = `${String(base.getHours()).padStart(2, '0')}:${String(base.getMinutes()).padStart(2, '0')}`;
+      loadAdjustments();
+      if (time === baseTime) {
+        // Même heure que l'e-fiche : pas d'ajustement à garder.
+        delete timeAdjustments[key];
+        saveAdjustments();
+        showToast(`${v.name} : même heure que l’e-fiche, aucun ajustement.`);
+      } else {
+        timeAdjustments[key] = {
+          time,
+          date: `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(base.getDate()).padStart(2, '0')}`,
+          eFicheTime: v.movementTime || null,
+          savedAt: new Date().toISOString(),
+        };
+        saveAdjustments();
+        showToast(`${v.name} ajusté à ${time.replace(':', ' h ')}.`);
+      }
+      renderAll();
+    });
+    const removeBtn = box.querySelector('.adjust-remove');
+    if (removeBtn) removeBtn.addEventListener('click', () => {
+      loadAdjustments();
+      delete timeAdjustments[key];
+      saveAdjustments();
+      showToast(`${v.name} : ajustement retiré, retour à l’heure e-fiche.`);
+      renderAll();
+    });
+  });
 }
 
 /* ---------- Vérification : liens manuels + badge AIS ---------- */
@@ -463,7 +634,7 @@ function getAvailableDays() {
   for (const v of vessels) {
     if (commercialOnly && !v.isCommercial) continue;
     if (activePort !== 'ALL' && v.port !== activePort) continue;
-    const d = parseMovementDate(v);
+    const d = effectiveDate(v);
     if (!d) continue;
     const key = dayKey(d);
     if (!days.has(key)) days.set(key, startOfDay(d));
@@ -483,7 +654,7 @@ function getDayManoeuvres() {
   return vessels
     .filter((v) => !commercialOnly || v.isCommercial)
     .filter((v) => activePort === 'ALL' || v.port === activePort)
-    .map((v) => ({ v, date: parseMovementDate(v) }))
+    .map((v) => ({ v, date: effectiveDate(v) }))
     .filter(({ date }) => date && dayKey(date) === key)
     .sort((a, b) => a.date - b.date);
 }
@@ -537,7 +708,7 @@ function timelineBlockHTML(b) {
   const widthPct = 100 / b.cols;
   const leftPct = b.col * widthPct;
   const style = `top:${b.top.toFixed(1)}px;height:${b.height}px;left:calc(${leftPct.toFixed(2)}% + ${b.col * 4}px);width:calc(${widthPct.toFixed(2)}% - ${b.cols > 1 ? 4 : 0}px);`;
-  return `<button type="button" class="tl-block ${moveCls}${selectedBlockId === v.id ? ' selected' : ''}" data-block="${v.id}" style="${style}" aria-label="${v.name}, ${movementBadge(v)}${v.prospectCount >= 2 ? `, entré en Prospect ${v.prospectCount} fois` : ''}">
+  return `<button type="button" class="tl-block ${moveCls}${selectedBlockId === v.id ? ' selected' : ''}" data-block="${v.id}" style="${style}" aria-label="${v.name}, ${movementBadge(v)}${getAdjustment(v) ? ', heure ajustée par toi' : ''}${v.prospectCount >= 2 ? `, entré en Prospect ${v.prospectCount} fois` : ''}">
     <span class="tl-block-row1">
       <span class="tl-block-time">${time}</span>
       <span class="tl-block-name">${v.name}</span>
@@ -547,8 +718,9 @@ function timelineBlockHTML(b) {
       <span class="berth">${v.berthCode}</span>
       ${v.pilotClass && v.pilotClass !== '—' ? `<span class="cls" title="Classe pilote">(${v.pilotClass})</span>` : ''}
       ${prospectBadgeHTML(v)}
+      ${adjustBadgeHTML(v)}
       <span class="cd" data-time="${date.getTime()}">${relativeTimeLabel(date)}</span>
-      <span class="mv">${isArr ? '↓ Arrivée' : v.movement === 'shift' ? '↔ Déplacement' : '↑ Départ'}${v.movementTimeEstimated ? ' estimée' : ''}</span>
+      <span class="mv">${isArr ? '↓ Arrivée' : v.movement === 'shift' ? '↔ Déplacement' : '↑ Départ'}${getAdjustment(v) ? ' ajustée' : v.movementTimeEstimated ? ' estimée' : ''}</span>
     </span>
   </button>`;
 }
@@ -572,7 +744,11 @@ function renderTimelineDetail(v, date) {
           <span class="chip ${moveCls}">${movementBadge(v)}</span>
           ${flag}
         </div>
-        <p class="detail-time"><strong>${formatMovementTime(v.movementTime)}</strong>${v.movementTimeEstimated ? ' (heure estimée : ordre + transit)' : ''} •
+        <p class="detail-time"><strong>${getAdjustment(v)
+            ? `${formatMovementTime(v.movementTime).split('•')[0].trim()} • ${getAdjustment(v).time}`
+            : formatMovementTime(v.movementTime)}</strong>${getAdjustment(v)
+            ? ' (ton heure ajustée)'
+            : v.movementTimeEstimated ? ' (heure estimée : ordre + transit)' : ''} •
           <span class="detail-countdown" data-time="${date.getTime()}">${relativeTimeLabel(date)}</span></p>
       </div>
       <button type="button" class="detail-close" id="tlDetailClose" aria-label="Fermer le détail">✕</button>
@@ -588,10 +764,13 @@ function renderTimelineDetail(v, date) {
       <div><span class="lbl">Transit</span><strong>${v.transitDuration}</strong></div>
       <div><span class="lbl">Classe pilote</span><strong>${v.pilotClass}</strong></div>
     </div>
+    ${adjustInfoHTML(v)}
+    ${adjustControlHTML(v)}
     ${prospectDetailHTML(v)}
     ${aisDetailHTML(v)}
     <div class="man-verify">${aisBadgeHTML(v)}${verifyLinksHTML(v)}</div>`;
   detail.hidden = false;
+  bindAdjustControls(detail);
   $('tlDetailClose').addEventListener('click', () => {
     selectedBlockId = null;
     renderTimeline();
@@ -729,7 +908,7 @@ function renderTimeline() {
   // Manœuvres disparues de l'e-fiche (heure encore à venir).
   const goneEl = $('tlGone');
   const gone = manoeuvreDiff.disappeared
-    .map((v) => ({ v, date: parseMovementDate(v) }))
+    .map((v) => ({ v, date: effectiveDate(v) }))
     .filter(({ date }) => date && date.getTime() >= Date.now());
   if (!gone.length) {
     goneEl.hidden = true;
@@ -883,7 +1062,11 @@ function getFilteredVessels(portOverride) {
 }
 
 function sortedVessels(list) {
-  return [...list].sort((a, b) => movementTime(a).localeCompare(movementTime(b)));
+  const key = (v) => {
+    const d = effectiveDate(v);
+    return d ? d.getTime() : Number.MAX_SAFE_INTEGER;
+  };
+  return [...list].sort((a, b) => key(a) - key(b));
 }
 
 function showToast(msg) {
@@ -920,8 +1103,9 @@ function renderVessels() {
               <span class="chip ${portCls}">${v.port}</span>
               ${v.pilotClass !== '—' ? `<span class="chip class">Classe ${v.pilotClass}</span>` : ''}
               <span class="chip ${moveCls}">${movementBadge(v)}</span>
+              ${adjustBadgeHTML(v)}
             </div>
-            <p class="vessel-sub">${v.berthDesc}${v.transitDuration !== '—' ? ` • Transit ${v.transitDuration}` : ''}</p>
+            <p class="vessel-sub">${v.berthDesc}${v.transitDuration !== '—' ? ` • Transit ${v.transitDuration}` : ''}${getAdjustment(v) ? ` • e-fiche : ${formatMovementTime(v.movementTime)}` : ''}</p>
           </div>
         </div>
         <div class="vessel-grid">
@@ -929,10 +1113,13 @@ function renderVessels() {
           <div><span class="lbl">Tirant / Vit.</span><strong>${v.draft} • ${v.speed}</strong></div>
           <div><span class="lbl">Pilotes</span><strong>${pilotLabel(v)}</strong></div>
         </div>
+        ${adjustInfoHTML(v)}
+        ${adjustControlHTML(v)}
         <div class="vessel-verify">${aisBadgeHTML(v)}${verifyLinksHTML(v)}</div>
       </article>`;
     })
     .join('');
+  bindAdjustControls(container);
 }
 
 function renderAll() {
