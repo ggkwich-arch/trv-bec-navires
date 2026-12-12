@@ -258,6 +258,7 @@ a { color: var(--sky); }
 
 /* ---- Ajustement manuel d'heure : gros contrôles, utilisables sur un bateau ---- */
 .adjust-info { margin: 0.6rem 0 0; font-size: 0.75rem; color: #bae6fd; line-height: 1.5; }
+.order-only-note { margin: 0.6rem 0 0; font-size: 0.75rem; color: #fde68a; line-height: 1.5; }
 .adjust-box {
   margin-top: 0.6rem; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.5rem;
 }

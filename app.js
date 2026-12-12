@@ -117,6 +117,15 @@ function normalizeVessel(raw) {
       ? `${orderMatch[1]} ${orderMatch[2]}`
       : null;
   v.movementTimeEstimated = v.movementTimeEstimated === true && Boolean(movementMatch);
+  // Arrivée/déplacement sans transit publié (cas GINGA ENDURANCE,
+  // 2026-12-12) : movementTime retombe sur l'heure de l'ordre à
+  // l'origine du tronçon, ce n'est PAS l'heure d'arrivée au quai.
+  // Le robot l'annote (movementTimeOrderOnly) ; on le redéduit aussi
+  // ici pour les vieux flux/caches qui ne l'ont pas.
+  v.movementTimeOrderOnly =
+    (v.movement === 'arrival' || v.movement === 'shift') &&
+    !v.movementTimeEstimated &&
+    (!v.transitDuration || v.transitDuration === '—' || v.movementTimeOrderOnly === true);
   v.movementTimeBasis = v.movementTimeBasis || null;
   v.origin = v.origin || null;
   v.destination = v.destination || null;
@@ -136,6 +145,21 @@ function movementTime(v) {
   return m ? `${m[1]} ${m[2]}` : '9999';
 }
 
+// Arrivée/déplacement dont l'e-fiche n'a pas publié de transit :
+// l'heure montrée est l'heure de l'ordre à l'origine du tronçon,
+// l'arrivée au quai reste à déterminer. Ne jamais l'étiqueter
+// « Arrivée HH:MM » (cas GINGA ENDURANCE, 2026-12-12).
+function arrivalTimeUnknown(v) {
+  return v.movementTimeOrderOnly === true;
+}
+
+function orderOnlyNoteHTML(v) {
+  if (!arrivalTimeUnknown(v)) return '';
+  const origin = v.origin ? ` à ${v.origin}` : ' à l’origine du tronçon';
+  return `<p class="order-only-note">Transit non publié par l’e-fiche — l’heure montrée est ` +
+    `l’heure de l’ordre${origin} ; l’arrivée au quai reste à déterminer et sera plus tard.</p>`;
+}
+
 function movementBadge(v) {
   const adj = getAdjustment(v);
   const eff = effectiveDate(v);
@@ -147,7 +171,12 @@ function movementBadge(v) {
     v.movement === 'departure' ? '↑ Départ' : v.movement === 'shift' ? '↔ Déplacement' : '↓ Arrivée';
   // Une heure estimée (ordre + transit) ne doit jamais passer pour une
   // heure publiée telle quelle par e-fiche, et une heure ajustée par
-  // Gordon doit se distinguer des deux.
+  // Gordon doit se distinguer des deux. Sans transit publié, l'heure
+  // est celle de l'ordre : on le dit, arrivée à déterminer.
+  if (!adj && arrivalTimeUnknown(v)) {
+    const arrow = v.movement === 'shift' ? '↔' : '↓';
+    return `${arrow} Ordre${time ? ` ${time}` : ''} · arrivée à déterminer`;
+  }
   const suffix = adj ? ' (ajustée)' : v.movementTimeEstimated ? ' (estimée)' : '';
   return `${label}${time ? ` ${time}` : ''}${suffix}`;
 }
@@ -292,8 +321,8 @@ function adjustInfoHTML(v) {
   const eff = effectiveDate(v);
   const deltaMin = Math.round((eff.getTime() - base.getTime()) / 60000);
   const eFicheChanged = adj.eFicheTime && v.movementTime && adj.eFicheTime !== v.movementTime;
-  return `<p class="adjust-info">✎ <strong>Ton heure ajustée : ${adj.time}</strong> (écart ${formatDelta(deltaMin)})` +
-    ` • Heure e-fiche${v.movementTimeEstimated ? ' estimée' : ''} : ${formatMovementTime(v.movementTime)}.` +
+  return `<p class="adjust-info">✎ <strong>Ton heure ajustée : ${adj.time}</strong> (écart ${formatDelta(deltaMin)}${arrivalTimeUnknown(v) ? ' vs heure d’ordre' : ''})` +
+    ` • Heure e-fiche${v.movementTimeEstimated ? ' estimée' : arrivalTimeUnknown(v) ? ' d’ordre (arrivée à déterminer)' : ''} : ${formatMovementTime(v.movementTime)}.` +
     (eFicheChanged
       ? ' L’e-fiche a changé son heure depuis ton ajustement — ton heure est gardée.'
       : '') +
@@ -737,7 +766,7 @@ function openLongPressMenu(v) {
         </div>
         <button type="button" class="lp-choice" data-lp="adjust">
           ✎ Ajuster l’heure d’arrivée
-          <span>${adj ? `Ton heure : ${adj.time} (e-fiche : ${formatMovementTime(v.movementTime).split('•')[0].trim()})` : 'Corriger l’heure e-fiche avec la vraie heure'}</span>
+          <span>${adj ? `Ton heure : ${adj.time} (e-fiche : ${formatMovementTime(v.movementTime).split('•')[0].trim()}${arrivalTimeUnknown(v) ? ', heure d’ordre' : ''})` : arrivalTimeUnknown(v) ? 'Heure d’ordre e-fiche, arrivée à déterminer — mets la vraie heure' : 'Corriger l’heure e-fiche avec la vraie heure'}</span>
         </button>
         <button type="button" class="lp-choice" data-lp="tugs">
           ⚓ Échantillonnage 1/2 tug
@@ -928,7 +957,7 @@ function aisDetailHTML(v) {
         });
       html += `<br><strong>ETA AIS approximative : ${label}</strong> ` +
         `(vitesse du moment tenue jusqu’au port — ignore pilote, ralentissements et mouillage). ` +
-        `Estimée e-fiche : ${formatMovementTime(v.movementTime)}.`;
+        `${arrivalTimeUnknown(v) ? 'Heure d’ordre e-fiche (arrivée à déterminer)' : 'Estimée e-fiche'} : ${formatMovementTime(v.movementTime)}.`;
     }
   } else if (e.etaUnavailableReason) {
     html += `<br>ETA AIS non calculable : ${e.etaUnavailableReason}.`;
@@ -1228,7 +1257,7 @@ function timelineBlockHTML(b) {
       ${adjustBadgeHTML(v)}
       ${tugBadgeHTML(v)}
       <span class="cd" data-time="${date.getTime()}">${relativeTimeLabel(date)}</span>
-      <span class="mv">${isArr ? '↓ Arrivée' : v.movement === 'shift' ? '↔ Déplacement' : '↑ Départ'}${getAdjustment(v) ? ' ajustée' : v.movementTimeEstimated ? ' estimée' : ''}</span>
+      <span class="mv">${!getAdjustment(v) && arrivalTimeUnknown(v) ? `${v.movement === 'shift' ? '↔' : '↓'} Ordre · arrivée à déterminer` : `${isArr ? '↓ Arrivée' : v.movement === 'shift' ? '↔ Déplacement' : '↑ Départ'}${getAdjustment(v) ? ' ajustée' : v.movementTimeEstimated ? ' estimée' : ''}`}</span>
     </span>
   </button>`;
 }
@@ -1256,7 +1285,8 @@ function renderTimelineDetail(v, date) {
             ? `${formatMovementTime(v.movementTime).split('•')[0].trim()} • ${getAdjustment(v).time}`
             : formatMovementTime(v.movementTime)}</strong>${getAdjustment(v)
             ? ' (ton heure ajustée)'
-            : v.movementTimeEstimated ? ' (heure estimée : ordre + transit)' : ''} •
+            : v.movementTimeEstimated ? ' (heure estimée : ordre + transit)'
+            : arrivalTimeUnknown(v) ? ` (heure d’ordre${v.origin ? ` à ${v.origin}` : ''} — arrivée à déterminer)` : ''} •
           <span class="detail-countdown" data-time="${date.getTime()}">${relativeTimeLabel(date)}</span></p>
       </div>
       <button type="button" class="detail-close" id="tlDetailClose" aria-label="Fermer le détail">✕</button>
@@ -1269,9 +1299,10 @@ function renderTimelineDetail(v, date) {
       <div><span class="lbl">Tirant d’eau</span><strong>${v.draft}</strong></div>
       <div><span class="lbl">Pilotes</span><strong>${pilotLabel(v)}</strong></div>
       <div><span class="lbl">Vitesse</span><strong>${v.speed}</strong></div>
-      <div><span class="lbl">Transit</span><strong>${v.transitDuration}</strong></div>
+      <div><span class="lbl">Transit</span><strong>${arrivalTimeUnknown(v) ? '— (non publié)' : v.transitDuration}</strong></div>
       <div><span class="lbl">Classe pilote</span><strong>${v.pilotClass}</strong></div>
     </div>
+    ${orderOnlyNoteHTML(v)}
     ${adjustInfoHTML(v)}
     ${adjustControlHTML(v)}
     ${tugDetailHTML(v)}
@@ -1623,7 +1654,7 @@ function renderVessels() {
               ${adjustBadgeHTML(v)}
               ${tugBadgeHTML(v)}
             </div>
-            <p class="vessel-sub">${v.berthDesc}${v.transitDuration !== '—' ? ` • Transit ${v.transitDuration}` : ''}${getAdjustment(v) ? ` • e-fiche : ${formatMovementTime(v.movementTime)}` : ''}</p>
+            <p class="vessel-sub">${v.berthDesc}${v.transitDuration !== '—' ? ` • Transit ${v.transitDuration}` : ''}${arrivalTimeUnknown(v) ? ` • Transit non publié — heure d’ordre${v.origin ? ` à ${v.origin}` : ''}, arrivée à déterminer` : ''}${getAdjustment(v) ? ` • e-fiche : ${formatMovementTime(v.movementTime)}` : ''}</p>
           </div>
         </div>
         <div class="vessel-grid">
