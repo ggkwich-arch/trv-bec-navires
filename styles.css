@@ -235,6 +235,19 @@ a { color: var(--sky); }
   font-size: 0.85rem; font-weight: 800; cursor: pointer;
 }
 .priority-btn.active { background: #f59e0b; color: #451a03; border-color: #f59e0b; }
+
+/* ---- Partage des étiquettes à Maurice ---- */
+.share-card { padding: 0.75rem; margin-bottom: 0.75rem; }
+.share-card .sub { font-size: 0.7rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
+.share-btn {
+  width: 100%; min-height: 3.25rem; padding: 0.7rem 0.8rem; border-radius: 0.75rem;
+  background: #f59e0b; color: #451a03; border: 1px solid #f59e0b;
+  font-size: 0.95rem; font-weight: 800; cursor: pointer;
+}
+.share-btn:disabled {
+  background: rgba(17, 32, 58, 0.8); color: #64748b;
+  border-color: rgba(100, 116, 139, 0.6); cursor: default;
+}
 .tug-detail { margin-top: 0.6rem; font-size: 0.75rem; color: #cbd5e1; line-height: 1.5; }
 .tug-detail p { margin: 0; }
 .tug-detail strong { color: #fcd34d; }

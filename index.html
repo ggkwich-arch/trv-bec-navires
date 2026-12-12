@@ -101,6 +101,14 @@
       </div>
     </div>
 
+    <!-- Partage des étiquettes tugs + ajustements d'heure à Maurice :
+         ces données vivent dans le localStorage du téléphone, Maurice ne
+         les voit pas. Un tap les partage (texte lisible + JSON). -->
+    <div class="glass share-card" id="shareCard">
+      <button type="button" id="btnShareLabels" class="share-btn" disabled>📤 Partager mes étiquettes à Maurice</button>
+      <div class="sub" id="shareSub">Aucune étiquette pour l’instant — note les tugs réels (0/1/2) dans le détail d’un navire, puis partage-les ici.</div>
+    </div>
+
     <!-- Onglets principaux : Timeline / Navires -->
     <div class="main-tabs" role="tablist" aria-label="Vue principale">
       <button type="button" data-view="timeline" class="main-tab active" role="tab">🕐 Timeline</button>

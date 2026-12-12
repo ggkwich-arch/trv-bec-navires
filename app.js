@@ -723,6 +723,157 @@ function bindTugControls(container) {
   });
 }
 
+/* ---------- Partage des étiquettes à Maurice ----------
+ * Les étiquettes tugs et les ajustements d'heure vivent dans le
+ * localStorage du téléphone de Gordon : ni Maurice ni le robot ne les
+ * voient. Ce bouton les partage en un tap (partage natif du téléphone)
+ * sous forme de texte lisible + bloc JSON compact que Maurice peut
+ * parser et intégrer aux échantillons du robot (c'est comme ça que le
+ * robot apprend : échantillons e-fiche + résultats réels de Gordon).
+ * Replis : presse-papiers, puis affichage du texte à copier à la main.
+ * Aucune donnée n'est envoyée nulle part par l'app elle-même. */
+const APP_VERSION = '2.6.2';
+const SHARE_FORMAT = 1;
+
+function movementWordFr(movement) {
+  return movement === 'arrival' ? 'arrivée'
+    : movement === 'departure' ? 'départ'
+    : movement === 'shift' ? 'déplacement'
+    : movement || '?';
+}
+
+// Construit le texte partagé : en-tête humain, une ligne lisible par
+// étiquette (et par ajustement), puis le JSON compact avec le contenu
+// des deux clés localStorage + priorité déclarée.
+function buildShareText(now = new Date()) {
+  const labels = loadTugLabels();
+  const adjustments = loadAdjustments();
+  const priority = loadPriority();
+  const labelEntries = Object.entries(labels)
+    .sort((a, b) => `${a[1].date}|${a[1].name || a[0]}`.localeCompare(`${b[1].date}|${b[1].name || b[0]}`));
+  const adjustEntries = Object.entries(adjustments)
+    .sort((a, b) => `${a[1].date}|${a[0]}`.localeCompare(`${b[1].date}|${b[0]}`));
+  const pad = (n) => String(n).padStart(2, '0');
+  const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ` +
+    `${pad(now.getHours())} h ${pad(now.getMinutes())}`;
+  const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
+
+  const lines = [
+    '⚓ Étiquettes tugs — TRV & BEC Navires',
+    `Exporté le ${stamp} (heure locale)`,
+    `${plural(labelEntries.length, 'étiquette')}, ${plural(adjustEntries.length, 'ajustement')} d’heure`,
+  ];
+  if (priority) lines.push(`Priorité déclarée : ${priority}`);
+  lines.push('');
+  if (labelEntries.length) {
+    lines.push('Tugs réellement utilisés :');
+    for (const [key, label] of labelEntries) {
+      const name = label.name || key.split('|')[0];
+      const classe = label.pilotClass && label.pilotClass !== '—' ? `, classe ${label.pilotClass}` : '';
+      lines.push(`- ${label.date} · ${name} · ${movementWordFr(label.movement)} ${label.berthCode || '?'}${classe} · ${tugWord(label.tugs)}`);
+    }
+    lines.push('');
+  }
+  if (adjustEntries.length) {
+    lines.push('Ajustements d’heure :');
+    for (const [key, adj] of adjustEntries) {
+      const [name, movement, route] = key.split('|');
+      const eFiche = adj.eFicheTime ? ` (e-fiche : ${adj.eFicheTime})` : '';
+      lines.push(`- ${adj.date} · ${name} · ${movementWordFr(movement)} ${route || ''} · heure ajustée ${adj.time}${eFiche}`);
+    }
+    lines.push('');
+  }
+  const payload = {
+    app: 'TRV & BEC Navires',
+    appVersion: APP_VERSION,
+    format: SHARE_FORMAT,
+    exportedAt: now.toISOString(),
+    priority: priority || null,
+    [TUG_LABELS_KEY]: labels,
+    [ADJUST_KEY]: adjustments,
+  };
+  lines.push('```json', JSON.stringify(payload), '```');
+  return {
+    text: lines.join('\n'),
+    labelCount: labelEntries.length,
+    adjustCount: adjustEntries.length,
+  };
+}
+
+// Dernier repli : afficher le texte pour le copier à la main.
+function showShareFallback(text) {
+  const existing = document.getElementById('shareFallbackModal');
+  if (existing) existing.remove();
+  const modal = document.createElement('div');
+  modal.id = 'shareFallbackModal';
+  modal.className = 'modal open';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Texte à copier pour Maurice');
+  modal.innerHTML = `<div class="glass modal-box">
+      <div class="modal-head">
+        <h2>📤 Copie ce texte pour Maurice</h2>
+        <button type="button" class="modal-close" aria-label="Fermer">✕</button>
+      </div>
+      <p>Le partage et le presse-papiers ne sont pas disponibles ici. Sélectionne tout le texte, copie-le et colle-le à Maurice.</p>
+      <textarea rows="10" readonly></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary">Fermer</button>
+      </div>
+    </div>`;
+  const area = modal.querySelector('textarea');
+  area.value = text;
+  const close = () => modal.remove();
+  modal.querySelector('.modal-close').addEventListener('click', close);
+  modal.querySelector('.btn-primary').addEventListener('click', close);
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.body.appendChild(modal);
+  area.focus();
+  area.select();
+}
+
+async function shareLabels() {
+  const { text, labelCount, adjustCount } = buildShareText();
+  if (!labelCount && !adjustCount) return;
+  const title = 'Étiquettes tugs — TRV & BEC Navires';
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text });
+      return;
+    } catch (e) {
+      // Annulation par Gordon : on ne force rien d'autre.
+      if (e && e.name === 'AbortError') return;
+      // Autre échec : on tombe dans les replis ci-dessous.
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('Copié — colle-le à Maurice.');
+  } catch (e) {
+    showShareFallback(text);
+  }
+}
+
+// Bouton + compteur, sous la carte « Mon quart ». Désactivé et expliqué
+// quand il n'y a encore rien à partager.
+function renderShareCard() {
+  const btn = $('btnShareLabels');
+  if (!btn) return;
+  const labelCount = Object.keys(loadTugLabels()).length;
+  const adjustCount = Object.keys(loadAdjustments()).length;
+  const total = labelCount + adjustCount;
+  btn.disabled = total === 0;
+  btn.textContent = total
+    ? `📤 Partager mes étiquettes à Maurice (${labelCount} étiquette${labelCount > 1 ? 's' : ''}, ${adjustCount} ajustement${adjustCount > 1 ? 's' : ''})`
+    : '📤 Partager mes étiquettes à Maurice';
+  const sub = $('shareSub');
+  if (sub) {
+    sub.textContent = total
+      ? 'Tes étiquettes vivent sur ton téléphone seulement — partage-les pour que Maurice les intègre au robot.'
+      : 'Aucune étiquette pour l’instant — note les tugs réels (0/1/2) dans le détail d’un navire, puis partage-les ici.';
+  }
+}
+
 /* ---------- Appui long sur un bloc timeline (demandé par Gordon) ----------
  * Appui long (ou clic droit) sur un bateau dans la timeline → menu au
  * pouce avec deux choix, sans ouvrir le détail :
@@ -1675,6 +1826,7 @@ function renderVessels() {
 
 function renderAll() {
   renderPriorityCard();
+  renderShareCard();
   renderTimeline();
   renderVessels();
 }
@@ -1829,6 +1981,10 @@ document.addEventListener('DOMContentLoaded', () => {
       renderAll();
     });
   });
+
+  // Partage des étiquettes tugs + ajustements à Maurice.
+  const shareBtn = $('btnShareLabels');
+  if (shareBtn) shareBtn.addEventListener('click', shareLabels);
 
   const importModal = $('importModal');
   const openImport = () => importModal.classList.add('open');
