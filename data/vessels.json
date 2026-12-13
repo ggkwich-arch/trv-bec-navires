@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-13T12:38:16.466Z",
-  "updatedLabel": "Auto • 07 h 38",
+  "updatedAt": "2026-12-13T14:02:56.046Z",
+  "updatedLabel": "Auto • 09 h 02",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 104,
-    "announced": 104
+    "rows": 102,
+    "announced": 102
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "TRV",
       "name": "VEZHEN",
       "pilotClass": "B1",
-      "pilotStatus": "Dispatched(PAF)",
+      "pilotStatus": "Sailing (DDS)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
@@ -32,7 +32,7 @@
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
-      "draft": "10.4 m",
+      "draft": "10.43 m",
       "speed": "12.3 nds",
       "speedKnots": 12.3,
       "transitDuration": "5h 39m",
@@ -40,7 +40,7 @@
       "origin": "QBCSTN",
       "destination": "TRV19",
       "finalDestination": "TRV19 - T-R B19",
-      "waypoint": "IBL (Mouvement) 2026-12-13 01:00",
+      "waypoint": "QBCSTN (Mouvement) 2026-12-13 08:25",
       "berthCode": "TRV19",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,
