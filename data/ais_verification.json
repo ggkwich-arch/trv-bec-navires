@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-13T19:44:36.416Z",
-  "checkedLabel": "Auto • 14 h 44",
+  "checkedAt": "2026-12-13T20:40:38.322Z",
+  "checkedLabel": "Auto • 15 h 40",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 62 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 59 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -52,17 +52,17 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 62,
+      "vesselsInArea": 59,
       "matched": 0,
       "bySource": {
         "aisstream": 30,
-        "aishub": 32
+        "aishub": 29
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 33,
+      "messages": 41,
       "matched": 0,
       "error": null
     }
@@ -103,7 +103,7 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "federal-alster-bec3-trvstn-202612141000",
+      "id": "federal-alster-bec3-trvstn-202612151000",
       "name": "FEDERAL ALSTER",
       "mmsi": null,
       "confirmed": false,
