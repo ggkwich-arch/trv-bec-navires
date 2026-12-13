@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-13T21:44:16.168Z",
-  "checkedLabel": "Auto • 16 h 44",
+  "checkedAt": "2026-12-13T22:48:31.181Z",
+  "checkedLabel": "Auto • 17 h 48",
   "status": "no_data",
   "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 59 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
@@ -47,7 +47,7 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 2,
+  "expectedCount": 3,
   "attributions": [],
   "sources": {
     "openwaters": {
@@ -55,22 +55,39 @@
       "vesselsInArea": 59,
       "matched": 0,
       "bySource": {
-        "aisstream": 42,
-        "aishub": 17
+        "aishub": 27,
+        "aisstream": 32
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 28,
+      "messages": 20,
       "matched": 0,
       "error": null
     }
   },
   "vessels": [
     {
-      "id": "ginga-endurance-qbcstn-trv13-202612132230",
+      "id": "ginga-endurance-qbcstn-trv13-202612132300",
       "name": "GINGA ENDURANCE",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "federal-franklin-bec5-snoa-202612141800",
+      "name": "FEDERAL FRANKLIN",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,

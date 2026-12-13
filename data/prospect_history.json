@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-13T21:41:15.747Z",
+  "lastRunAt": "2026-12-13T22:45:30.935Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -134,11 +134,11 @@
       "destination": "TRV13",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-12T03:56:37.433Z",
-      "lastSeenAt": "2026-12-13T21:41:15.747Z",
+      "lastSeenAt": "2026-12-13T22:45:30.935Z",
       "present": true,
       "closed": false,
-      "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-13 22:30",
+      "lastStatus": "Order Confirmed",
+      "lastOrderTime": "2026-12-13 23:00",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -161,7 +161,7 @@
       "destination": "TRVSTN",
       "berthCode": "BEC3",
       "firstSeenAt": "2026-12-13T17:25:27.840Z",
-      "lastSeenAt": "2026-12-13T21:41:15.747Z",
+      "lastSeenAt": "2026-12-13T22:45:30.935Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -175,6 +175,33 @@
           "origin": "BEC3",
           "destination": "TRVSTN",
           "berthCode": "BEC3",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "federal-franklin-departure-202612141800",
+      "name": "FEDERAL FRANKLIN",
+      "movement": "departure",
+      "port": "BEC",
+      "origin": "BEC5",
+      "destination": "SNOA",
+      "berthCode": "BEC5",
+      "firstSeenAt": "2026-12-13T22:45:30.935Z",
+      "lastSeenAt": "2026-12-13T22:45:30.935Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-14 18:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-13T22:45:30.935Z",
+          "orderTime": "2026-12-14 18:00",
+          "origin": "BEC5",
+          "destination": "SNOA",
+          "berthCode": "BEC5",
           "seeded": false
         }
       ]
