@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-13T11:31:26.238Z",
-  "updatedLabel": "Auto • 06 h 31",
+  "updatedAt": "2026-12-13T12:38:16.466Z",
+  "updatedLabel": "Auto • 07 h 38",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 106,
-    "announced": 106
+    "rows": 104,
+    "announced": 104
   },
   "horizon": {
     "windowHours": 48,
@@ -79,7 +79,7 @@
       "origin": "QBCSTN",
       "destination": "TRV13",
       "finalDestination": "TRV13 - T-R B13",
-      "waypoint": "Email (Mouvement) 2026-12-12 14:01",
+      "waypoint": "MAN (Mouvement) 2026-12-13 07:00",
       "berthCode": "TRV13",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,
