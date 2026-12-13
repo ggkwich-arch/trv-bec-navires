@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-13T10:10:37.464Z",
-  "updatedLabel": "Auto • 05 h 10",
+  "updatedAt": "2026-12-13T11:31:26.238Z",
+  "updatedLabel": "Auto • 06 h 31",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 109,
-    "announced": 109
+    "rows": 106,
+    "announced": 106
   },
   "horizon": {
     "windowHours": 48,
@@ -19,7 +19,7 @@
   },
   "vessels": [
     {
-      "id": "vezhen-qbcstn-trv19-202612130810",
+      "id": "vezhen-qbcstn-trv19-202612130820",
       "port": "TRV",
       "name": "VEZHEN",
       "pilotClass": "B1",
@@ -27,16 +27,16 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Arrivée 13:48 (estimée)",
-      "movementTime": "2026-12-13 13:48",
+      "movementBadge": "↓ Arrivée 13:59 (estimée)",
+      "movementTime": "2026-12-13 13:59",
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
       "draft": "10.4 m",
       "speed": "12.3 nds",
       "speedKnots": 12.3,
-      "transitDuration": "5h 38m",
-      "orderTime": "2026-12-13 08:10",
+      "transitDuration": "5h 39m",
+      "orderTime": "2026-12-13 08:20",
       "origin": "QBCSTN",
       "destination": "TRV19",
       "finalDestination": "TRV19 - T-R B19",
