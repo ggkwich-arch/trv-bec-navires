@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-13T18:21:15.461Z",
-  "updatedLabel": "Auto • 13 h 21",
+  "updatedAt": "2026-12-13T19:41:36.062Z",
+  "updatedLabel": "Auto • 14 h 41",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 97,
-    "announced": 97
+    "rows": 99,
+    "announced": 99
   },
   "horizon": {
     "windowHours": 48,
@@ -58,7 +58,7 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "ginga-endurance-qbcstn-trv13-202612132234",
+      "id": "ginga-endurance-qbcstn-trv13-202612132230",
       "port": "TRV",
       "name": "GINGA ENDURANCE",
       "pilotClass": "C0",
@@ -66,20 +66,20 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Arrivée 04:31 (estimée)",
-      "movementTime": "2026-12-14 04:31",
+      "movementBadge": "↓ Arrivée 04:26 (estimée)",
+      "movementTime": "2026-12-14 04:26",
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
       "draft": "9.8 m",
       "speed": "12.5 nds",
       "speedKnots": 12.5,
-      "transitDuration": "5h 57m",
-      "orderTime": "2026-12-13 22:34",
+      "transitDuration": "5h 56m",
+      "orderTime": "2026-12-13 22:30",
       "origin": "QBCSTN",
       "destination": "TRV13",
       "finalDestination": "TRV13 - T-R B13",
-      "waypoint": "PBV (Mouvement) 2026-12-13 11:35",
+      "waypoint": "LESSTN (Mouvement) 2026-12-13 13:40",
       "berthCode": "TRV13",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,

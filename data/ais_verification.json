@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-13T18:24:15.825Z",
-  "checkedLabel": "Auto • 13 h 24",
+  "checkedAt": "2026-12-13T19:44:36.416Z",
+  "checkedLabel": "Auto • 14 h 44",
   "status": "no_data",
   "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 62 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
@@ -55,14 +55,14 @@
       "vesselsInArea": 62,
       "matched": 0,
       "bySource": {
-        "aishub": 18,
-        "aisstream": 44
+        "aisstream": 30,
+        "aishub": 32
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 29,
+      "messages": 33,
       "matched": 0,
       "error": null
     }
@@ -86,7 +86,7 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "ginga-endurance-qbcstn-trv13-202612132234",
+      "id": "ginga-endurance-qbcstn-trv13-202612132230",
       "name": "GINGA ENDURANCE",
       "mmsi": null,
       "confirmed": false,
