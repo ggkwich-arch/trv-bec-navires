@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-13T16:14:34.811Z",
-  "updatedLabel": "Auto • 11 h 14",
+  "updatedAt": "2026-12-13T17:25:27.840Z",
+  "updatedLabel": "Auto • 12 h 25",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 2,
+  "count": 3,
   "harvest": {
     "rows": 99,
     "announced": 99
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-13 23:05",
-    "latestOrderLabel": "dim. 13 déc. • 23:05",
-    "latestMovementTime": "2026-12-14 05:09",
-    "latestMovementLabel": "lun. 14 déc. • 05:09",
+    "latestOrderTime": "2026-12-14 10:00",
+    "latestOrderLabel": "lun. 14 déc. • 10:00",
+    "latestMovementTime": "2026-12-14 10:00",
+    "latestMovementLabel": "lun. 14 déc. • 10:00",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 13 déc. • 23:05 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : lun. 14 déc. • 10:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -79,7 +79,7 @@
       "origin": "QBCSTN",
       "destination": "TRV13",
       "finalDestination": "TRV13 - T-R B13",
-      "waypoint": "MAN (Mouvement) 2026-12-13 07:00",
+      "waypoint": "PBV (Mouvement) 2026-12-13 11:35",
       "berthCode": "TRV13",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,
@@ -91,6 +91,45 @@
           "origin": "QBCSTN",
           "destination": "TRV13",
           "berthCode": "TRV13",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
+      "id": "federal-alster-bec3-trvstn-202612141000",
+      "port": "BEC",
+      "name": "FEDERAL ALSTER",
+      "pilotClass": "B2",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "departure",
+      "movementBadge": "↑ Départ 10:00",
+      "movementTime": "2026-12-14 10:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": false,
+      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
+      "draft": "7.3 m",
+      "speed": "12.5 nds",
+      "speedKnots": 12.5,
+      "transitDuration": "0h 44m",
+      "orderTime": "2026-12-14 10:00",
+      "origin": "BEC3",
+      "destination": "TRVSTN",
+      "finalDestination": "SORA - Sorel Ancrage",
+      "waypoint": null,
+      "berthCode": "BEC3",
+      "berthDesc": "Port de Bécancour",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-13T17:25:27.840Z",
+          "orderTime": "2026-12-14 10:00",
+          "origin": "BEC3",
+          "destination": "TRVSTN",
+          "berthCode": "BEC3",
           "seeded": false
         }
       ],

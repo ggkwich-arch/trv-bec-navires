@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-13T16:14:34.811Z",
+  "lastRunAt": "2026-12-13T17:25:27.840Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -106,7 +106,7 @@
       "destination": "TRV19",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-12T01:48:06.892Z",
-      "lastSeenAt": "2026-12-13T16:14:34.811Z",
+      "lastSeenAt": "2026-12-13T17:25:27.840Z",
       "present": true,
       "closed": false,
       "lastStatus": "Sailing (DDS)",
@@ -133,7 +133,7 @@
       "destination": "TRV13",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-12T03:56:37.433Z",
-      "lastSeenAt": "2026-12-13T16:14:34.811Z",
+      "lastSeenAt": "2026-12-13T17:25:27.840Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -147,6 +147,33 @@
           "origin": "QBCSTN",
           "destination": "TRV13",
           "berthCode": "TRV13",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "federal-alster-departure-202612141000",
+      "name": "FEDERAL ALSTER",
+      "movement": "departure",
+      "port": "BEC",
+      "origin": "BEC3",
+      "destination": "TRVSTN",
+      "berthCode": "BEC3",
+      "firstSeenAt": "2026-12-13T17:25:27.840Z",
+      "lastSeenAt": "2026-12-13T17:25:27.840Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-14 10:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-13T17:25:27.840Z",
+          "orderTime": "2026-12-14 10:00",
+          "origin": "BEC3",
+          "destination": "TRVSTN",
+          "berthCode": "BEC3",
           "seeded": false
         }
       ]
