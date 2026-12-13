@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-13T08:46:17.912Z",
+  "lastRunAt": "2026-12-13T10:10:37.464Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -107,18 +107,18 @@
       "name": "VEZHEN",
       "movement": "arrival",
       "firstSeenAt": "2026-12-12T15:18:44.773Z",
-      "lastSeenAt": "2026-12-13T08:46:17.912Z",
+      "lastSeenAt": "2026-12-13T10:10:37.464Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 14,
+      "observations": 15,
       "tugs": null,
       "tugsSource": null,
       "weather": {
         "at": "2026-12-13 14:00",
-        "windKmh": 5.2,
-        "gustKmh": 18.4,
-        "windDirDeg": 93,
-        "tempC": 2.2,
+        "windKmh": 5.9,
+        "gustKmh": 20.5,
+        "windDirDeg": 120,
+        "tempC": 2.5,
         "precipMm": 0,
         "source": "Open-Meteo (prévision horaire)"
       },
@@ -131,7 +131,7 @@
       "orderTime": "2026-12-13 08:10",
       "movementTime": "2026-12-13 13:48",
       "movementTimeEstimated": true,
-      "finalStatus": "Order Confirmed",
+      "finalStatus": "Dispatched(PAF)",
       "prospectCount": 1,
       "movementTimeOrderOnly": false
     },
@@ -140,10 +140,10 @@
       "name": "GINGA ENDURANCE",
       "movement": "arrival",
       "firstSeenAt": "2026-12-12T15:18:44.773Z",
-      "lastSeenAt": "2026-12-13T08:46:17.912Z",
+      "lastSeenAt": "2026-12-13T10:10:37.464Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 14,
+      "observations": 15,
       "tugs": null,
       "tugsSource": null,
       "weather": {

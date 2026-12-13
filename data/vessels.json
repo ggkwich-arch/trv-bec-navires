@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-13T08:46:17.912Z",
-  "updatedLabel": "Auto • 03 h 46",
+  "updatedAt": "2026-12-13T10:10:37.464Z",
+  "updatedLabel": "Auto • 05 h 10",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 107,
-    "announced": 107
+    "rows": 109,
+    "announced": 109
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "TRV",
       "name": "VEZHEN",
       "pilotClass": "B1",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
