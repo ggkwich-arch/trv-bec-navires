@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-13T20:37:38.032Z",
-  "updatedLabel": "Auto • 15 h 37",
+  "updatedAt": "2026-12-13T21:41:15.747Z",
+  "updatedLabel": "Auto • 16 h 41",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 3,
+  "count": 2,
   "harvest": {
-    "rows": 98,
-    "announced": 98
+    "rows": 100,
+    "announced": 100
   },
   "horizon": {
     "windowHours": 48,
@@ -18,45 +18,6 @@
     "note": "Dernier ordre TRV/BEC publié par e-fiche : mar. 15 déc. • 10:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
-    {
-      "id": "vezhen-qbcstn-trv19-202612130820",
-      "port": "TRV",
-      "name": "VEZHEN",
-      "pilotClass": "B1",
-      "pilotStatus": "Sailing (DDS)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "arrival",
-      "movementBadge": "↓ Arrivée 13:59 (estimée)",
-      "movementTime": "2026-12-13 13:59",
-      "movementTimeEstimated": true,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
-      "draft": "10.43 m",
-      "speed": "12.3 nds",
-      "speedKnots": 12.3,
-      "transitDuration": "5h 39m",
-      "orderTime": "2026-12-13 08:20",
-      "origin": "QBCSTN",
-      "destination": "TRV19",
-      "finalDestination": "TRV19 - T-R B19",
-      "waypoint": "QBCSTN (Mouvement) 2026-12-13 08:25",
-      "berthCode": "TRV19",
-      "berthDesc": "Port de Trois-Rivières",
-      "prospectCount": 1,
-      "prospectSeeded": true,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-12T01:48:06.892Z",
-          "orderTime": "2026-12-13 08:05",
-          "origin": "QBCSTN",
-          "destination": "TRV19",
-          "berthCode": "TRV19",
-          "seeded": true
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
     {
       "id": "ginga-endurance-qbcstn-trv13-202612132230",
       "port": "TRV",
