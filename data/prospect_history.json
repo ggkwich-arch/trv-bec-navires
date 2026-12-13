@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-13T22:45:30.935Z",
+  "lastRunAt": "2026-12-13T23:42:09.768Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -135,7 +135,7 @@
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-12T03:56:37.433Z",
       "lastSeenAt": "2026-12-13T22:45:30.935Z",
-      "present": true,
+      "present": false,
       "closed": false,
       "lastStatus": "Order Confirmed",
       "lastOrderTime": "2026-12-13 23:00",
@@ -150,7 +150,8 @@
           "berthCode": "TRV13",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-13T23:42:09.768Z"
     },
     {
       "id": "federal-alster-departure-202612141000",
@@ -161,7 +162,7 @@
       "destination": "TRVSTN",
       "berthCode": "BEC3",
       "firstSeenAt": "2026-12-13T17:25:27.840Z",
-      "lastSeenAt": "2026-12-13T22:45:30.935Z",
+      "lastSeenAt": "2026-12-13T23:42:09.768Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -188,7 +189,7 @@
       "destination": "SNOA",
       "berthCode": "BEC5",
       "firstSeenAt": "2026-12-13T22:45:30.935Z",
-      "lastSeenAt": "2026-12-13T22:45:30.935Z",
+      "lastSeenAt": "2026-12-13T23:42:09.768Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -202,6 +203,60 @@
           "origin": "BEC5",
           "destination": "SNOA",
           "berthCode": "BEC5",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "vezhen-departure-202612141000",
+      "name": "VEZHEN",
+      "movement": "departure",
+      "port": "TRV",
+      "origin": "TRV19",
+      "destination": "SLBSTN",
+      "berthCode": "TRV19",
+      "firstSeenAt": "2026-12-13T23:42:09.768Z",
+      "lastSeenAt": "2026-12-13T23:42:09.768Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-14 10:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-13T23:42:09.768Z",
+          "orderTime": "2026-12-14 10:00",
+          "origin": "TRV19",
+          "destination": "SLBSTN",
+          "berthCode": "TRV19",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "federal-kushiro-arrival-202612150900",
+      "name": "FEDERAL KUSHIRO",
+      "movement": "arrival",
+      "port": "TRV",
+      "origin": "QBCSTN",
+      "destination": "TRV19",
+      "berthCode": "TRV19",
+      "firstSeenAt": "2026-12-13T23:42:09.768Z",
+      "lastSeenAt": "2026-12-13T23:42:09.768Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-15 09:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-13T23:42:09.768Z",
+          "orderTime": "2026-12-15 09:00",
+          "origin": "QBCSTN",
+          "destination": "TRV19",
+          "berthCode": "TRV19",
           "seeded": false
         }
       ]
