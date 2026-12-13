@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-13T00:59:27.970Z",
-  "updatedLabel": "Auto • 19 h 59",
+  "updatedAt": "2026-12-13T02:44:09.491Z",
+  "updatedLabel": "Auto • 21 h 44",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 119,
-    "announced": 119
+    "rows": 115,
+    "announced": 115
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-13 22:01",
-    "latestOrderLabel": "dim. 13 déc. • 22:01",
-    "latestMovementTime": "2026-12-14 03:49",
-    "latestMovementLabel": "lun. 14 déc. • 03:49",
+    "latestOrderTime": "2026-12-13 23:05",
+    "latestOrderLabel": "dim. 13 déc. • 23:05",
+    "latestMovementTime": "2026-12-14 05:09",
+    "latestMovementLabel": "lun. 14 déc. • 05:09",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 13 déc. • 22:01 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 13 déc. • 23:05 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -40,7 +40,7 @@
       "origin": "QBCSTN",
       "destination": "TRV19",
       "finalDestination": "TRV19 - T-R B19",
-      "waypoint": "MAN (Mouvement) 2026-12-12 17:00",
+      "waypoint": "PBV (Mouvement) 2026-12-12 20:15",
       "berthCode": "TRV19",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,
@@ -58,7 +58,7 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "ginga-endurance-qbcstn-trv13-202612132201",
+      "id": "ginga-endurance-qbcstn-trv13-202612132305",
       "port": "TRV",
       "name": "GINGA ENDURANCE",
       "pilotClass": "C0",
@@ -66,16 +66,16 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Arrivée 03:49 (estimée)",
-      "movementTime": "2026-12-14 03:49",
+      "movementBadge": "↓ Arrivée 05:09 (estimée)",
+      "movementTime": "2026-12-14 05:09",
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
       "draft": "9.8 m",
       "speed": "12.5 nds",
       "speedKnots": 12.5,
-      "transitDuration": "5h 48m",
-      "orderTime": "2026-12-13 22:01",
+      "transitDuration": "6h 04m",
+      "orderTime": "2026-12-13 23:05",
       "origin": "QBCSTN",
       "destination": "TRV13",
       "finalDestination": "TRV13 - T-R B13",
