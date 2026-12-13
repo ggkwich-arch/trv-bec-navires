@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-13T04:34:03.579Z",
-  "checkedLabel": "Auto • 23 h 34",
+  "checkedAt": "2026-12-13T06:47:00.361Z",
+  "checkedLabel": "Auto • 01 h 47",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 57 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 61 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -52,24 +52,24 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 57,
+      "vesselsInArea": 61,
       "matched": 0,
       "bySource": {
-        "aishub": 36,
-        "aisstream": 21
+        "aishub": 19,
+        "aisstream": 42
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 38,
+      "messages": 45,
       "matched": 0,
       "error": null
     }
   },
   "vessels": [
     {
-      "id": "vezhen-qbcstn-trv19-202612130800",
+      "id": "vezhen-qbcstn-trv19-202612130810",
       "name": "VEZHEN",
       "mmsi": null,
       "confirmed": false,
