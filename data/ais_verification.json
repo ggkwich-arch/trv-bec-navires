@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-14T11:03:16.932Z",
-  "checkedLabel": "Auto • 06 h 03",
+  "checkedAt": "2026-12-14T12:44:06.002Z",
+  "checkedLabel": "Auto • 07 h 44",
   "status": "no_data",
   "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 58 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
@@ -55,14 +55,14 @@
       "vesselsInArea": 58,
       "matched": 0,
       "bySource": {
-        "aishub": 33,
-        "aisstream": 25
+        "aishub": 38,
+        "aisstream": 20
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 36,
+      "messages": 23,
       "matched": 0,
       "error": null
     }
@@ -103,8 +103,8 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "federal-kushiro-qbcstn-trv19-202612150900",
-      "name": "FEDERAL KUSHIRO",
+      "id": "federal-alster-bec3-trvstn-202612151000",
+      "name": "FEDERAL ALSTER",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
@@ -120,8 +120,8 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "federal-alster-bec3-trvstn-202612151000",
-      "name": "FEDERAL ALSTER",
+      "id": "federal-kushiro-qbcstn-trv19-202612151615",
+      "name": "FEDERAL KUSHIRO",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
