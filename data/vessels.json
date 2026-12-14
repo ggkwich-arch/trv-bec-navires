@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-14T16:21:47.889Z",
-  "updatedLabel": "Auto • 11 h 21",
+  "updatedAt": "2026-12-14T17:56:12.610Z",
+  "updatedLabel": "Auto • 12 h 56",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 6,
+  "count": 7,
   "harvest": {
-    "rows": 91,
-    "announced": 91
+    "rows": 100,
+    "announced": 100
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "TRV",
       "name": "VEZHEN",
       "pilotClass": "B1",
-      "pilotStatus": "Dispatched(PAF)",
+      "pilotStatus": "Sailing (DDS)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
@@ -40,7 +40,7 @@
       "origin": "TRV19",
       "destination": "SLBSTN",
       "finalDestination": "SLBSTN - Écluse St-Lambert Station",
-      "waypoint": null,
+      "waypoint": "TRV19 (Mouvement) 2026-12-14 11:45",
       "berthCode": "TRV19",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,
@@ -169,6 +169,45 @@
           "origin": "BEC5",
           "destination": "SNOA",
           "berthCode": "BEC5",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
+      "id": "gadwall-pora-trv9-202612150300",
+      "port": "TRV",
+      "name": "GADWALL",
+      "pilotClass": "C2",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "arrival",
+      "movementBadge": "↓ Ordre 03:00 · arrivée à déterminer",
+      "movementTime": "2026-12-15 03:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": true,
+      "movementTimeBasis": "Transit non publié par e-fiche : l'heure montrée est l'heure de l'ordre à PORA, l'arrivée au quai reste à déterminer.",
+      "draft": "9.33 m",
+      "speed": "1 nds",
+      "speedKnots": 1,
+      "transitDuration": "—",
+      "orderTime": "2026-12-15 03:00",
+      "origin": "PORA",
+      "destination": "TRV9",
+      "finalDestination": "TRV9 - T-R B9",
+      "waypoint": null,
+      "berthCode": "TRV9",
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-14T17:56:12.610Z",
+          "orderTime": "2026-12-15 03:00",
+          "origin": "PORA",
+          "destination": "TRV9",
+          "berthCode": "TRV9",
           "seeded": false
         }
       ],
