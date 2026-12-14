@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-14T17:59:12.865Z",
-  "checkedLabel": "Auto • 12 h 59",
-  "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 57 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "checkedAt": "2026-12-14T19:16:35.810Z",
+  "checkedLabel": "Auto • 14 h 16",
+  "status": "ok",
+  "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
     [
       [
@@ -46,23 +46,25 @@
     ]
   ],
   "listenSeconds": 180,
-  "confirmedCount": 0,
+  "confirmedCount": 1,
   "expectedCount": 7,
-  "attributions": [],
+  "attributions": [
+    "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
+  ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 57,
-      "matched": 0,
+      "vesselsInArea": 58,
+      "matched": 1,
       "bySource": {
-        "aisstream": 15,
-        "aishub": 42
+        "aishub": 38,
+        "aisstream": 20
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 25,
+      "messages": 34,
       "matched": 0,
       "error": null
     }
@@ -71,19 +73,19 @@
     {
       "id": "vezhen-trv19-slbstn-202612141000",
       "name": "VEZHEN",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
+      "mmsi": 229659000,
+      "confirmed": true,
+      "lastSeenAt": "2026-12-14T19:04:52.000Z",
+      "lastSeenLabel": "2026-12-14 14 h 04 min 52 s",
+      "aisProvider": "openwaters",
+      "aisSource": "aishub",
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
+      "speedKnots": 10,
+      "course": 220,
+      "navigationalStatus": 0,
+      "distanceKm": 42.5,
       "etaAt": null,
-      "etaUnavailableReason": null
+      "etaUnavailableReason": "départ : pas d’heure d’arrivée à estimer"
     },
     {
       "id": "fagelgracht-trv9-trva-202612142200",
