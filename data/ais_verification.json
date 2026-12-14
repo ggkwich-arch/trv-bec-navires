@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-14T20:40:26.095Z",
-  "checkedLabel": "Auto • 15 h 40",
+  "checkedAt": "2026-12-14T22:59:31.216Z",
+  "checkedLabel": "Auto • 17 h 59",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -49,23 +49,23 @@
   "confirmedCount": 1,
   "expectedCount": 7,
   "attributions": [
-    "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
+    "aisstream.io"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 60,
+      "vesselsInArea": 56,
       "matched": 1,
       "bySource": {
-        "aisstream": 17,
-        "aishub": 43
+        "aishub": 38,
+        "aisstream": 18
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 25,
-      "matched": 0,
+      "messages": 24,
+      "matched": 1,
       "error": null
     }
   },
@@ -75,55 +75,21 @@
       "name": "VEZHEN",
       "mmsi": 229659000,
       "confirmed": true,
-      "lastSeenAt": "2026-12-14T20:37:22.000Z",
-      "lastSeenLabel": "2026-12-14 15 h 37 min 22 s",
-      "aisProvider": "openwaters",
+      "lastSeenAt": "2026-12-14T22:58:34.232Z",
+      "lastSeenLabel": "2026-12-14 17 h 58 min 34 s",
+      "aisProvider": "aisstream",
       "aisSource": "aisstream",
-      "attribution": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
-      "speedKnots": 9.8,
-      "course": 197,
+      "attribution": "aisstream.io",
+      "speedKnots": 7.8,
+      "course": 214,
       "navigationalStatus": 0,
-      "distanceKm": 72.3,
+      "distanceKm": 107,
       "etaAt": null,
       "etaUnavailableReason": "départ : pas d’heure d’arrivée à estimer"
     },
     {
-      "id": "fagelgracht-trv9-trva-202612142200",
+      "id": "fagelgracht-trv9-pora-202612150000",
       "name": "FAGELGRACHT",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
-    {
-      "id": "genco-freedom-bec4-qbcstn-202612142200",
-      "name": "GENCO FREEDOM",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
-    {
-      "id": "federal-franklin-bec5-qbcstn-202612142220",
-      "name": "FEDERAL FRANKLIN",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
@@ -156,7 +122,41 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "federal-alster-bec3-trvstn-202612151000",
+      "id": "federal-franklin-bec5-qbcstn-202612150400",
+      "name": "FEDERAL FRANKLIN",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "genco-freedom-bec4-qbcstn-202612150600",
+      "name": "GENCO FREEDOM",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "federal-alster-bec3-trvstn-202612152200",
       "name": "FEDERAL ALSTER",
       "mmsi": null,
       "confirmed": false,
@@ -173,7 +173,7 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "federal-kushiro-qbcstn-trv19-202612151615",
+      "id": "federal-kushiro-qbcstn-trv19-202612151630",
       "name": "FEDERAL KUSHIRO",
       "mmsi": null,
       "confirmed": false,
