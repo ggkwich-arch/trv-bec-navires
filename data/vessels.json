@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T19:13:35.474Z",
-  "updatedLabel": "Auto • 14 h 13",
+  "updatedAt": "2026-12-14T20:37:25.820Z",
+  "updatedLabel": "Auto • 15 h 37",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 7,
@@ -175,7 +175,7 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "gadwall-pora-trv9-202612150300",
+      "id": "gadwall-pora-trv9-202612150100",
       "port": "TRV",
       "name": "GADWALL",
       "pilotClass": "C2",
@@ -183,8 +183,8 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Ordre 03:00 · arrivée à déterminer",
-      "movementTime": "2026-12-15 03:00",
+      "movementBadge": "↓ Ordre 01:00 · arrivée à déterminer",
+      "movementTime": "2026-12-15 01:00",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": true,
       "movementTimeBasis": "Transit non publié par e-fiche : l'heure montrée est l'heure de l'ordre à PORA, l'arrivée au quai reste à déterminer.",
@@ -192,7 +192,7 @@
       "speed": "1 nds",
       "speedKnots": 1,
       "transitDuration": "—",
-      "orderTime": "2026-12-15 03:00",
+      "orderTime": "2026-12-15 01:00",
       "origin": "PORA",
       "destination": "TRV9",
       "finalDestination": "TRV9 - T-R B9",

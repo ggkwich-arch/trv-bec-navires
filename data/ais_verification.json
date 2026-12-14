@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-14T19:16:35.810Z",
-  "checkedLabel": "Auto • 14 h 16",
+  "checkedAt": "2026-12-14T20:40:26.095Z",
+  "checkedLabel": "Auto • 15 h 40",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -49,22 +49,22 @@
   "confirmedCount": 1,
   "expectedCount": 7,
   "attributions": [
-    "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
+    "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 58,
+      "vesselsInArea": 60,
       "matched": 1,
       "bySource": {
-        "aishub": 38,
-        "aisstream": 20
+        "aisstream": 17,
+        "aishub": 43
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 34,
+      "messages": 25,
       "matched": 0,
       "error": null
     }
@@ -75,15 +75,15 @@
       "name": "VEZHEN",
       "mmsi": 229659000,
       "confirmed": true,
-      "lastSeenAt": "2026-12-14T19:04:52.000Z",
-      "lastSeenLabel": "2026-12-14 14 h 04 min 52 s",
+      "lastSeenAt": "2026-12-14T20:37:22.000Z",
+      "lastSeenLabel": "2026-12-14 15 h 37 min 22 s",
       "aisProvider": "openwaters",
-      "aisSource": "aishub",
-      "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
-      "speedKnots": 10,
-      "course": 220,
+      "aisSource": "aisstream",
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
+      "speedKnots": 9.8,
+      "course": 197,
       "navigationalStatus": 0,
-      "distanceKm": 42.5,
+      "distanceKm": 72.3,
       "etaAt": null,
       "etaUnavailableReason": "départ : pas d’heure d’arrivée à estimer"
     },
@@ -139,7 +139,7 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "gadwall-pora-trv9-202612150300",
+      "id": "gadwall-pora-trv9-202612150100",
       "name": "GADWALL",
       "mmsi": null,
       "confirmed": false,
