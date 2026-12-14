@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-14T14:40:05.470Z",
+  "lastRunAt": "2026-12-14T16:21:47.889Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -162,7 +162,7 @@
       "destination": "TRVSTN",
       "berthCode": "BEC3",
       "firstSeenAt": "2026-12-13T17:25:27.840Z",
-      "lastSeenAt": "2026-12-14T14:40:05.470Z",
+      "lastSeenAt": "2026-12-14T16:21:47.889Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -186,14 +186,14 @@
       "movement": "departure",
       "port": "BEC",
       "origin": "BEC5",
-      "destination": "SNOA",
+      "destination": "QBCSTN",
       "berthCode": "BEC5",
       "firstSeenAt": "2026-12-13T22:45:30.935Z",
-      "lastSeenAt": "2026-12-14T14:40:05.470Z",
+      "lastSeenAt": "2026-12-14T16:21:47.889Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-14 22:00",
+      "lastOrderTime": "2026-12-14 22:20",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -216,7 +216,7 @@
       "destination": "SLBSTN",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-13T23:42:09.768Z",
-      "lastSeenAt": "2026-12-14T14:40:05.470Z",
+      "lastSeenAt": "2026-12-14T16:21:47.889Z",
       "present": true,
       "closed": false,
       "lastStatus": "Dispatched(PAF)",
@@ -243,7 +243,7 @@
       "destination": "TRV19",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-13T23:42:09.768Z",
-      "lastSeenAt": "2026-12-14T14:40:05.470Z",
+      "lastSeenAt": "2026-12-14T16:21:47.889Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -270,7 +270,7 @@
       "destination": "QBCSTN",
       "berthCode": "BEC4",
       "firstSeenAt": "2026-12-14T14:40:05.470Z",
-      "lastSeenAt": "2026-12-14T14:40:05.470Z",
+      "lastSeenAt": "2026-12-14T16:21:47.889Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -284,6 +284,33 @@
           "origin": "BEC4",
           "destination": "QBCSTN",
           "berthCode": "BEC4",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "fagelgracht-departure-202612142200",
+      "name": "FAGELGRACHT",
+      "movement": "departure",
+      "port": "TRV",
+      "origin": "TRV9",
+      "destination": "TRVA",
+      "berthCode": "TRV9",
+      "firstSeenAt": "2026-12-14T16:21:47.889Z",
+      "lastSeenAt": "2026-12-14T16:21:47.889Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-14 22:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-14T16:21:47.889Z",
+          "orderTime": "2026-12-14 22:00",
+          "origin": "TRV9",
+          "destination": "TRVA",
+          "berthCode": "TRV9",
           "seeded": false
         }
       ]

@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-14T14:40:05.470Z",
-  "updatedLabel": "Auto • 09 h 40",
+  "updatedAt": "2026-12-14T16:21:47.889Z",
+  "updatedLabel": "Auto • 11 h 21",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 5,
+  "count": 6,
   "harvest": {
-    "rows": 85,
-    "announced": 85
+    "rows": 91,
+    "announced": 91
   },
   "horizon": {
     "windowHours": 48,
@@ -58,6 +58,45 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
+      "id": "fagelgracht-trv9-trva-202612142200",
+      "port": "TRV",
+      "name": "FAGELGRACHT",
+      "pilotClass": "C0",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "departure",
+      "movementBadge": "↑ Départ 22:00",
+      "movementTime": "2026-12-14 22:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": false,
+      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
+      "draft": "8 m",
+      "speed": "1 nds",
+      "speedKnots": 1,
+      "transitDuration": "—",
+      "orderTime": "2026-12-14 22:00",
+      "origin": "TRV9",
+      "destination": "TRVA",
+      "finalDestination": "TRVA - Trois-Rivières Ancrage",
+      "waypoint": null,
+      "berthCode": "TRV9",
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-14T16:21:47.889Z",
+          "orderTime": "2026-12-14 22:00",
+          "origin": "TRV9",
+          "destination": "TRVA",
+          "berthCode": "TRV9",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
       "id": "genco-freedom-bec4-qbcstn-202612142200",
       "port": "BEC",
       "name": "GENCO FREEDOM",
@@ -97,7 +136,7 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "federal-franklin-bec5-snoa-202612142200",
+      "id": "federal-franklin-bec5-qbcstn-202612142220",
       "port": "BEC",
       "name": "FEDERAL FRANKLIN",
       "pilotClass": "B2",
@@ -105,19 +144,19 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
-      "movementBadge": "↑ Départ 22:00",
-      "movementTime": "2026-12-14 22:00",
+      "movementBadge": "↑ Départ 22:20",
+      "movementTime": "2026-12-14 22:20",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
       "draft": "6.32 m",
       "speed": "13.5 nds",
       "speedKnots": 13.5,
-      "transitDuration": "3h 29m",
-      "orderTime": "2026-12-14 22:00",
+      "transitDuration": "4h 04m",
+      "orderTime": "2026-12-14 22:20",
       "origin": "BEC5",
-      "destination": "SNOA",
-      "finalDestination": "SNOA - Saint-Nicolas Ancrage",
+      "destination": "QBCSTN",
+      "finalDestination": "RMHA - Rivière-Maheux Ancrage",
       "waypoint": null,
       "berthCode": "BEC5",
       "berthDesc": "Port de Bécancour",
