@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T09:10:00.260Z",
-  "updatedLabel": "Auto • 04 h 10",
+  "updatedAt": "2026-12-14T11:00:16.564Z",
+  "updatedLabel": "Auto • 06 h 00",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 4,
@@ -23,7 +23,7 @@
       "port": "TRV",
       "name": "VEZHEN",
       "pilotClass": "B1",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
