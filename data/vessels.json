@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-14T22:56:30.801Z",
-  "updatedLabel": "Auto • 17 h 56",
+  "updatedAt": "2026-12-15T00:00:56.615Z",
+  "updatedLabel": "Auto • 19 h 00",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 7,
   "harvest": {
-    "rows": 104,
-    "announced": 104
+    "rows": 105,
+    "announced": 105
   },
   "horizon": {
     "windowHours": 48,
     "latestOrderTime": "2026-12-15 22:00",
     "latestOrderLabel": "mar. 15 déc. • 22:00",
-    "latestMovementTime": "2026-12-15 22:37",
-    "latestMovementLabel": "mar. 15 déc. • 22:37",
+    "latestMovementTime": "2026-12-15 22:00",
+    "latestMovementLabel": "mar. 15 déc. • 22:00",
     "covers48h": false,
     "note": "Dernier ordre TRV/BEC publié par e-fiche : mar. 15 déc. • 22:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
@@ -214,6 +214,45 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
+      "id": "federal-kushiro-qbcstn-trv19-202612151530",
+      "port": "TRV",
+      "name": "FEDERAL KUSHIRO",
+      "pilotClass": "B1",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "arrival",
+      "movementBadge": "↓ Arrivée 21:40 (estimée)",
+      "movementTime": "2026-12-15 21:40",
+      "movementTimeEstimated": true,
+      "movementTimeOrderOnly": false,
+      "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
+      "draft": "10.4 m",
+      "speed": "13 nds",
+      "speedKnots": 13,
+      "transitDuration": "6h 10m",
+      "orderTime": "2026-12-15 15:30",
+      "origin": "QBCSTN",
+      "destination": "TRV19",
+      "finalDestination": "TRV19 - T-R B19",
+      "waypoint": "66W (Mouvement) 2026-12-14 16:20",
+      "berthCode": "TRV19",
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-13T23:42:09.768Z",
+          "orderTime": "2026-12-15 09:00",
+          "origin": "QBCSTN",
+          "destination": "TRV19",
+          "berthCode": "TRV19",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
       "id": "federal-alster-bec3-trvstn-202612152200",
       "port": "BEC",
       "name": "FEDERAL ALSTER",
@@ -247,45 +286,6 @@
           "origin": "BEC3",
           "destination": "TRVSTN",
           "berthCode": "BEC3",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
-    {
-      "id": "federal-kushiro-qbcstn-trv19-202612151630",
-      "port": "TRV",
-      "name": "FEDERAL KUSHIRO",
-      "pilotClass": "B1",
-      "pilotStatus": "Prospect",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "arrival",
-      "movementBadge": "↓ Arrivée 22:37 (estimée)",
-      "movementTime": "2026-12-15 22:37",
-      "movementTimeEstimated": true,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
-      "draft": "10.4 m",
-      "speed": "13 nds",
-      "speedKnots": 13,
-      "transitDuration": "6h 07m",
-      "orderTime": "2026-12-15 16:30",
-      "origin": "QBCSTN",
-      "destination": "TRV19",
-      "finalDestination": "TRV19 - T-R B19",
-      "waypoint": "66W (Mouvement) 2026-12-14 16:20",
-      "berthCode": "TRV19",
-      "berthDesc": "Port de Trois-Rivières",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-13T23:42:09.768Z",
-          "orderTime": "2026-12-15 09:00",
-          "origin": "QBCSTN",
-          "destination": "TRV19",
-          "berthCode": "TRV19",
           "seeded": false
         }
       ],
