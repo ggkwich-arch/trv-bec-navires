@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-15T15:16:12.869Z",
-  "updatedLabel": "Auto • 10 h 16",
+  "updatedAt": "2026-12-15T16:55:42.499Z",
+  "updatedLabel": "Auto • 11 h 55",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 4,
+  "count": 3,
   "harvest": {
-    "rows": 91,
-    "announced": 91
+    "rows": 92,
+    "announced": 92
   },
   "horizon": {
     "windowHours": 48,
@@ -18,45 +18,6 @@
     "note": "Dernier ordre TRV/BEC publié par e-fiche : mer. 16 déc. • 14:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
-    {
-      "id": "genco-freedom-bec4-qbcstn-202612150600",
-      "port": "BEC",
-      "name": "GENCO FREEDOM",
-      "pilotClass": "B2",
-      "pilotStatus": "Sailing (DDS)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "departure",
-      "movementBadge": "↑ Départ 06:00",
-      "movementTime": "2026-12-15 06:00",
-      "movementTimeEstimated": false,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
-      "draft": "7 m",
-      "speed": "12 nds",
-      "speedKnots": 12,
-      "transitDuration": "4h 48m",
-      "orderTime": "2026-12-15 06:00",
-      "origin": "BEC4",
-      "destination": "QBCSTN",
-      "finalDestination": "LESSTN - Station Les Escoumins",
-      "waypoint": "BEC4 (Mouvement) 2026-12-15 06:46",
-      "berthCode": "BEC4",
-      "berthDesc": "Port de Bécancour",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-14T14:40:05.470Z",
-          "orderTime": "2026-12-14 22:00",
-          "origin": "BEC4",
-          "destination": "QBCSTN",
-          "berthCode": "BEC4",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
     {
       "id": "federal-alster-bec3-trvstn-202612152200",
       "port": "BEC",
