@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-15T20:50:50.811Z",
-  "updatedLabel": "Auto • 15 h 50",
+  "updatedAt": "2026-12-15T21:55:51.496Z",
+  "updatedLabel": "Auto • 16 h 55",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 85,
-    "announced": 85
+    "rows": 84,
+    "announced": 84
   },
   "horizon": {
     "windowHours": 48,
@@ -58,7 +58,7 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "federal-kushiro-qbcstn-trv19-202612151900",
+      "id": "federal-kushiro-qbcstn-trv19-202612151915",
       "port": "TRV",
       "name": "FEDERAL KUSHIRO",
       "pilotClass": "B1",
@@ -66,16 +66,16 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Arrivée 00:36 (estimée)",
-      "movementTime": "2026-12-16 00:36",
+      "movementBadge": "↓ Arrivée 00:47 (estimée)",
+      "movementTime": "2026-12-16 00:47",
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
       "draft": "10.4 m",
       "speed": "13 nds",
       "speedKnots": 13,
-      "transitDuration": "5h 36m",
-      "orderTime": "2026-12-15 19:00",
+      "transitDuration": "5h 32m",
+      "orderTime": "2026-12-15 19:15",
       "origin": "QBCSTN",
       "destination": "TRV19",
       "finalDestination": "TRV19 - T-R B19",

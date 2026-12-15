@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-15T20:53:51.153Z",
-  "checkedLabel": "Auto • 15 h 53",
+  "checkedAt": "2026-12-15T21:58:51.819Z",
+  "checkedLabel": "Auto • 16 h 58",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 64 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 62 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -52,17 +52,17 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 64,
+      "vesselsInArea": 62,
       "matched": 0,
       "bySource": {
-        "aishub": 33,
-        "aisstream": 31
+        "aisstream": 34,
+        "aishub": 28
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 25,
+      "messages": 33,
       "matched": 0,
       "error": null
     }
@@ -86,7 +86,7 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "federal-kushiro-qbcstn-trv19-202612151900",
+      "id": "federal-kushiro-qbcstn-trv19-202612151915",
       "name": "FEDERAL KUSHIRO",
       "mmsi": null,
       "confirmed": false,
