@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-15T00:03:56.929Z",
-  "checkedLabel": "Auto • 19 h 03",
+  "checkedAt": "2026-12-15T01:37:11.558Z",
+  "checkedLabel": "Auto • 20 h 37",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -49,23 +49,23 @@
   "confirmedCount": 1,
   "expectedCount": 7,
   "attributions": [
-    "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
+    "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 55,
+      "vesselsInArea": 57,
       "matched": 1,
       "bySource": {
-        "aisstream": 31,
-        "aishub": 24
+        "aisstream": 21,
+        "aishub": 36
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 25,
-      "matched": 0,
+      "messages": 28,
+      "matched": 1,
       "error": null
     }
   },
@@ -75,15 +75,15 @@
       "name": "VEZHEN",
       "mmsi": 229659000,
       "confirmed": true,
-      "lastSeenAt": "2026-12-14T23:58:44.000Z",
-      "lastSeenLabel": "2026-12-14 18 h 58 min 44 s",
+      "lastSeenAt": "2026-12-15T01:32:42.000Z",
+      "lastSeenLabel": "2026-12-14 20 h 32 min 42 s",
       "aisProvider": "openwaters",
-      "aisSource": "aisstream",
-      "attribution": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
-      "speedKnots": 2.7,
-      "course": 199,
+      "aisSource": "aishub",
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
+      "speedKnots": 6.1,
+      "course": 175,
       "navigationalStatus": 0,
-      "distanceKm": 115.8,
+      "distanceKm": 120.9,
       "etaAt": null,
       "etaUnavailableReason": "départ : pas d’heure d’arrivée à estimer"
     },
@@ -156,8 +156,8 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "federal-kushiro-qbcstn-trv19-202612151530",
-      "name": "FEDERAL KUSHIRO",
+      "id": "federal-alster-bec3-trvstn-202612152200",
+      "name": "FEDERAL ALSTER",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
@@ -173,8 +173,8 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "federal-alster-bec3-trvstn-202612152200",
-      "name": "FEDERAL ALSTER",
+      "id": "federal-kushiro-qbcstn-trv19-202612151840",
+      "name": "FEDERAL KUSHIRO",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
