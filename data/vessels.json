@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-15T08:44:05.059Z",
-  "updatedLabel": "Auto • 03 h 44",
+  "updatedAt": "2026-12-15T10:25:44.094Z",
+  "updatedLabel": "Auto • 05 h 25",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 5,
   "harvest": {
-    "rows": 105,
-    "announced": 105
+    "rows": 101,
+    "announced": 101
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "BEC",
       "name": "FEDERAL FRANKLIN",
       "pilotClass": "B2",
-      "pilotStatus": "Dispatched(PAF)",
+      "pilotStatus": "Sailing (DDS)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
@@ -40,7 +40,7 @@
       "origin": "BEC5",
       "destination": "QBCSTN",
       "finalDestination": "RMHA - Rivière-Maheux Ancrage",
-      "waypoint": null,
+      "waypoint": "BEC5 (Mouvement) 2026-12-15 04:40",
       "berthCode": "BEC5",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,
