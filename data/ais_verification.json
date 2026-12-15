@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-15T21:58:51.819Z",
-  "checkedLabel": "Auto • 16 h 58",
+  "checkedAt": "2026-12-15T23:06:55.016Z",
+  "checkedLabel": "Auto • 18 h 06",
   "status": "no_data",
   "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 62 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
@@ -55,36 +55,19 @@
       "vesselsInArea": 62,
       "matched": 0,
       "bySource": {
-        "aisstream": 34,
-        "aishub": 28
+        "aishub": 51,
+        "aisstream": 11
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 33,
+      "messages": 34,
       "matched": 0,
       "error": null
     }
   },
   "vessels": [
-    {
-      "id": "federal-alster-bec3-trvstn-202612152200",
-      "name": "FEDERAL ALSTER",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
     {
       "id": "federal-kushiro-qbcstn-trv19-202612151915",
       "name": "FEDERAL KUSHIRO",
@@ -103,7 +86,24 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "harbour-express-qbcstn-bec2-202612161400",
+      "id": "federal-alster-bec3-trvstn-202612161600",
+      "name": "FEDERAL ALSTER",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "harbour-express-qbcstn-bec2-202612161700",
       "name": "HARBOUR EXPRESS",
       "mmsi": null,
       "confirmed": false,
