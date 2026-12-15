@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-15T13:37:33.861Z",
-  "checkedLabel": "Auto • 08 h 37",
+  "checkedAt": "2026-12-15T15:19:13.368Z",
+  "checkedLabel": "Auto • 10 h 19",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 57 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 59 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -47,44 +47,27 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 5,
+  "expectedCount": 4,
   "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 57,
+      "vesselsInArea": 59,
       "matched": 0,
       "bySource": {
-        "aisstream": 36,
-        "aishub": 21
+        "aishub": 42,
+        "aisstream": 17
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 25,
+      "messages": 23,
       "matched": 0,
       "error": null
     }
   },
   "vessels": [
-    {
-      "id": "federal-franklin-bec5-qbcstn-202612150400",
-      "name": "FEDERAL FRANKLIN",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
     {
       "id": "genco-freedom-bec4-qbcstn-202612150600",
       "name": "GENCO FREEDOM",
@@ -120,7 +103,7 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "federal-kushiro-qbcstn-trv19-202612151840",
+      "id": "federal-kushiro-qbcstn-trv19-202612151900",
       "name": "FEDERAL KUSHIRO",
       "mmsi": null,
       "confirmed": false,

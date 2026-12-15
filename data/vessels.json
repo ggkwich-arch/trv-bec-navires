@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-15T13:34:33.422Z",
-  "updatedLabel": "Auto • 08 h 34",
+  "updatedAt": "2026-12-15T15:16:12.869Z",
+  "updatedLabel": "Auto • 10 h 16",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 5,
+  "count": 4,
   "harvest": {
-    "rows": 96,
-    "announced": 96
+    "rows": 91,
+    "announced": 91
   },
   "horizon": {
     "windowHours": 48,
@@ -18,45 +18,6 @@
     "note": "Dernier ordre TRV/BEC publié par e-fiche : mer. 16 déc. • 14:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
-    {
-      "id": "federal-franklin-bec5-qbcstn-202612150400",
-      "port": "BEC",
-      "name": "FEDERAL FRANKLIN",
-      "pilotClass": "B2",
-      "pilotStatus": "Sailing (DDS)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "departure",
-      "movementBadge": "↑ Départ 04:00",
-      "movementTime": "2026-12-15 04:00",
-      "movementTimeEstimated": false,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
-      "draft": "6.32 m",
-      "speed": "13.5 nds",
-      "speedKnots": 13.5,
-      "transitDuration": "4h 01m",
-      "orderTime": "2026-12-15 04:00",
-      "origin": "BEC5",
-      "destination": "QBCSTN",
-      "finalDestination": "RMHA - Rivière-Maheux Ancrage",
-      "waypoint": "BEC5 (Mouvement) 2026-12-15 04:40",
-      "berthCode": "BEC5",
-      "berthDesc": "Port de Bécancour",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-13T22:45:30.935Z",
-          "orderTime": "2026-12-14 18:00",
-          "origin": "BEC5",
-          "destination": "SNOA",
-          "berthCode": "BEC5",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
     {
       "id": "genco-freedom-bec4-qbcstn-202612150600",
       "port": "BEC",
@@ -136,24 +97,24 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "federal-kushiro-qbcstn-trv19-202612151840",
+      "id": "federal-kushiro-qbcstn-trv19-202612151900",
       "port": "TRV",
       "name": "FEDERAL KUSHIRO",
       "pilotClass": "B1",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Arrivée 00:20 (estimée)",
-      "movementTime": "2026-12-16 00:20",
+      "movementBadge": "↓ Arrivée 00:36 (estimée)",
+      "movementTime": "2026-12-16 00:36",
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
       "draft": "10.4 m",
       "speed": "13 nds",
       "speedKnots": 13,
-      "transitDuration": "5h 40m",
-      "orderTime": "2026-12-15 18:40",
+      "transitDuration": "5h 36m",
+      "orderTime": "2026-12-15 19:00",
       "origin": "QBCSTN",
       "destination": "TRV19",
       "finalDestination": "TRV19 - T-R B19",
