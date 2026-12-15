@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-15T05:02:00.777Z",
-  "checkedLabel": "Auto • 00 h 02",
+  "checkedAt": "2026-12-15T06:38:17.029Z",
+  "checkedLabel": "Auto • 01 h 38",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 58 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 56 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -47,44 +47,27 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 6,
+  "expectedCount": 5,
   "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 58,
+      "vesselsInArea": 56,
       "matched": 0,
       "bySource": {
-        "aisstream": 41,
+        "aisstream": 39,
         "aishub": 17
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 31,
+      "messages": 23,
       "matched": 0,
       "error": null
     }
   },
   "vessels": [
-    {
-      "id": "fagelgracht-trv9-pora-202612150000",
-      "name": "FAGELGRACHT",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
     {
       "id": "gadwall-pora-trv9-202612150100",
       "name": "GADWALL",
