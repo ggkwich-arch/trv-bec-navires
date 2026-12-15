@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-15T01:37:11.558Z",
-  "checkedLabel": "Auto • 20 h 37",
-  "status": "ok",
-  "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
+  "checkedAt": "2026-12-15T03:19:45.800Z",
+  "checkedLabel": "Auto • 22 h 19",
+  "status": "no_data",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 57 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -46,47 +46,28 @@
     ]
   ],
   "listenSeconds": 180,
-  "confirmedCount": 1,
-  "expectedCount": 7,
-  "attributions": [
-    "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
-  ],
+  "confirmedCount": 0,
+  "expectedCount": 6,
+  "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
       "vesselsInArea": 57,
-      "matched": 1,
+      "matched": 0,
       "bySource": {
-        "aisstream": 21,
-        "aishub": 36
+        "aisstream": 35,
+        "aishub": 22
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 28,
-      "matched": 1,
+      "messages": 36,
+      "matched": 0,
       "error": null
     }
   },
   "vessels": [
-    {
-      "id": "vezhen-trv19-slbstn-202612141000",
-      "name": "VEZHEN",
-      "mmsi": 229659000,
-      "confirmed": true,
-      "lastSeenAt": "2026-12-15T01:32:42.000Z",
-      "lastSeenLabel": "2026-12-14 20 h 32 min 42 s",
-      "aisProvider": "openwaters",
-      "aisSource": "aishub",
-      "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
-      "speedKnots": 6.1,
-      "course": 175,
-      "navigationalStatus": 0,
-      "distanceKm": 120.9,
-      "etaAt": null,
-      "etaUnavailableReason": "départ : pas d’heure d’arrivée à estimer"
-    },
     {
       "id": "fagelgracht-trv9-pora-202612150000",
       "name": "FAGELGRACHT",

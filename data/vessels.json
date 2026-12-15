@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-15T01:34:11.138Z",
-  "updatedLabel": "Auto • 20 h 34",
+  "updatedAt": "2026-12-15T03:16:45.556Z",
+  "updatedLabel": "Auto • 22 h 16",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 7,
+  "count": 6,
   "harvest": {
-    "rows": 106,
-    "announced": 106
+    "rows": 108,
+    "announced": 108
   },
   "horizon": {
     "windowHours": 48,
@@ -18,45 +18,6 @@
     "note": "Dernier ordre TRV/BEC publié par e-fiche : mar. 15 déc. • 22:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
-    {
-      "id": "vezhen-trv19-slbstn-202612141000",
-      "port": "TRV",
-      "name": "VEZHEN",
-      "pilotClass": "B1",
-      "pilotStatus": "Sailing (DDS)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "departure",
-      "movementBadge": "↑ Départ 10:00",
-      "movementTime": "2026-12-14 10:00",
-      "movementTimeEstimated": false,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
-      "draft": "8 m",
-      "speed": "12.3 nds",
-      "speedKnots": 12.3,
-      "transitDuration": "6h 24m",
-      "orderTime": "2026-12-14 10:00",
-      "origin": "TRV19",
-      "destination": "SLBSTN",
-      "finalDestination": "SLBSTN - Écluse St-Lambert Station",
-      "waypoint": "TRV19 (Mouvement) 2026-12-14 11:45",
-      "berthCode": "TRV19",
-      "berthDesc": "Port de Trois-Rivières",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-13T23:42:09.768Z",
-          "orderTime": "2026-12-14 10:00",
-          "origin": "TRV19",
-          "destination": "SLBSTN",
-          "berthCode": "TRV19",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
     {
       "id": "fagelgracht-trv9-pora-202612150000",
       "port": "TRV",
@@ -101,7 +62,7 @@
       "port": "TRV",
       "name": "GADWALL",
       "pilotClass": "C2",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
