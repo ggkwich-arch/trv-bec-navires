@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-15T06:35:16.665Z",
-  "updatedLabel": "Auto • 01 h 35",
+  "updatedAt": "2026-12-15T08:44:05.059Z",
+  "updatedLabel": "Auto • 03 h 44",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 5,
@@ -10,53 +10,14 @@
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-15 22:00",
-    "latestOrderLabel": "mar. 15 déc. • 22:00",
-    "latestMovementTime": "2026-12-16 00:20",
-    "latestMovementLabel": "mer. 16 déc. • 00:20",
+    "latestOrderTime": "2026-12-16 14:00",
+    "latestOrderLabel": "mer. 16 déc. • 14:00",
+    "latestMovementTime": "2026-12-16 14:00",
+    "latestMovementLabel": "mer. 16 déc. • 14:00",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : mar. 15 déc. • 22:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : mer. 16 déc. • 14:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
-    {
-      "id": "gadwall-pora-trv9-202612150100",
-      "port": "TRV",
-      "name": "GADWALL",
-      "pilotClass": "C2",
-      "pilotStatus": "Sailing (DDS)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "arrival",
-      "movementBadge": "↓ Ordre 01:00 · arrivée à déterminer",
-      "movementTime": "2026-12-15 01:00",
-      "movementTimeEstimated": false,
-      "movementTimeOrderOnly": true,
-      "movementTimeBasis": "Transit non publié par e-fiche : l'heure montrée est l'heure de l'ordre à PORA, l'arrivée au quai reste à déterminer.",
-      "draft": "9.33 m",
-      "speed": "1 nds",
-      "speedKnots": 1,
-      "transitDuration": "—",
-      "orderTime": "2026-12-15 01:00",
-      "origin": "PORA",
-      "destination": "TRV9",
-      "finalDestination": "TRV9 - T-R B9",
-      "waypoint": "PORA (Mouvement) 2026-12-15 01:15",
-      "berthCode": "TRV9",
-      "berthDesc": "Port de Trois-Rivières",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-14T17:56:12.610Z",
-          "orderTime": "2026-12-15 03:00",
-          "origin": "PORA",
-          "destination": "TRV9",
-          "berthCode": "TRV9",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
     {
       "id": "federal-franklin-bec5-qbcstn-202612150400",
       "port": "BEC",
@@ -101,7 +62,7 @@
       "port": "BEC",
       "name": "GENCO FREEDOM",
       "pilotClass": "B2",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
@@ -208,6 +169,45 @@
           "origin": "QBCSTN",
           "destination": "TRV19",
           "berthCode": "TRV19",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
+      "id": "harbour-express-qbcstn-bec2-202612161400",
+      "port": "BEC",
+      "name": "HARBOUR EXPRESS",
+      "pilotClass": "C0",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "arrival",
+      "movementBadge": "↓ Ordre 14:00 · arrivée à déterminer",
+      "movementTime": "2026-12-16 14:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": true,
+      "movementTimeBasis": "Transit non publié par e-fiche : l'heure montrée est l'heure de l'ordre à QBCSTN, l'arrivée au quai reste à déterminer.",
+      "draft": "—",
+      "speed": "—",
+      "speedKnots": null,
+      "transitDuration": "—",
+      "orderTime": "2026-12-16 14:00",
+      "origin": "QBCSTN",
+      "destination": "BEC2",
+      "finalDestination": "BEC2 - Bécancour Q/W2",
+      "waypoint": "CBT (Mouvement) 2026-12-15 02:54",
+      "berthCode": "BEC2",
+      "berthDesc": "Port de Bécancour",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-15T08:44:05.059Z",
+          "orderTime": "2026-12-16 14:00",
+          "origin": "QBCSTN",
+          "destination": "BEC2",
+          "berthCode": "BEC2",
           "seeded": false
         }
       ],

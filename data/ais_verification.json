@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-15T06:38:17.029Z",
-  "checkedLabel": "Auto • 01 h 38",
+  "checkedAt": "2026-12-15T08:47:05.345Z",
+  "checkedLabel": "Auto • 03 h 47",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 56 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 57 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -52,39 +52,22 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 56,
+      "vesselsInArea": 57,
       "matched": 0,
       "bySource": {
-        "aisstream": 39,
-        "aishub": 17
+        "aishub": 28,
+        "aisstream": 29
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 23,
+      "messages": 25,
       "matched": 0,
       "error": null
     }
   },
   "vessels": [
-    {
-      "id": "gadwall-pora-trv9-202612150100",
-      "name": "GADWALL",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
     {
       "id": "federal-franklin-bec5-qbcstn-202612150400",
       "name": "FEDERAL FRANKLIN",
@@ -139,6 +122,23 @@
     {
       "id": "federal-kushiro-qbcstn-trv19-202612151840",
       "name": "FEDERAL KUSHIRO",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "harbour-express-qbcstn-bec2-202612161400",
+      "name": "HARBOUR EXPRESS",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
