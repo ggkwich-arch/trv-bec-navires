@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-16T07:34:16.082Z",
-  "updatedLabel": "Auto • 02 h 34",
+  "updatedAt": "2026-12-16T08:29:39.793Z",
+  "updatedLabel": "Auto • 03 h 29",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 3,
+  "count": 2,
   "harvest": {
-    "rows": 70,
-    "announced": 70
+    "rows": 77,
+    "announced": 77
   },
   "horizon": {
     "windowHours": 48,
@@ -18,45 +18,6 @@
     "note": "Dernier ordre TRV/BEC publié par e-fiche : mer. 16 déc. • 23:55 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
-    {
-      "id": "federal-kushiro-qbcstn-trv19-202612151915",
-      "port": "TRV",
-      "name": "FEDERAL KUSHIRO",
-      "pilotClass": "B1",
-      "pilotStatus": "Sailing (DDS)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "arrival",
-      "movementBadge": "↓ Arrivée 00:47 (estimée)",
-      "movementTime": "2026-12-16 00:47",
-      "movementTimeEstimated": true,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
-      "draft": "10.42 m",
-      "speed": "13 nds",
-      "speedKnots": 13,
-      "transitDuration": "5h 32m",
-      "orderTime": "2026-12-15 19:15",
-      "origin": "QBCSTN",
-      "destination": "TRV19",
-      "finalDestination": "TRV19 - T-R B19",
-      "waypoint": "QBCSTN (Mouvement)",
-      "berthCode": "TRV19",
-      "berthDesc": "Port de Trois-Rivières",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-13T23:42:09.768Z",
-          "orderTime": "2026-12-15 09:00",
-          "origin": "QBCSTN",
-          "destination": "TRV19",
-          "berthCode": "TRV19",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
     {
       "id": "federal-alster-bec3-trvstn-202612161600",
       "port": "BEC",

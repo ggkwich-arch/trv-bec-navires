@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-16T07:34:16.082Z",
+  "lastRunAt": "2026-12-16T08:29:39.793Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -162,7 +162,7 @@
       "destination": "TRVSTN",
       "berthCode": "BEC3",
       "firstSeenAt": "2026-12-13T17:25:27.840Z",
-      "lastSeenAt": "2026-12-16T07:34:16.082Z",
+      "lastSeenAt": "2026-12-16T08:29:39.793Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -246,8 +246,8 @@
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-13T23:42:09.768Z",
       "lastSeenAt": "2026-12-16T07:34:16.082Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-15 19:15",
       "prospectCount": 1,
@@ -261,7 +261,8 @@
           "berthCode": "TRV19",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-16T08:29:39.793Z"
     },
     {
       "id": "genco-freedom-departure-202612142200",
@@ -356,7 +357,7 @@
       "destination": "BEC2",
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-15T08:44:05.059Z",
-      "lastSeenAt": "2026-12-16T07:34:16.082Z",
+      "lastSeenAt": "2026-12-16T08:29:39.793Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
