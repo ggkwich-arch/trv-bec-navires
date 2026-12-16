@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-16T21:27:02.138Z",
-  "updatedLabel": "Auto • 16 h 27",
+  "updatedAt": "2026-12-16T22:08:15.078Z",
+  "updatedLabel": "Auto • 17 h 08",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 96,
-    "announced": 96
+    "rows": 95,
+    "announced": 95
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "BEC",
       "name": "FEDERAL ALSTER",
       "pilotClass": "B2",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
