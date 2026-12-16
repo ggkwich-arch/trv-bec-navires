@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-16T00:17:08.246Z",
-  "updatedLabel": "Auto • 19 h 17",
+  "updatedAt": "2026-12-16T01:31:05.888Z",
+  "updatedLabel": "Auto • 20 h 31",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 77,
-    "announced": 77
+    "rows": 71,
+    "announced": 71
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "TRV",
       "name": "FEDERAL KUSHIRO",
       "pilotClass": "B1",
-      "pilotStatus": "Dispatched(PAF)",
+      "pilotStatus": "Sailing (DDS)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
@@ -32,7 +32,7 @@
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
-      "draft": "10.4 m",
+      "draft": "10.42 m",
       "speed": "13 nds",
       "speedKnots": 13,
       "transitDuration": "5h 32m",
@@ -40,7 +40,7 @@
       "origin": "QBCSTN",
       "destination": "TRV19",
       "finalDestination": "TRV19 - T-R B19",
-      "waypoint": "LESSTN (Mouvement) 2026-12-15 08:00",
+      "waypoint": "QBCSTN (Mouvement)",
       "berthCode": "TRV19",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,
@@ -118,7 +118,7 @@
       "origin": "QBCSTN",
       "destination": "BEC2",
       "finalDestination": "BEC2 - Bécancour Q/W2",
-      "waypoint": "Email (Mouvement) 2026-12-15 18:48",
+      "waypoint": "Email (Mouvement)",
       "berthCode": "BEC2",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,
