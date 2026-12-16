@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-16T15:53:38.152Z",
+  "lastRunAt": "2026-12-16T16:22:37.207Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -173,10 +173,10 @@
       "name": "FEDERAL ALSTER",
       "movement": "departure",
       "firstSeenAt": "2026-12-13T17:25:27.840Z",
-      "lastSeenAt": "2026-12-16T15:53:38.152Z",
+      "lastSeenAt": "2026-12-16T16:22:37.207Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 56,
+      "observations": 57,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -404,10 +404,10 @@
       "name": "HARBOUR EXPRESS",
       "movement": "arrival",
       "firstSeenAt": "2026-12-15T08:44:05.059Z",
-      "lastSeenAt": "2026-12-16T15:53:38.152Z",
+      "lastSeenAt": "2026-12-16T16:22:37.207Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 31,
+      "observations": 32,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -437,10 +437,10 @@
       "name": "RT HON PAUL J MARTIN",
       "movement": "arrival",
       "firstSeenAt": "2026-12-16T13:33:47.200Z",
-      "lastSeenAt": "2026-12-16T15:53:38.152Z",
+      "lastSeenAt": "2026-12-16T16:22:37.207Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 4,
+      "observations": 5,
       "tugs": null,
       "tugsSource": null,
       "weather": {
