@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-16T12:33:06.822Z",
+  "lastRunAt": "2026-12-16T13:33:47.200Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -162,7 +162,7 @@
       "destination": "TRVSTN",
       "berthCode": "BEC3",
       "firstSeenAt": "2026-12-13T17:25:27.840Z",
-      "lastSeenAt": "2026-12-16T12:33:06.822Z",
+      "lastSeenAt": "2026-12-16T13:33:47.200Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -357,7 +357,7 @@
       "destination": "BEC2",
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-15T08:44:05.059Z",
-      "lastSeenAt": "2026-12-16T12:33:06.822Z",
+      "lastSeenAt": "2026-12-16T13:33:47.200Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -371,6 +371,33 @@
           "origin": "QBCSTN",
           "destination": "BEC2",
           "berthCode": "BEC2",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "rt-hon-paul-j-martin-arrival-202612171400",
+      "name": "RT HON PAUL J MARTIN",
+      "movement": "arrival",
+      "port": "BEC",
+      "origin": "TRVSTN",
+      "destination": "BEC4",
+      "berthCode": "BEC4",
+      "firstSeenAt": "2026-12-16T13:33:47.200Z",
+      "lastSeenAt": "2026-12-16T13:33:47.200Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-17 14:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-16T13:33:47.200Z",
+          "orderTime": "2026-12-17 14:00",
+          "origin": "TRVSTN",
+          "destination": "BEC4",
+          "berthCode": "BEC4",
           "seeded": false
         }
       ]

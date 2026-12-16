@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-16T12:33:06.822Z",
-  "updatedLabel": "Auto • 07 h 33",
+  "updatedAt": "2026-12-16T13:33:47.200Z",
+  "updatedLabel": "Auto • 08 h 33",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 2,
+  "count": 3,
   "harvest": {
-    "rows": 80,
-    "announced": 80
+    "rows": 88,
+    "announced": 88
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-16 23:25",
-    "latestOrderLabel": "mer. 16 déc. • 23:25",
-    "latestMovementTime": "2026-12-17 04:50",
-    "latestMovementLabel": "jeu. 17 déc. • 04:50",
+    "latestOrderTime": "2026-12-17 14:00",
+    "latestOrderLabel": "jeu. 17 déc. • 14:00",
+    "latestMovementTime": "2026-12-17 14:00",
+    "latestMovementLabel": "jeu. 17 déc. • 14:00",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : mer. 16 déc. • 23:25 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : jeu. 17 déc. • 14:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -91,6 +91,45 @@
           "origin": "QBCSTN",
           "destination": "BEC2",
           "berthCode": "BEC2",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
+      "id": "rt-hon-paul-j-martin-trvstn-bec4-202612171400",
+      "port": "BEC",
+      "name": "RT HON PAUL J MARTIN",
+      "pilotClass": "A",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "arrival",
+      "movementBadge": "↓ Ordre 14:00 · arrivée à déterminer",
+      "movementTime": "2026-12-17 14:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": true,
+      "movementTimeBasis": "Transit non publié par e-fiche : l'heure montrée est l'heure de l'ordre à TRVSTN, l'arrivée au quai reste à déterminer.",
+      "draft": "—",
+      "speed": "—",
+      "speedKnots": null,
+      "transitDuration": "—",
+      "orderTime": "2026-12-17 14:00",
+      "origin": "TRVSTN",
+      "destination": "BEC4",
+      "finalDestination": "BEC4 - Bécancour Q/W4",
+      "waypoint": "SOP (Quai)",
+      "berthCode": "BEC4",
+      "berthDesc": "Port de Bécancour",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-16T13:33:47.200Z",
+          "orderTime": "2026-12-17 14:00",
+          "origin": "TRVSTN",
+          "destination": "BEC4",
+          "berthCode": "BEC4",
           "seeded": false
         }
       ],
