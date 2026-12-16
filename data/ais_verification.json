@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-16T06:31:18.683Z",
-  "checkedLabel": "Auto • 01 h 31",
+  "checkedAt": "2026-12-16T07:37:16.443Z",
+  "checkedLabel": "Auto • 02 h 37",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 57 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 58 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -52,11 +52,11 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 57,
+      "vesselsInArea": 58,
       "matched": 0,
       "bySource": {
-        "aishub": 22,
-        "aisstream": 35
+        "aisstream": 41,
+        "aishub": 17
       },
       "error": null
     },
@@ -103,7 +103,7 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "harbour-express-qbcstn-bec2-202612170025",
+      "id": "harbour-express-qbcstn-bec2-202612162355",
       "name": "HARBOUR EXPRESS",
       "mmsi": null,
       "confirmed": false,
