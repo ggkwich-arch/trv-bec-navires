@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-16T11:51:57.459Z",
-  "updatedLabel": "Auto • 06 h 51",
+  "updatedAt": "2026-12-16T12:33:06.822Z",
+  "updatedLabel": "Auto • 07 h 33",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 77,
-    "announced": 77
+    "rows": 80,
+    "announced": 80
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-16 23:55",
-    "latestOrderLabel": "mer. 16 déc. • 23:55",
-    "latestMovementTime": "2026-12-17 05:27",
-    "latestMovementLabel": "jeu. 17 déc. • 05:27",
+    "latestOrderTime": "2026-12-16 23:25",
+    "latestOrderLabel": "mer. 16 déc. • 23:25",
+    "latestMovementTime": "2026-12-17 04:50",
+    "latestMovementLabel": "jeu. 17 déc. • 04:50",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : mer. 16 déc. • 23:55 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : mer. 16 déc. • 23:25 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -58,7 +58,7 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "harbour-express-qbcstn-bec2-202612162355",
+      "id": "harbour-express-qbcstn-bec2-202612162325",
       "port": "BEC",
       "name": "HARBOUR EXPRESS",
       "pilotClass": "C0",
@@ -66,20 +66,20 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Arrivée 05:27 (estimée)",
-      "movementTime": "2026-12-17 05:27",
+      "movementBadge": "↓ Arrivée 04:50 (estimée)",
+      "movementTime": "2026-12-17 04:50",
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
       "draft": "7.7 m",
       "speed": "11.5 nds",
       "speedKnots": 11.5,
-      "transitDuration": "5h 32m",
-      "orderTime": "2026-12-16 23:55",
+      "transitDuration": "5h 25m",
+      "orderTime": "2026-12-16 23:25",
       "origin": "QBCSTN",
       "destination": "BEC2",
       "finalDestination": "BEC2 - Bécancour Q/W2",
-      "waypoint": "66W (Mouvement)",
+      "waypoint": "MAN (Mouvement)",
       "berthCode": "BEC2",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,
