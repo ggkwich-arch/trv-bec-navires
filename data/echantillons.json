@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-16T05:47:33.823Z",
+  "lastRunAt": "2026-12-16T06:28:18.308Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -173,10 +173,10 @@
       "name": "FEDERAL ALSTER",
       "movement": "departure",
       "firstSeenAt": "2026-12-13T17:25:27.840Z",
-      "lastSeenAt": "2026-12-16T05:47:33.823Z",
+      "lastSeenAt": "2026-12-16T06:28:18.308Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 44,
+      "observations": 45,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -272,10 +272,10 @@
       "name": "FEDERAL KUSHIRO",
       "movement": "arrival",
       "firstSeenAt": "2026-12-13T23:42:09.768Z",
-      "lastSeenAt": "2026-12-16T05:47:33.823Z",
+      "lastSeenAt": "2026-12-16T06:28:18.308Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 38,
+      "observations": 39,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -404,10 +404,10 @@
       "name": "HARBOUR EXPRESS",
       "movement": "arrival",
       "firstSeenAt": "2026-12-15T08:44:05.059Z",
-      "lastSeenAt": "2026-12-16T05:47:33.823Z",
+      "lastSeenAt": "2026-12-16T06:28:18.308Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 19,
+      "observations": 20,
       "tugs": null,
       "tugsSource": null,
       "weather": {
