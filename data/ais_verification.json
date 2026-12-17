@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-17T22:14:21.287Z",
-  "checkedLabel": "Auto • 17 h 14",
-  "status": "ok",
-  "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
+  "checkedAt": "2026-12-17T22:45:39.063Z",
+  "checkedLabel": "Auto • 17 h 45",
+  "status": "no_data",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 51 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -46,25 +46,23 @@
     ]
   ],
   "listenSeconds": 180,
-  "confirmedCount": 1,
+  "confirmedCount": 0,
   "expectedCount": 4,
-  "attributions": [
-    "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
-  ],
+  "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
       "vesselsInArea": 51,
-      "matched": 1,
+      "matched": 0,
       "bySource": {
-        "aishub": 26,
-        "aisstream": 25
+        "aishub": 24,
+        "aisstream": 27
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 22,
+      "messages": 16,
       "matched": 0,
       "error": null
     }
@@ -73,18 +71,18 @@
     {
       "id": "rt-hon-paul-j-martin-trvstn-bec4-202612171815",
       "name": "RT HON PAUL J MARTIN",
-      "mmsi": 316001635,
-      "confirmed": true,
-      "lastSeenAt": "2026-12-17T21:58:28.000Z",
-      "lastSeenLabel": "2026-12-17 16 h 58 min 28 s",
-      "aisProvider": "openwaters",
-      "aisSource": "aisstream",
-      "attribution": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
-      "speedKnots": 11.9,
-      "course": 70,
-      "navigationalStatus": 0,
-      "distanceKm": 39.7,
-      "etaAt": "2026-12-17T23:46:32.926Z",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
       "etaUnavailableReason": null
     },
     {
