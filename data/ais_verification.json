@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T12:33:10.137Z",
-  "checkedLabel": "Auto • 07 h 33",
+  "checkedAt": "2026-12-17T13:21:19.861Z",
+  "checkedLabel": "Auto • 08 h 21",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -47,31 +47,48 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 1,
-  "expectedCount": 2,
+  "expectedCount": 3,
   "attributions": [
     "aisstream.io"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 56,
+      "vesselsInArea": 57,
       "matched": 1,
       "bySource": {
-        "aishub": 42,
-        "aisstream": 14
+        "aishub": 17,
+        "aisstream": 40
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 30,
-      "matched": 1,
+      "messages": 42,
+      "matched": 2,
       "error": null
     }
   },
   "vessels": [
     {
-      "id": "nord-bremen-trv13-qbcstn-202612171600",
+      "id": "rt-hon-paul-j-martin-trvstn-bec4-202612171735",
+      "name": "RT HON PAUL J MARTIN",
+      "mmsi": 316001635,
+      "confirmed": true,
+      "lastSeenAt": "2026-12-17T13:20:37.596Z",
+      "lastSeenLabel": "2026-12-17 08 h 20 min 37 s",
+      "aisProvider": "aisstream",
+      "aisSource": "aisstream",
+      "attribution": "aisstream.io",
+      "speedKnots": 1.8,
+      "course": 117,
+      "navigationalStatus": 0,
+      "distanceKm": 147.4,
+      "etaAt": null,
+      "etaUnavailableReason": "ne semble pas se diriger vers le port"
+    },
+    {
+      "id": "nord-bremen-trv13-qbcstn-202612172200",
       "name": "NORD BREMEN",
       "mmsi": null,
       "confirmed": false,
@@ -88,20 +105,20 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "rt-hon-paul-j-martin-trvstn-bec4-202612171735",
-      "name": "RT HON PAUL J MARTIN",
-      "mmsi": 316001635,
-      "confirmed": true,
-      "lastSeenAt": "2026-12-17T12:31:18.155Z",
-      "lastSeenLabel": "2026-12-17 07 h 31 min 18 s",
-      "aisProvider": "aisstream",
-      "aisSource": "aisstream",
-      "attribution": "aisstream.io",
-      "speedKnots": 10.4,
-      "course": 43,
-      "navigationalStatus": 0,
-      "distanceKm": 155,
-      "etaAt": "2026-12-17T20:34:08.914Z",
+      "id": "serene-monaco-qbcstn-becq-202612180200",
+      "name": "SERENE MONACO",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
       "etaUnavailableReason": null
     }
   ]

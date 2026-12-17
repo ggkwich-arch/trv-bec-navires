@@ -1,62 +1,23 @@
 {
-  "updatedAt": "2026-12-17T12:30:09.685Z",
-  "updatedLabel": "Auto • 07 h 30",
+  "updatedAt": "2026-12-17T13:18:19.279Z",
+  "updatedLabel": "Auto • 08 h 18",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 2,
+  "count": 3,
   "harvest": {
-    "rows": 99,
-    "announced": 99
+    "rows": 100,
+    "announced": 100
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-17 17:35",
-    "latestOrderLabel": "jeu. 17 déc. • 17:35",
-    "latestMovementTime": "2026-12-17 17:35",
-    "latestMovementLabel": "jeu. 17 déc. • 17:35",
+    "latestOrderTime": "2026-12-18 02:00",
+    "latestOrderLabel": "ven. 18 déc. • 02:00",
+    "latestMovementTime": "2026-12-18 02:00",
+    "latestMovementLabel": "ven. 18 déc. • 02:00",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : jeu. 17 déc. • 17:35 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : ven. 18 déc. • 02:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
-    {
-      "id": "nord-bremen-trv13-qbcstn-202612171600",
-      "port": "TRV",
-      "name": "NORD BREMEN",
-      "pilotClass": "C2",
-      "pilotStatus": "Prospect",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "departure",
-      "movementBadge": "↑ Départ 16:00",
-      "movementTime": "2026-12-17 16:00",
-      "movementTimeEstimated": false,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
-      "draft": "10.24 m",
-      "speed": "13 nds",
-      "speedKnots": 13,
-      "transitDuration": "4h 41m",
-      "orderTime": "2026-12-17 16:00",
-      "origin": "TRV13",
-      "destination": "QBCSTN",
-      "finalDestination": "LESSTN - Station Les Escoumins",
-      "waypoint": null,
-      "berthCode": "TRV13",
-      "berthDesc": "Port de Trois-Rivières",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-17T01:24:20.938Z",
-          "orderTime": "2026-12-17 16:00",
-          "origin": "TRV13",
-          "destination": "QBCSTN",
-          "berthCode": "TRV13",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
     {
       "id": "rt-hon-paul-j-martin-trvstn-bec4-202612171735",
       "port": "BEC",
@@ -91,6 +52,84 @@
           "origin": "TRVSTN",
           "destination": "BEC4",
           "berthCode": "BEC4",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
+      "id": "nord-bremen-trv13-qbcstn-202612172200",
+      "port": "TRV",
+      "name": "NORD BREMEN",
+      "pilotClass": "C2",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "departure",
+      "movementBadge": "↑ Départ 22:00",
+      "movementTime": "2026-12-17 22:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": false,
+      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
+      "draft": "10.24 m",
+      "speed": "13 nds",
+      "speedKnots": 13,
+      "transitDuration": "4h 55m",
+      "orderTime": "2026-12-17 22:00",
+      "origin": "TRV13",
+      "destination": "QBCSTN",
+      "finalDestination": "LESSTN - Station Les Escoumins",
+      "waypoint": null,
+      "berthCode": "TRV13",
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-17T01:24:20.938Z",
+          "orderTime": "2026-12-17 16:00",
+          "origin": "TRV13",
+          "destination": "QBCSTN",
+          "berthCode": "TRV13",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
+      "id": "serene-monaco-qbcstn-becq-202612180200",
+      "port": "BEC",
+      "name": "SERENE MONACO",
+      "pilotClass": "C0",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "arrival",
+      "movementBadge": "↓ Ordre 02:00 · arrivée à déterminer",
+      "movementTime": "2026-12-18 02:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": true,
+      "movementTimeBasis": "Transit non publié par e-fiche : l'heure montrée est l'heure de l'ordre à QBCSTN, l'arrivée au quai reste à déterminer.",
+      "draft": "5.2 m",
+      "speed": "—",
+      "speedKnots": null,
+      "transitDuration": "—",
+      "orderTime": "2026-12-18 02:00",
+      "origin": "QBCSTN",
+      "destination": "BECQ",
+      "finalDestination": "BECQ - Bécancour (Quai à confirmer)",
+      "waypoint": null,
+      "berthCode": "BECQ",
+      "berthDesc": "Port de Bécancour",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-17T13:18:19.279Z",
+          "orderTime": "2026-12-18 02:00",
+          "origin": "QBCSTN",
+          "destination": "BECQ",
+          "berthCode": "BECQ",
           "seeded": false
         }
       ],

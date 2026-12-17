@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-17T12:30:09.685Z",
+  "lastRunAt": "2026-12-17T13:18:19.279Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -386,7 +386,7 @@
       "destination": "BEC4",
       "berthCode": "BEC4",
       "firstSeenAt": "2026-12-16T13:33:47.200Z",
-      "lastSeenAt": "2026-12-17T12:30:09.685Z",
+      "lastSeenAt": "2026-12-17T13:18:19.279Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -413,11 +413,11 @@
       "destination": "QBCSTN",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-17T01:24:20.938Z",
-      "lastSeenAt": "2026-12-17T12:30:09.685Z",
+      "lastSeenAt": "2026-12-17T13:18:19.279Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-17 16:00",
+      "lastOrderTime": "2026-12-17 22:00",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -427,6 +427,33 @@
           "origin": "TRV13",
           "destination": "QBCSTN",
           "berthCode": "TRV13",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "serene-monaco-arrival-202612180200",
+      "name": "SERENE MONACO",
+      "movement": "arrival",
+      "port": "BEC",
+      "origin": "QBCSTN",
+      "destination": "BECQ",
+      "berthCode": "BECQ",
+      "firstSeenAt": "2026-12-17T13:18:19.279Z",
+      "lastSeenAt": "2026-12-17T13:18:19.279Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-18 02:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-17T13:18:19.279Z",
+          "orderTime": "2026-12-18 02:00",
+          "origin": "QBCSTN",
+          "destination": "BECQ",
+          "berthCode": "BECQ",
           "seeded": false
         }
       ]
