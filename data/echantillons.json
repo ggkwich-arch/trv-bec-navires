@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-17T11:54:18.007Z",
+  "lastRunAt": "2026-12-17T12:30:09.685Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -437,10 +437,10 @@
       "name": "RT HON PAUL J MARTIN",
       "movement": "arrival",
       "firstSeenAt": "2026-12-16T13:33:47.200Z",
-      "lastSeenAt": "2026-12-17T11:54:18.007Z",
+      "lastSeenAt": "2026-12-17T12:30:09.685Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 33,
+      "observations": 34,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -470,10 +470,10 @@
       "name": "NORD BREMEN",
       "movement": "departure",
       "firstSeenAt": "2026-12-17T01:24:20.938Z",
-      "lastSeenAt": "2026-12-17T11:54:18.007Z",
+      "lastSeenAt": "2026-12-17T12:30:09.685Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 15,
+      "observations": 16,
       "tugs": null,
       "tugsSource": null,
       "weather": {

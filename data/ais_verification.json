@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-17T11:57:18.411Z",
-  "checkedLabel": "Auto • 06 h 57",
-  "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 55 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "checkedAt": "2026-12-17T12:33:10.137Z",
+  "checkedLabel": "Auto • 07 h 33",
+  "status": "ok",
+  "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
     [
       [
@@ -46,24 +46,26 @@
     ]
   ],
   "listenSeconds": 180,
-  "confirmedCount": 0,
+  "confirmedCount": 1,
   "expectedCount": 2,
-  "attributions": [],
+  "attributions": [
+    "aisstream.io"
+  ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 55,
-      "matched": 0,
+      "vesselsInArea": 56,
+      "matched": 1,
       "bySource": {
-        "aishub": 45,
-        "aisstream": 10
+        "aishub": 42,
+        "aisstream": 14
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
       "messages": 30,
-      "matched": 0,
+      "matched": 1,
       "error": null
     }
   },
@@ -88,18 +90,18 @@
     {
       "id": "rt-hon-paul-j-martin-trvstn-bec4-202612171735",
       "name": "RT HON PAUL J MARTIN",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
+      "mmsi": 316001635,
+      "confirmed": true,
+      "lastSeenAt": "2026-12-17T12:31:18.155Z",
+      "lastSeenLabel": "2026-12-17 07 h 31 min 18 s",
+      "aisProvider": "aisstream",
+      "aisSource": "aisstream",
+      "attribution": "aisstream.io",
+      "speedKnots": 10.4,
+      "course": 43,
+      "navigationalStatus": 0,
+      "distanceKm": 155,
+      "etaAt": "2026-12-17T20:34:08.914Z",
       "etaUnavailableReason": null
     }
   ]
