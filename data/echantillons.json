@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-17T02:51:25.061Z",
+  "lastRunAt": "2026-12-17T03:27:17.808Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -173,10 +173,10 @@
       "name": "FEDERAL ALSTER",
       "movement": "departure",
       "firstSeenAt": "2026-12-13T17:25:27.840Z",
-      "lastSeenAt": "2026-12-17T02:51:25.061Z",
+      "lastSeenAt": "2026-12-17T03:27:17.808Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 73,
+      "observations": 74,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -198,7 +198,7 @@
       "movementTime": "2026-12-16 21:00",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": false,
-      "finalStatus": "Dispatched(PAF)",
+      "finalStatus": "Sailing (DDS)",
       "prospectCount": 1
     },
     {
@@ -404,10 +404,10 @@
       "name": "HARBOUR EXPRESS",
       "movement": "arrival",
       "firstSeenAt": "2026-12-15T08:44:05.059Z",
-      "lastSeenAt": "2026-12-17T02:51:25.061Z",
+      "lastSeenAt": "2026-12-17T03:27:17.808Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 48,
+      "observations": 49,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -437,10 +437,10 @@
       "name": "RT HON PAUL J MARTIN",
       "movement": "arrival",
       "firstSeenAt": "2026-12-16T13:33:47.200Z",
-      "lastSeenAt": "2026-12-17T02:51:25.061Z",
+      "lastSeenAt": "2026-12-17T03:27:17.808Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 21,
+      "observations": 22,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -470,10 +470,10 @@
       "name": "NORD BREMEN",
       "movement": "departure",
       "firstSeenAt": "2026-12-17T01:24:20.938Z",
-      "lastSeenAt": "2026-12-17T02:51:25.061Z",
+      "lastSeenAt": "2026-12-17T03:27:17.808Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 3,
+      "observations": 4,
       "tugs": null,
       "tugsSource": null,
       "weather": {
