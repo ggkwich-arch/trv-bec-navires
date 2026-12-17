@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T16:30:03.603Z",
-  "checkedLabel": "Auto • 11 h 30",
+  "checkedAt": "2026-12-17T17:14:15.766Z",
+  "checkedLabel": "Auto • 12 h 14",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -49,23 +49,23 @@
   "confirmedCount": 1,
   "expectedCount": 3,
   "attributions": [
-    "aisstream.io"
+    "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 58,
+      "vesselsInArea": 57,
       "matched": 1,
       "bySource": {
-        "aishub": 38,
-        "aisstream": 20
+        "aisstream": 42,
+        "aishub": 15
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 30,
-      "matched": 1,
+      "messages": 26,
+      "matched": 0,
       "error": null
     }
   },
@@ -75,17 +75,17 @@
       "name": "RT HON PAUL J MARTIN",
       "mmsi": 316001635,
       "confirmed": true,
-      "lastSeenAt": "2026-12-17T16:28:59.034Z",
-      "lastSeenLabel": "2026-12-17 11 h 28 min 59 s",
-      "aisProvider": "aisstream",
+      "lastSeenAt": "2026-12-17T17:10:37.000Z",
+      "lastSeenLabel": "2026-12-17 12 h 10 min 37 s",
+      "aisProvider": "openwaters",
       "aisSource": "aisstream",
-      "attribution": "aisstream.io",
-      "speedKnots": 1.4,
-      "course": 346,
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
+      "speedKnots": 1.2,
+      "course": 347,
       "navigationalStatus": 0,
-      "distanceKm": 135.5,
+      "distanceKm": 134.7,
       "etaAt": null,
-      "etaUnavailableReason": "presque immobile (1.4 nœuds)"
+      "etaUnavailableReason": "presque immobile (1.2 nœuds)"
     },
     {
       "id": "nord-bremen-trv13-qbcstn-202612172200",
