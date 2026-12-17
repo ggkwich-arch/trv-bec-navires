@@ -1310,12 +1310,16 @@ function applyNewFeed(nextVessels) {
 
 /* ---------- Timeline du jour ---------- */
 
-// Jours navigables : aujourd'hui + chaque jour où e-fiche publie une
-// manœuvre (selon le port affiché). On ne navigue jamais au-delà des
-// données chargées — pas de jour vide inventé au bout de la timeline.
+// Jours navigables : toujours aujourd'hui, demain et après-demain
+// (même vides, pour voir l'horizon), plus chaque jour où e-fiche
+// publie une manœuvre (selon le port affiché).
 function getAvailableDays() {
   const days = new Map();
-  days.set(dayKey(startOfDay(new Date())), startOfDay(new Date()));
+  for (let i = 0; i < 3; i++) {
+    const d = startOfDay(new Date());
+    d.setDate(d.getDate() + i);
+    days.set(dayKey(d), d);
+  }
   for (const v of vessels) {
     if (commercialOnly && !v.isCommercial) continue;
     if (activePort !== 'ALL' && v.port !== activePort) continue;
