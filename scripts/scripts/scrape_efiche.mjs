@@ -93,7 +93,7 @@ const PILOTS_RE = /(\d+)\s*(?:PLT|PILOTE|PILOT)\b/i;
 const DURATION_RE = /(\d{1,2})\s*h\s*(\d{1,2})\s*m/i;
 const DATE_TIME_RE = /(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})/;
 // Un quai, pas une station : TRV17 et BEC5 oui, TRVSTN et QBCSTN non.
-const BERTH_CODE_RE = /^(TRV|BEC)\d+$/;
+const BERTH_CODE_RE = /^(TRV|BEC)(\d+|Q)$/; // BECQ/TRVQ = quai à confirmer
 // Route du tronçon en codes nus : « QBCSTN - BEC5 », « QBC52 - TRVSTN ».
 const ROUTE_RE = /\b([A-Z]{2,}[A-Z0-9]*)\s*-\s*([A-Z]{2,}[A-Z0-9]*)\b/;
 
