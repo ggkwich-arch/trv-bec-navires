@@ -462,3 +462,27 @@ a { color: var(--sky); }
 .ais-status-line { margin: 0.25rem 0 0.5rem; font-size: 0.7rem; color: var(--muted); }
 .ais-detail { margin: 0.6rem 0 0; font-size: 0.75rem; color: #cbd5e1; line-height: 1.5; }
 .ais-detail strong { color: #6ee7b7; }
+
+/* ---- Thème des Fêtes 2026 (temporaire) ----
+   Backup de l'apparence normale : backup-avant-noel-2026/
+   Pour revenir en arrière : retirer ce bloc + le 🎄 dans index.html. */
+body::before {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; height: 14px;
+  z-index: 999; pointer-events: none;
+  background:
+    radial-gradient(circle at 10px 7px, #ef4444 4px, rgba(239,68,68,.35) 7px, transparent 9px),
+    radial-gradient(circle at 34px 7px, #fbbf24 4px, rgba(251,191,36,.35) 7px, transparent 9px),
+    radial-gradient(circle at 58px 7px, #22c55e 4px, rgba(34,197,94,.35) 7px, transparent 9px),
+    radial-gradient(circle at 82px 7px, #38bdf8 4px, rgba(56,189,248,.35) 7px, transparent 9px);
+  background-size: 96px 14px; background-repeat: repeat-x;
+  animation: guirlande 1.6s ease-in-out infinite alternate;
+}
+@keyframes guirlande { from { opacity: .75; } to { opacity: 1; } }
+.slim-title-row h1 { color: #fde68a; text-shadow: 0 0 14px rgba(251,191,36,.45); }
+.slim-title-row h1 .hl { color: #f87171; }
+.port-tab.active, .main-tab.active {
+  background: linear-gradient(90deg, #b91c1c, #15803d);
+  border-color: #fbbf24; color: #fff;
+}
+.card, .tl-card { border-color: rgba(251,191,36,.28); }
+.live-dot { background: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,.8); }
