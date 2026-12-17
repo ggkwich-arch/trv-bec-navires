@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-17T02:07:27.037Z",
-  "updatedLabel": "Auto • 21 h 07",
+  "updatedAt": "2026-12-17T02:51:25.061Z",
+  "updatedLabel": "Auto • 21 h 51",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 4,
   "harvest": {
-    "rows": 104,
-    "announced": 104
+    "rows": 106,
+    "announced": 106
   },
   "horizon": {
     "windowHours": 48,
@@ -97,45 +97,6 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "nord-bremen-trv13-qbcstn-202612171600",
-      "port": "TRV",
-      "name": "NORD BREMEN",
-      "pilotClass": "C2",
-      "pilotStatus": "Prospect",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "departure",
-      "movementBadge": "↑ Départ 16:00",
-      "movementTime": "2026-12-17 16:00",
-      "movementTimeEstimated": false,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
-      "draft": "10.24 m",
-      "speed": "13 nds",
-      "speedKnots": 13,
-      "transitDuration": "4h 41m",
-      "orderTime": "2026-12-17 16:00",
-      "origin": "TRV13",
-      "destination": "QBCSTN",
-      "finalDestination": "LESSTN - Station Les Escoumins",
-      "waypoint": null,
-      "berthCode": "TRV13",
-      "berthDesc": "Port de Trois-Rivières",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-17T01:24:20.938Z",
-          "orderTime": "2026-12-17 16:00",
-          "origin": "TRV13",
-          "destination": "QBCSTN",
-          "berthCode": "TRV13",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
-    {
       "id": "rt-hon-paul-j-martin-trvstn-bec4-202612171600",
       "port": "BEC",
       "name": "RT HON PAUL J MARTIN",
@@ -169,6 +130,45 @@
           "origin": "TRVSTN",
           "destination": "BEC4",
           "berthCode": "BEC4",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
+      "id": "nord-bremen-trv13-qbcstn-202612171600",
+      "port": "TRV",
+      "name": "NORD BREMEN",
+      "pilotClass": "C2",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "departure",
+      "movementBadge": "↑ Départ 16:00",
+      "movementTime": "2026-12-17 16:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": false,
+      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
+      "draft": "10.24 m",
+      "speed": "13 nds",
+      "speedKnots": 13,
+      "transitDuration": "4h 41m",
+      "orderTime": "2026-12-17 16:00",
+      "origin": "TRV13",
+      "destination": "QBCSTN",
+      "finalDestination": "LESSTN - Station Les Escoumins",
+      "waypoint": null,
+      "berthCode": "TRV13",
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-17T01:24:20.938Z",
+          "orderTime": "2026-12-17 16:00",
+          "origin": "TRV13",
+          "destination": "QBCSTN",
+          "berthCode": "TRV13",
           "seeded": false
         }
       ],
