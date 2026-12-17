@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-17T03:27:17.808Z",
-  "updatedLabel": "Auto • 22 h 27",
+  "updatedAt": "2026-12-17T04:11:57.868Z",
+  "updatedLabel": "Auto • 23 h 11",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 4,
+  "count": 3,
   "harvest": {
-    "rows": 106,
-    "announced": 106
+    "rows": 107,
+    "announced": 107
   },
   "horizon": {
     "windowHours": 48,
@@ -19,50 +19,11 @@
   },
   "vessels": [
     {
-      "id": "federal-alster-bec3-trvstn-202612162100",
-      "port": "BEC",
-      "name": "FEDERAL ALSTER",
-      "pilotClass": "B2",
-      "pilotStatus": "Sailing (DDS)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "departure",
-      "movementBadge": "↑ Départ 21:00",
-      "movementTime": "2026-12-16 21:00",
-      "movementTimeEstimated": false,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
-      "draft": "7.3 m",
-      "speed": "12.5 nds",
-      "speedKnots": 12.5,
-      "transitDuration": "0h 44m",
-      "orderTime": "2026-12-16 21:00",
-      "origin": "BEC3",
-      "destination": "TRVSTN",
-      "finalDestination": "SORA - Sorel Ancrage",
-      "waypoint": "BEC3 (Mouvement)",
-      "berthCode": "BEC3",
-      "berthDesc": "Port de Bécancour",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-13T17:25:27.840Z",
-          "orderTime": "2026-12-14 10:00",
-          "origin": "BEC3",
-          "destination": "TRVSTN",
-          "berthCode": "BEC3",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
-    {
       "id": "harbour-express-qbcstn-bec2-202612162235",
       "port": "BEC",
       "name": "HARBOUR EXPRESS",
       "pilotClass": "C0",
-      "pilotStatus": "Dispatched(PAF)",
+      "pilotStatus": "Sailing (DDS)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
@@ -79,7 +40,7 @@
       "origin": "QBCSTN",
       "destination": "BEC2",
       "finalDestination": "BEC2 - Bécancour Q/W2",
-      "waypoint": "IBL (Mouvement)",
+      "waypoint": "QBCSTN (Mouvement)",
       "berthCode": "BEC2",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,

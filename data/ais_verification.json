@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-17T03:30:18.438Z",
-  "checkedLabel": "Auto • 22 h 30",
+  "checkedAt": "2026-12-17T04:14:58.205Z",
+  "checkedLabel": "Auto • 23 h 14",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 51 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 52 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -47,16 +47,16 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 4,
+  "expectedCount": 3,
   "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 51,
+      "vesselsInArea": 52,
       "matched": 0,
       "bySource": {
-        "aishub": 21,
-        "aisstream": 30
+        "aisstream": 31,
+        "aishub": 21
       },
       "error": null
     },
@@ -68,23 +68,6 @@
     }
   },
   "vessels": [
-    {
-      "id": "federal-alster-bec3-trvstn-202612162100",
-      "name": "FEDERAL ALSTER",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
     {
       "id": "harbour-express-qbcstn-bec2-202612162235",
       "name": "HARBOUR EXPRESS",
