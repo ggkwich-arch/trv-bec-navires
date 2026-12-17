@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-17T05:34:35.832Z",
-  "updatedLabel": "Auto • 00 h 34",
+  "updatedAt": "2026-12-17T06:18:47.933Z",
+  "updatedLabel": "Auto • 01 h 18",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 107,
-    "announced": 107
+    "rows": 105,
+    "announced": 105
   },
   "horizon": {
     "windowHours": 48,
@@ -40,7 +40,7 @@
       "origin": "QBCSTN",
       "destination": "BEC2",
       "finalDestination": "BEC2 - Bécancour Q/W2",
-      "waypoint": "QBCSTN (Mouvement)",
+      "waypoint": "QBCSTN (Mouvement) 2026-12-16 22:45",
       "berthCode": "BEC2",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,
@@ -118,7 +118,7 @@
       "origin": "TRVSTN",
       "destination": "BEC4",
       "finalDestination": "BEC4 - Bécancour Q/W4",
-      "waypoint": "SNL (Mouvement)",
+      "waypoint": "SNL (Mouvement) 2026-12-17 00:20",
       "berthCode": "BEC4",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,

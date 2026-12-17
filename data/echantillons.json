@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-17T05:34:35.832Z",
+  "lastRunAt": "2026-12-17T06:18:47.933Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -404,10 +404,10 @@
       "name": "HARBOUR EXPRESS",
       "movement": "arrival",
       "firstSeenAt": "2026-12-15T08:44:05.059Z",
-      "lastSeenAt": "2026-12-17T05:34:35.832Z",
+      "lastSeenAt": "2026-12-17T06:18:47.933Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 52,
+      "observations": 53,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -437,10 +437,10 @@
       "name": "RT HON PAUL J MARTIN",
       "movement": "arrival",
       "firstSeenAt": "2026-12-16T13:33:47.200Z",
-      "lastSeenAt": "2026-12-17T05:34:35.832Z",
+      "lastSeenAt": "2026-12-17T06:18:47.933Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 25,
+      "observations": 26,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -470,10 +470,10 @@
       "name": "NORD BREMEN",
       "movement": "departure",
       "firstSeenAt": "2026-12-17T01:24:20.938Z",
-      "lastSeenAt": "2026-12-17T05:34:35.832Z",
+      "lastSeenAt": "2026-12-17T06:18:47.933Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 7,
+      "observations": 8,
       "tugs": null,
       "tugsSource": null,
       "weather": {
