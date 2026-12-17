@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T15:14:01.617Z",
-  "checkedLabel": "Auto • 10 h 14",
+  "checkedAt": "2026-12-17T15:52:20.077Z",
+  "checkedLabel": "Auto • 10 h 52",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -49,23 +49,23 @@
   "confirmedCount": 1,
   "expectedCount": 2,
   "attributions": [
-    "aisstream.io"
+    "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 58,
+      "vesselsInArea": 57,
       "matched": 1,
       "bySource": {
-        "aisstream": 17,
-        "aishub": 41
+        "aisstream": 36,
+        "aishub": 21
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 22,
-      "matched": 1,
+      "messages": 24,
+      "matched": 0,
       "error": null
     }
   },
@@ -75,16 +75,16 @@
       "name": "RT HON PAUL J MARTIN",
       "mmsi": 316001635,
       "confirmed": true,
-      "lastSeenAt": "2026-12-17T15:12:38.780Z",
-      "lastSeenLabel": "2026-12-17 10 h 12 min 38 s",
-      "aisProvider": "aisstream",
+      "lastSeenAt": "2026-12-17T15:45:38.000Z",
+      "lastSeenLabel": "2026-12-17 10 h 45 min 38 s",
+      "aisProvider": "openwaters",
       "aisSource": "aisstream",
-      "attribution": "aisstream.io",
-      "speedKnots": 6.3,
-      "course": 90,
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
+      "speedKnots": 4.8,
+      "course": 359,
       "navigationalStatus": 0,
-      "distanceKm": 144.5,
-      "etaAt": "2026-12-18T03:35:43.784Z",
+      "distanceKm": 140.5,
+      "etaAt": "2026-12-18T07:33:55.948Z",
       "etaUnavailableReason": null
     },
     {
