@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-17T21:34:07.960Z",
-  "updatedLabel": "Auto • 16 h 34",
+  "updatedAt": "2026-12-17T22:11:21.036Z",
+  "updatedLabel": "Auto • 17 h 11",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 4,
   "harvest": {
-    "rows": 107,
-    "announced": 107
+    "rows": 104,
+    "announced": 104
   },
   "horizon": {
     "windowHours": 48,
     "latestOrderTime": "2026-12-18 11:00",
     "latestOrderLabel": "ven. 18 déc. • 11:00",
-    "latestMovementTime": "2026-12-18 11:12",
-    "latestMovementLabel": "ven. 18 déc. • 11:12",
+    "latestMovementTime": "2026-12-18 11:03",
+    "latestMovementLabel": "ven. 18 déc. • 11:03",
     "covers48h": false,
     "note": "Dernier ordre TRV/BEC publié par e-fiche : ven. 18 déc. • 11:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
@@ -136,7 +136,7 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "federal-power-trva-trv20-202612181100",
+      "id": "federal-power-pora-trv20-202612181100",
       "port": "TRV",
       "name": "FEDERAL POWER",
       "pilotClass": "C2",
@@ -144,17 +144,17 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Arrivée 11:12 (estimée)",
-      "movementTime": "2026-12-18 11:12",
+      "movementBadge": "↓ Arrivée 11:03 (estimée)",
+      "movementTime": "2026-12-18 11:03",
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
       "draft": "8.41 m",
       "speed": "12.5 nds",
       "speedKnots": 12.5,
-      "transitDuration": "0h 12m",
+      "transitDuration": "0h 03m",
       "orderTime": "2026-12-18 11:00",
-      "origin": "TRVA",
+      "origin": "PORA",
       "destination": "TRV20",
       "finalDestination": "TRV20 - T-R B20",
       "waypoint": null,

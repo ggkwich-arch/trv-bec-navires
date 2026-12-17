@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T21:37:08.349Z",
-  "checkedLabel": "Auto • 16 h 37",
+  "checkedAt": "2026-12-17T22:14:21.287Z",
+  "checkedLabel": "Auto • 17 h 14",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -49,23 +49,23 @@
   "confirmedCount": 1,
   "expectedCount": 4,
   "attributions": [
-    "aisstream.io"
+    "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 55,
+      "vesselsInArea": 51,
       "matched": 1,
       "bySource": {
-        "aishub": 46,
-        "aisstream": 9
+        "aishub": 26,
+        "aisstream": 25
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 23,
-      "matched": 1,
+      "messages": 22,
+      "matched": 0,
       "error": null
     }
   },
@@ -75,16 +75,16 @@
       "name": "RT HON PAUL J MARTIN",
       "mmsi": 316001635,
       "confirmed": true,
-      "lastSeenAt": "2026-12-17T21:36:58.444Z",
-      "lastSeenLabel": "2026-12-17 16 h 36 min 58 s",
-      "aisProvider": "aisstream",
+      "lastSeenAt": "2026-12-17T21:58:28.000Z",
+      "lastSeenLabel": "2026-12-17 16 h 58 min 28 s",
+      "aisProvider": "openwaters",
       "aisSource": "aisstream",
-      "attribution": "aisstream.io",
-      "speedKnots": 12.2,
-      "course": 35,
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
+      "speedKnots": 11.9,
+      "course": 70,
       "navigationalStatus": 0,
-      "distanceKm": 48.6,
-      "etaAt": "2026-12-17T23:46:01.955Z",
+      "distanceKm": 39.7,
+      "etaAt": "2026-12-17T23:46:32.926Z",
       "etaUnavailableReason": null
     },
     {
@@ -122,7 +122,7 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "federal-power-trva-trv20-202612181100",
+      "id": "federal-power-pora-trv20-202612181100",
       "name": "FEDERAL POWER",
       "mmsi": null,
       "confirmed": false,
