@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T21:02:30.265Z",
-  "checkedLabel": "Auto • 16 h 02",
+  "checkedAt": "2026-12-17T21:37:08.349Z",
+  "checkedLabel": "Auto • 16 h 37",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -47,25 +47,25 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 1,
-  "expectedCount": 3,
+  "expectedCount": 4,
   "attributions": [
-    "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
+    "aisstream.io"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 57,
+      "vesselsInArea": 55,
       "matched": 1,
       "bySource": {
-        "aisstream": 17,
-        "aishub": 40
+        "aishub": 46,
+        "aisstream": 9
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 29,
-      "matched": 0,
+      "messages": 23,
+      "matched": 1,
       "error": null
     }
   },
@@ -75,16 +75,16 @@
       "name": "RT HON PAUL J MARTIN",
       "mmsi": 316001635,
       "confirmed": true,
-      "lastSeenAt": "2026-12-17T20:58:08.000Z",
-      "lastSeenLabel": "2026-12-17 15 h 58 min 08 s",
-      "aisProvider": "openwaters",
-      "aisSource": "aishub",
-      "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
-      "speedKnots": 12.5,
-      "course": 83,
+      "lastSeenAt": "2026-12-17T21:36:58.444Z",
+      "lastSeenLabel": "2026-12-17 16 h 36 min 58 s",
+      "aisProvider": "aisstream",
+      "aisSource": "aisstream",
+      "attribution": "aisstream.io",
+      "speedKnots": 12.2,
+      "course": 35,
       "navigationalStatus": 0,
-      "distanceKm": 61.8,
-      "etaAt": "2026-12-17T23:38:18.367Z",
+      "distanceKm": 48.6,
+      "etaAt": "2026-12-17T23:46:01.955Z",
       "etaUnavailableReason": null
     },
     {
@@ -107,6 +107,23 @@
     {
       "id": "ginga-endurance-trva-trv13-202612172305",
       "name": "GINGA ENDURANCE",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "federal-power-trva-trv20-202612181100",
+      "name": "FEDERAL POWER",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-17T20:59:29.842Z",
+  "lastRunAt": "2026-12-17T21:34:07.960Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -437,10 +437,10 @@
       "name": "RT HON PAUL J MARTIN",
       "movement": "arrival",
       "firstSeenAt": "2026-12-16T13:33:47.200Z",
-      "lastSeenAt": "2026-12-17T20:59:29.842Z",
+      "lastSeenAt": "2026-12-17T21:34:07.960Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 47,
+      "observations": 48,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -470,10 +470,10 @@
       "name": "NORD BREMEN",
       "movement": "departure",
       "firstSeenAt": "2026-12-17T01:24:20.938Z",
-      "lastSeenAt": "2026-12-17T20:59:29.842Z",
+      "lastSeenAt": "2026-12-17T21:34:07.960Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 29,
+      "observations": 30,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -536,10 +536,10 @@
       "name": "GINGA ENDURANCE",
       "movement": "arrival",
       "firstSeenAt": "2026-12-17T16:27:03.291Z",
-      "lastSeenAt": "2026-12-17T20:59:29.842Z",
+      "lastSeenAt": "2026-12-17T21:34:07.960Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 8,
+      "observations": 9,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -563,6 +563,39 @@
       "movementTimeOrderOnly": false,
       "finalStatus": "Prospect",
       "prospectCount": 1
+    },
+    {
+      "id": "federal-power-arrival-202612181100",
+      "name": "FEDERAL POWER",
+      "movement": "arrival",
+      "firstSeenAt": "2026-12-17T21:34:07.960Z",
+      "lastSeenAt": "2026-12-17T21:34:07.960Z",
+      "present": true,
+      "finalizedAt": null,
+      "observations": 1,
+      "tugs": null,
+      "tugsSource": null,
+      "weather": {
+        "at": "2026-12-18 11:00",
+        "windKmh": 6.9,
+        "gustKmh": 14.4,
+        "windDirDeg": 78,
+        "tempC": -2.6,
+        "precipMm": 0,
+        "source": "Open-Meteo (prévision horaire)"
+      },
+      "port": "TRV",
+      "berthCode": "TRV20",
+      "origin": "TRVA",
+      "destination": "TRV20",
+      "pilotClass": "C2",
+      "draftM": 8.41,
+      "orderTime": "2026-12-18 11:00",
+      "movementTime": "2026-12-18 11:12",
+      "movementTimeEstimated": true,
+      "movementTimeOrderOnly": false,
+      "finalStatus": "Order Confirmed",
+      "prospectCount": 0
     }
   ]
 }
