@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-17T15:49:19.698Z",
-  "updatedLabel": "Auto • 10 h 49",
+  "updatedAt": "2026-12-17T16:27:03.291Z",
+  "updatedLabel": "Auto • 11 h 27",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 2,
+  "count": 3,
   "harvest": {
-    "rows": 103,
-    "announced": 103
+    "rows": 107,
+    "announced": 107
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-17 22:00",
-    "latestOrderLabel": "jeu. 17 déc. • 22:00",
-    "latestMovementTime": "2026-12-17 22:00",
-    "latestMovementLabel": "jeu. 17 déc. • 22:00",
+    "latestOrderTime": "2026-12-17 23:05",
+    "latestOrderLabel": "jeu. 17 déc. • 23:05",
+    "latestMovementTime": "2026-12-17 23:17",
+    "latestMovementLabel": "jeu. 17 déc. • 23:17",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : jeu. 17 déc. • 22:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : jeu. 17 déc. • 23:05 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -90,6 +90,45 @@
           "orderTime": "2026-12-17 16:00",
           "origin": "TRV13",
           "destination": "QBCSTN",
+          "berthCode": "TRV13",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
+      "id": "ginga-endurance-trva-trv13-202612172305",
+      "port": "TRV",
+      "name": "GINGA ENDURANCE",
+      "pilotClass": "C0",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "arrival",
+      "movementBadge": "↓ Arrivée 23:17 (estimée)",
+      "movementTime": "2026-12-17 23:17",
+      "movementTimeEstimated": true,
+      "movementTimeOrderOnly": false,
+      "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
+      "draft": "9.8 m",
+      "speed": "12.5 nds",
+      "speedKnots": 12.5,
+      "transitDuration": "0h 12m",
+      "orderTime": "2026-12-17 23:05",
+      "origin": "TRVA",
+      "destination": "TRV13",
+      "finalDestination": "TRV13 - T-R B13",
+      "waypoint": null,
+      "berthCode": "TRV13",
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-17T16:27:03.291Z",
+          "orderTime": "2026-12-17 23:05",
+          "origin": "TRVA",
+          "destination": "TRV13",
           "berthCode": "TRV13",
           "seeded": false
         }

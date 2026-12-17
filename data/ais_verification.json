@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T15:52:20.077Z",
-  "checkedLabel": "Auto • 10 h 52",
+  "checkedAt": "2026-12-17T16:30:03.603Z",
+  "checkedLabel": "Auto • 11 h 30",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -47,25 +47,25 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 1,
-  "expectedCount": 2,
+  "expectedCount": 3,
   "attributions": [
-    "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
+    "aisstream.io"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 57,
+      "vesselsInArea": 58,
       "matched": 1,
       "bySource": {
-        "aisstream": 36,
-        "aishub": 21
+        "aishub": 38,
+        "aisstream": 20
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 24,
-      "matched": 0,
+      "messages": 30,
+      "matched": 1,
       "error": null
     }
   },
@@ -75,21 +75,38 @@
       "name": "RT HON PAUL J MARTIN",
       "mmsi": 316001635,
       "confirmed": true,
-      "lastSeenAt": "2026-12-17T15:45:38.000Z",
-      "lastSeenLabel": "2026-12-17 10 h 45 min 38 s",
-      "aisProvider": "openwaters",
+      "lastSeenAt": "2026-12-17T16:28:59.034Z",
+      "lastSeenLabel": "2026-12-17 11 h 28 min 59 s",
+      "aisProvider": "aisstream",
       "aisSource": "aisstream",
-      "attribution": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
-      "speedKnots": 4.8,
-      "course": 359,
+      "attribution": "aisstream.io",
+      "speedKnots": 1.4,
+      "course": 346,
       "navigationalStatus": 0,
-      "distanceKm": 140.5,
-      "etaAt": "2026-12-18T07:33:55.948Z",
-      "etaUnavailableReason": null
+      "distanceKm": 135.5,
+      "etaAt": null,
+      "etaUnavailableReason": "presque immobile (1.4 nœuds)"
     },
     {
       "id": "nord-bremen-trv13-qbcstn-202612172200",
       "name": "NORD BREMEN",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "ginga-endurance-trva-trv13-202612172305",
+      "name": "GINGA ENDURANCE",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,

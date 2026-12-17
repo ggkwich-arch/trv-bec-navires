@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-17T15:49:19.698Z",
+  "lastRunAt": "2026-12-17T16:27:03.291Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -386,7 +386,7 @@
       "destination": "BEC4",
       "berthCode": "BEC4",
       "firstSeenAt": "2026-12-16T13:33:47.200Z",
-      "lastSeenAt": "2026-12-17T15:49:19.698Z",
+      "lastSeenAt": "2026-12-17T16:27:03.291Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -413,7 +413,7 @@
       "destination": "QBCSTN",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-17T01:24:20.938Z",
-      "lastSeenAt": "2026-12-17T15:49:19.698Z",
+      "lastSeenAt": "2026-12-17T16:27:03.291Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -458,6 +458,33 @@
         }
       ],
       "missedSinceAt": "2026-12-17T15:11:01.196Z"
+    },
+    {
+      "id": "ginga-endurance-arrival-202612172305",
+      "name": "GINGA ENDURANCE",
+      "movement": "arrival",
+      "port": "TRV",
+      "origin": "TRVA",
+      "destination": "TRV13",
+      "berthCode": "TRV13",
+      "firstSeenAt": "2026-12-17T16:27:03.291Z",
+      "lastSeenAt": "2026-12-17T16:27:03.291Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-17 23:05",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-17T16:27:03.291Z",
+          "orderTime": "2026-12-17 23:05",
+          "origin": "TRVA",
+          "destination": "TRV13",
+          "berthCode": "TRV13",
+          "seeded": false
+        }
+      ]
     }
   ]
 }
