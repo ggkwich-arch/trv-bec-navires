@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-17T00:17:38.259Z",
+  "lastRunAt": "2026-12-17T01:24:20.938Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -162,7 +162,7 @@
       "destination": "TRVSTN",
       "berthCode": "BEC3",
       "firstSeenAt": "2026-12-13T17:25:27.840Z",
-      "lastSeenAt": "2026-12-17T00:17:38.259Z",
+      "lastSeenAt": "2026-12-17T01:24:20.938Z",
       "present": true,
       "closed": false,
       "lastStatus": "Dispatched(PAF)",
@@ -357,11 +357,11 @@
       "destination": "BEC2",
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-15T08:44:05.059Z",
-      "lastSeenAt": "2026-12-17T00:17:38.259Z",
+      "lastSeenAt": "2026-12-17T01:24:20.938Z",
       "present": true,
       "closed": false,
       "lastStatus": "Dispatched(PAF)",
-      "lastOrderTime": "2026-12-16 23:15",
+      "lastOrderTime": "2026-12-16 22:35",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -384,7 +384,7 @@
       "destination": "BEC4",
       "berthCode": "BEC4",
       "firstSeenAt": "2026-12-16T13:33:47.200Z",
-      "lastSeenAt": "2026-12-17T00:17:38.259Z",
+      "lastSeenAt": "2026-12-17T01:24:20.938Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -398,6 +398,33 @@
           "origin": "TRVSTN",
           "destination": "BEC4",
           "berthCode": "BEC4",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "nord-bremen-departure-202612171600",
+      "name": "NORD BREMEN",
+      "movement": "departure",
+      "port": "TRV",
+      "origin": "TRV13",
+      "destination": "QBCSTN",
+      "berthCode": "TRV13",
+      "firstSeenAt": "2026-12-17T01:24:20.938Z",
+      "lastSeenAt": "2026-12-17T01:24:20.938Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-17 16:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-17T01:24:20.938Z",
+          "orderTime": "2026-12-17 16:00",
+          "origin": "TRV13",
+          "destination": "QBCSTN",
+          "berthCode": "TRV13",
           "seeded": false
         }
       ]

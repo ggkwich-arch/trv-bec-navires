@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-17T00:17:38.259Z",
-  "updatedLabel": "Auto • 19 h 17",
+  "updatedAt": "2026-12-17T01:24:20.938Z",
+  "updatedLabel": "Auto • 20 h 24",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 3,
+  "count": 4,
   "harvest": {
-    "rows": 100,
-    "announced": 100
+    "rows": 106,
+    "announced": 106
   },
   "horizon": {
     "windowHours": 48,
@@ -58,7 +58,7 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "harbour-express-qbcstn-bec2-202612162315",
+      "id": "harbour-express-qbcstn-bec2-202612162235",
       "port": "BEC",
       "name": "HARBOUR EXPRESS",
       "pilotClass": "C0",
@@ -66,16 +66,16 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Arrivée 04:37 (estimée)",
-      "movementTime": "2026-12-17 04:37",
+      "movementBadge": "↓ Arrivée 03:50 (estimée)",
+      "movementTime": "2026-12-17 03:50",
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
       "draft": "7.7 m",
       "speed": "11.5 nds",
       "speedKnots": 11.5,
-      "transitDuration": "5h 22m",
-      "orderTime": "2026-12-16 23:15",
+      "transitDuration": "5h 15m",
+      "orderTime": "2026-12-16 22:35",
       "origin": "QBCSTN",
       "destination": "BEC2",
       "finalDestination": "BEC2 - Bécancour Q/W2",
@@ -97,6 +97,45 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
+      "id": "nord-bremen-trv13-qbcstn-202612171600",
+      "port": "TRV",
+      "name": "NORD BREMEN",
+      "pilotClass": "C2",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "departure",
+      "movementBadge": "↑ Départ 16:00",
+      "movementTime": "2026-12-17 16:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": false,
+      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
+      "draft": "10.24 m",
+      "speed": "13 nds",
+      "speedKnots": 13,
+      "transitDuration": "4h 41m",
+      "orderTime": "2026-12-17 16:00",
+      "origin": "TRV13",
+      "destination": "QBCSTN",
+      "finalDestination": "LESSTN - Station Les Escoumins",
+      "waypoint": null,
+      "berthCode": "TRV13",
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-17T01:24:20.938Z",
+          "orderTime": "2026-12-17 16:00",
+          "origin": "TRV13",
+          "destination": "QBCSTN",
+          "berthCode": "TRV13",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
       "id": "rt-hon-paul-j-martin-trvstn-bec4-202612171600",
       "port": "BEC",
       "name": "RT HON PAUL J MARTIN",
@@ -110,7 +149,7 @@
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": true,
       "movementTimeBasis": "Transit non publié par e-fiche : l'heure montrée est l'heure de l'ordre à TRVSTN, l'arrivée au quai reste à déterminer.",
-      "draft": "—",
+      "draft": "7.7 m",
       "speed": "—",
       "speedKnots": null,
       "transitDuration": "—",
