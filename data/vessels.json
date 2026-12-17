@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-17T19:07:31.420Z",
-  "updatedLabel": "Auto • 14 h 07",
+  "updatedAt": "2026-12-17T19:45:18.152Z",
+  "updatedLabel": "Auto • 14 h 45",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 109,
-    "announced": 109
+    "rows": 107,
+    "announced": 107
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "BEC",
       "name": "RT HON PAUL J MARTIN",
       "pilotClass": "A",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",

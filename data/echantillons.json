@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-17T19:07:31.420Z",
+  "lastRunAt": "2026-12-17T19:45:18.152Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -437,10 +437,10 @@
       "name": "RT HON PAUL J MARTIN",
       "movement": "arrival",
       "firstSeenAt": "2026-12-16T13:33:47.200Z",
-      "lastSeenAt": "2026-12-17T19:07:31.420Z",
+      "lastSeenAt": "2026-12-17T19:45:18.152Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 44,
+      "observations": 45,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -462,7 +462,7 @@
       "movementTime": "2026-12-17 18:58",
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
-      "finalStatus": "Order Confirmed",
+      "finalStatus": "Dispatched(PAF)",
       "prospectCount": 1
     },
     {
@@ -470,10 +470,10 @@
       "name": "NORD BREMEN",
       "movement": "departure",
       "firstSeenAt": "2026-12-17T01:24:20.938Z",
-      "lastSeenAt": "2026-12-17T19:07:31.420Z",
+      "lastSeenAt": "2026-12-17T19:45:18.152Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 26,
+      "observations": 27,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -536,10 +536,10 @@
       "name": "GINGA ENDURANCE",
       "movement": "arrival",
       "firstSeenAt": "2026-12-17T16:27:03.291Z",
-      "lastSeenAt": "2026-12-17T19:07:31.420Z",
+      "lastSeenAt": "2026-12-17T19:45:18.152Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 5,
+      "observations": 6,
       "tugs": null,
       "tugsSource": null,
       "weather": {
