@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18T11:46:04.236Z",
-  "updatedLabel": "Auto • 06 h 46",
+  "updatedAt": "2026-12-18T12:22:03.765Z",
+  "updatedLabel": "Auto • 07 h 22",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 4,
   "harvest": {
-    "rows": 88,
-    "announced": 88
+    "rows": 87,
+    "announced": 87
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "TRV",
       "name": "NORD BREMEN",
       "pilotClass": "C2",
-      "pilotStatus": "Dispatched(PAF)",
+      "pilotStatus": "Sailing (DDS)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
@@ -40,7 +40,7 @@
       "origin": "TRV13",
       "destination": "QBCSTN",
       "finalDestination": "LESSTN - Station Les Escoumins",
-      "waypoint": null,
+      "waypoint": "TRV13 (Mouvement) 2026-12-18 06:25",
       "berthCode": "TRV13",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,
@@ -101,7 +101,7 @@
       "port": "TRV",
       "name": "FEDERAL POWER",
       "pilotClass": "C2",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
