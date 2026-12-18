@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-18T18:22:25.622Z",
+  "lastRunAt": "2026-12-18T19:14:41.427Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -499,13 +499,14 @@
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-17T21:34:07.960Z",
       "lastSeenAt": "2026-12-18T18:22:25.622Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Dispatched(PAF)",
       "lastOrderTime": "2026-12-18 11:00",
       "prospectCount": 0,
       "prospectSeeded": false,
-      "prospectEntries": []
+      "prospectEntries": [],
+      "missedSinceAt": "2026-12-18T19:14:41.427Z"
     },
     {
       "id": "rt-hon-paul-j-martin-departure-202612181500",
@@ -516,7 +517,7 @@
       "destination": "QBC52",
       "berthCode": "BEC4",
       "firstSeenAt": "2026-12-18T08:14:59.870Z",
-      "lastSeenAt": "2026-12-18T18:22:25.622Z",
+      "lastSeenAt": "2026-12-18T19:14:41.427Z",
       "present": true,
       "closed": false,
       "lastStatus": "Dispatched(PAF)",
@@ -543,7 +544,7 @@
       "destination": "BEC3",
       "berthCode": "BEC3",
       "firstSeenAt": "2026-12-18T14:54:07.873Z",
-      "lastSeenAt": "2026-12-18T18:22:25.622Z",
+      "lastSeenAt": "2026-12-18T19:14:41.427Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",

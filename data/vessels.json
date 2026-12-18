@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18T18:22:25.622Z",
-  "updatedLabel": "Auto • 13 h 22",
+  "updatedAt": "2026-12-18T19:14:41.427Z",
+  "updatedLabel": "Auto • 14 h 14",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 3,
+  "count": 2,
   "harvest": {
-    "rows": 93,
-    "announced": 93
+    "rows": 91,
+    "announced": 91
   },
   "horizon": {
     "windowHours": 48,
@@ -18,36 +18,6 @@
     "note": "Dernier ordre TRV/BEC publié par e-fiche : sam. 19 déc. • 08:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
-    {
-      "id": "federal-power-pora-trv20-202612181100",
-      "port": "TRV",
-      "name": "FEDERAL POWER",
-      "pilotClass": "C2",
-      "pilotStatus": "Dispatched(PAF)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "arrival",
-      "movementBadge": "↓ Arrivée 11:03 (estimée)",
-      "movementTime": "2026-12-18 11:03",
-      "movementTimeEstimated": true,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
-      "draft": "8.41 m",
-      "speed": "12.5 nds",
-      "speedKnots": 12.5,
-      "transitDuration": "0h 03m",
-      "orderTime": "2026-12-18 11:00",
-      "origin": "PORA",
-      "destination": "TRV20",
-      "finalDestination": "TRV20 - T-R B20",
-      "waypoint": null,
-      "berthCode": "TRV20",
-      "berthDesc": "Port de Trois-Rivières",
-      "prospectCount": 0,
-      "prospectSeeded": false,
-      "prospectEntries": [],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
     {
       "id": "rt-hon-paul-j-martin-bec4-qbc52-202612181700",
       "port": "BEC",
