@@ -1384,6 +1384,17 @@ function layoutBlocks(items) {
   return positioned;
 }
 
+
+// Statut e-fiche en badge court dans le bloc timeline.
+function statusBadgeHTML(v) {
+  const st = String(v.pilotStatus || '');
+  if (/prospect/i.test(st)) return '<span class="tl-flag prospect">Prospect</span>';
+  if (/order confirmed/i.test(st)) return '<span class="tl-flag confirmed">Confirmé</span>';
+  if (/dispatched/i.test(st)) return '<span class="tl-flag dispatched">Dispatched</span>';
+  if (/sailing/i.test(st)) return '<span class="tl-flag sailing">En route</span>';
+  return '';
+}
+
 function timelineBlockHTML(b) {
   const { v, date } = b;
   const isArr = v.movement === 'arrival';
@@ -1408,6 +1419,7 @@ function timelineBlockHTML(b) {
     <span class="tl-block-row2">
       <span class="berth">${v.berthCode}</span>
       ${v.pilotClass && v.pilotClass !== '—' ? `<span class="cls" title="Classe pilote">(${v.pilotClass})</span>` : ''}
+      ${statusBadgeHTML(v)}
       ${prospectBadgeHTML(v)}
       ${adjustBadgeHTML(v)}
       ${tugBadgeHTML(v)}
