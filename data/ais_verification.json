@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-18T13:24:13.442Z",
-  "checkedLabel": "Auto • 08 h 24",
+  "checkedAt": "2026-12-18T14:12:45.015Z",
+  "checkedLabel": "Auto • 09 h 12",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 57 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 58 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -47,22 +47,22 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 4,
+  "expectedCount": 3,
   "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 57,
+      "vesselsInArea": 58,
       "matched": 0,
       "bySource": {
-        "aisstream": 35,
-        "aishub": 22
+        "aisstream": 26,
+        "aishub": 32
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 21,
+      "messages": 24,
       "matched": 0,
       "error": null
     }
@@ -71,23 +71,6 @@
     {
       "id": "nord-bremen-trv13-qbcstn-202612180600",
       "name": "NORD BREMEN",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
-    {
-      "id": "ginga-endurance-trva-trv13-202612180630",
-      "name": "GINGA ENDURANCE",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
