@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-18T01:06:29.002Z",
+  "lastRunAt": "2026-12-18T01:56:25.579Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -387,8 +387,8 @@
       "berthCode": "BEC4",
       "firstSeenAt": "2026-12-16T13:33:47.200Z",
       "lastSeenAt": "2026-12-18T01:06:29.002Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-17 18:15",
       "prospectCount": 1,
@@ -402,7 +402,8 @@
           "berthCode": "BEC4",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-18T01:56:25.579Z"
     },
     {
       "id": "nord-bremen-departure-202612171600",
@@ -413,7 +414,7 @@
       "destination": "QBCSTN",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-17T01:24:20.938Z",
-      "lastSeenAt": "2026-12-18T01:06:29.002Z",
+      "lastSeenAt": "2026-12-18T01:56:25.579Z",
       "present": true,
       "closed": false,
       "lastStatus": "Order Confirmed",
@@ -468,7 +469,7 @@
       "destination": "TRV13",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-17T16:27:03.291Z",
-      "lastSeenAt": "2026-12-18T01:06:29.002Z",
+      "lastSeenAt": "2026-12-18T01:56:25.579Z",
       "present": true,
       "closed": false,
       "lastStatus": "Order Confirmed",
@@ -495,7 +496,7 @@
       "destination": "TRV20",
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-17T21:34:07.960Z",
-      "lastSeenAt": "2026-12-18T01:06:29.002Z",
+      "lastSeenAt": "2026-12-18T01:56:25.579Z",
       "present": true,
       "closed": false,
       "lastStatus": "Order Confirmed",

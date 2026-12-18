@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-18T01:06:29.002Z",
-  "updatedLabel": "Auto • 20 h 06",
+  "updatedAt": "2026-12-18T01:56:25.579Z",
+  "updatedLabel": "Auto • 20 h 56",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 4,
+  "count": 3,
   "harvest": {
     "rows": 101,
     "announced": 101
@@ -18,45 +18,6 @@
     "note": "Dernier ordre TRV/BEC publié par e-fiche : ven. 18 déc. • 11:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
-    {
-      "id": "rt-hon-paul-j-martin-trvstn-bec4-202612171815",
-      "port": "BEC",
-      "name": "RT HON PAUL J MARTIN",
-      "pilotClass": "A",
-      "pilotStatus": "Sailing (DDS)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "arrival",
-      "movementBadge": "↓ Arrivée 18:58 (estimée)",
-      "movementTime": "2026-12-17 18:58",
-      "movementTimeEstimated": true,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
-      "draft": "7.68 m",
-      "speed": "10.5 nds",
-      "speedKnots": 10.5,
-      "transitDuration": "0h 43m",
-      "orderTime": "2026-12-17 18:15",
-      "origin": "TRVSTN",
-      "destination": "BEC4",
-      "finalDestination": "BEC4 - Bécancour Q/W4",
-      "waypoint": "TRVSTN (Mouvement) 2026-12-17 18:15",
-      "berthCode": "BEC4",
-      "berthDesc": "Port de Bécancour",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-16T13:33:47.200Z",
-          "orderTime": "2026-12-17 14:00",
-          "origin": "TRVSTN",
-          "destination": "BEC4",
-          "berthCode": "BEC4",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
     {
       "id": "nord-bremen-trv13-qbcstn-202612180600",
       "port": "TRV",
