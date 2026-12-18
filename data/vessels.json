@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18T17:17:38.936Z",
-  "updatedLabel": "Auto • 12 h 17",
+  "updatedAt": "2026-12-18T17:51:11.282Z",
+  "updatedLabel": "Auto • 12 h 51",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 4,
+  "count": 3,
   "harvest": {
-    "rows": 91,
-    "announced": 91
+    "rows": 89,
+    "announced": 89
   },
   "horizon": {
     "windowHours": 48,
@@ -18,45 +18,6 @@
     "note": "Dernier ordre TRV/BEC publié par e-fiche : sam. 19 déc. • 08:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
-    {
-      "id": "nord-bremen-trv13-qbcstn-202612180600",
-      "port": "TRV",
-      "name": "NORD BREMEN",
-      "pilotClass": "C2",
-      "pilotStatus": "Sailing (DDS)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "departure",
-      "movementBadge": "↑ Départ 06:00",
-      "movementTime": "2026-12-18 06:00",
-      "movementTimeEstimated": false,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
-      "draft": "10.11 m",
-      "speed": "13 nds",
-      "speedKnots": 13,
-      "transitDuration": "4h 49m",
-      "orderTime": "2026-12-18 06:00",
-      "origin": "TRV13",
-      "destination": "QBCSTN",
-      "finalDestination": "LESSTN - Station Les Escoumins",
-      "waypoint": "TRV13 (Mouvement) 2026-12-18 06:25",
-      "berthCode": "TRV13",
-      "berthDesc": "Port de Trois-Rivières",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-17T01:24:20.938Z",
-          "orderTime": "2026-12-17 16:00",
-          "origin": "TRV13",
-          "destination": "QBCSTN",
-          "berthCode": "TRV13",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
     {
       "id": "federal-power-pora-trv20-202612181100",
       "port": "TRV",
