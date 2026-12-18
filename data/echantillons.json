@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-18T16:43:19.883Z",
+  "lastRunAt": "2026-12-18T17:17:38.936Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -470,10 +470,10 @@
       "name": "NORD BREMEN",
       "movement": "departure",
       "firstSeenAt": "2026-12-17T01:24:20.938Z",
-      "lastSeenAt": "2026-12-18T16:43:19.883Z",
+      "lastSeenAt": "2026-12-18T17:17:38.936Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 57,
+      "observations": 58,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -569,10 +569,10 @@
       "name": "FEDERAL POWER",
       "movement": "arrival",
       "firstSeenAt": "2026-12-17T21:34:07.960Z",
-      "lastSeenAt": "2026-12-18T16:43:19.883Z",
+      "lastSeenAt": "2026-12-18T17:17:38.936Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 28,
+      "observations": 29,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -602,10 +602,10 @@
       "name": "RT HON PAUL J MARTIN",
       "movement": "departure",
       "firstSeenAt": "2026-12-18T08:14:59.870Z",
-      "lastSeenAt": "2026-12-18T16:43:19.883Z",
+      "lastSeenAt": "2026-12-18T17:17:38.936Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 13,
+      "observations": 14,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -635,10 +635,10 @@
       "name": "THEO G",
       "movement": "arrival",
       "firstSeenAt": "2026-12-18T14:54:07.873Z",
-      "lastSeenAt": "2026-12-18T16:43:19.883Z",
+      "lastSeenAt": "2026-12-18T17:17:38.936Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 4,
+      "observations": 5,
       "tugs": null,
       "tugsSource": null,
       "weather": {
