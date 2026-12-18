@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18T22:40:36.488Z",
-  "updatedLabel": "Auto • 17 h 40",
+  "updatedAt": "2026-12-18T23:11:11.836Z",
+  "updatedLabel": "Auto • 18 h 11",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 90,
-    "announced": 90
+    "rows": 91,
+    "announced": 91
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "BEC",
       "name": "RT HON PAUL J MARTIN",
       "pilotClass": "A",
-      "pilotStatus": "Dispatched(PAF)",
+      "pilotStatus": "Sailing (DDS)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
@@ -40,7 +40,7 @@
       "origin": "BEC4",
       "destination": "QBC52",
       "finalDestination": "QBC52 - Qbc Quai/Wharf 52",
-      "waypoint": null,
+      "waypoint": "BEC4 (Mouvement) 2026-12-18 17:00",
       "berthCode": "BEC4",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,
