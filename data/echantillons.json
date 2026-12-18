@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-18T09:02:28.222Z",
+  "lastRunAt": "2026-12-18T09:46:50.650Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -470,10 +470,10 @@
       "name": "NORD BREMEN",
       "movement": "departure",
       "firstSeenAt": "2026-12-17T01:24:20.938Z",
-      "lastSeenAt": "2026-12-18T09:02:28.222Z",
+      "lastSeenAt": "2026-12-18T09:46:50.650Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 46,
+      "observations": 47,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -536,10 +536,10 @@
       "name": "GINGA ENDURANCE",
       "movement": "arrival",
       "firstSeenAt": "2026-12-17T16:27:03.291Z",
-      "lastSeenAt": "2026-12-18T09:02:28.222Z",
+      "lastSeenAt": "2026-12-18T09:46:50.650Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 25,
+      "observations": 26,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -569,10 +569,10 @@
       "name": "FEDERAL POWER",
       "movement": "arrival",
       "firstSeenAt": "2026-12-17T21:34:07.960Z",
-      "lastSeenAt": "2026-12-18T09:02:28.222Z",
+      "lastSeenAt": "2026-12-18T09:46:50.650Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 17,
+      "observations": 18,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -602,10 +602,10 @@
       "name": "RT HON PAUL J MARTIN",
       "movement": "departure",
       "firstSeenAt": "2026-12-18T08:14:59.870Z",
-      "lastSeenAt": "2026-12-18T09:02:28.222Z",
+      "lastSeenAt": "2026-12-18T09:46:50.650Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 2,
+      "observations": 3,
       "tugs": null,
       "tugsSource": null,
       "weather": {
