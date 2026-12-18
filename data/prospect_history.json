@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-18T14:09:44.714Z",
+  "lastRunAt": "2026-12-18T14:54:07.873Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -414,7 +414,7 @@
       "destination": "QBCSTN",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-17T01:24:20.938Z",
-      "lastSeenAt": "2026-12-18T14:09:44.714Z",
+      "lastSeenAt": "2026-12-18T14:54:07.873Z",
       "present": true,
       "closed": false,
       "lastStatus": "Sailing (DDS)",
@@ -497,7 +497,7 @@
       "destination": "TRV20",
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-17T21:34:07.960Z",
-      "lastSeenAt": "2026-12-18T14:09:44.714Z",
+      "lastSeenAt": "2026-12-18T14:54:07.873Z",
       "present": true,
       "closed": false,
       "lastStatus": "Dispatched(PAF)",
@@ -515,7 +515,7 @@
       "destination": "QBC52",
       "berthCode": "BEC4",
       "firstSeenAt": "2026-12-18T08:14:59.870Z",
-      "lastSeenAt": "2026-12-18T14:09:44.714Z",
+      "lastSeenAt": "2026-12-18T14:54:07.873Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -529,6 +529,33 @@
           "origin": "BEC4",
           "destination": "QBC52",
           "berthCode": "BEC4",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "theo-g-arrival-202612190800",
+      "name": "THEO G",
+      "movement": "arrival",
+      "port": "BEC",
+      "origin": "TRVSTN",
+      "destination": "BEC3",
+      "berthCode": "BEC3",
+      "firstSeenAt": "2026-12-18T14:54:07.873Z",
+      "lastSeenAt": "2026-12-18T14:54:07.873Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-19 08:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-18T14:54:07.873Z",
+          "orderTime": "2026-12-19 08:00",
+          "origin": "TRVSTN",
+          "destination": "BEC3",
+          "berthCode": "BEC3",
           "seeded": false
         }
       ]

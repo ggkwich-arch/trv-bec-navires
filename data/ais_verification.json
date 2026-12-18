@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-18T14:12:45.015Z",
-  "checkedLabel": "Auto • 09 h 12",
+  "checkedAt": "2026-12-18T14:57:08.208Z",
+  "checkedLabel": "Auto • 09 h 57",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 58 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 56 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -47,16 +47,16 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 3,
+  "expectedCount": 4,
   "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 58,
+      "vesselsInArea": 56,
       "matched": 0,
       "bySource": {
-        "aisstream": 26,
-        "aishub": 32
+        "aishub": 37,
+        "aisstream": 19
       },
       "error": null
     },
@@ -105,6 +105,23 @@
     {
       "id": "rt-hon-paul-j-martin-bec4-qbc52-202612181500",
       "name": "RT HON PAUL J MARTIN",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "theo-g-trvstn-bec3-202612190800",
+      "name": "THEO G",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
