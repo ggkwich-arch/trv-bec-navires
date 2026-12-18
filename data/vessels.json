@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-18T07:13:04.289Z",
-  "updatedLabel": "Auto • 02 h 13",
+  "updatedAt": "2026-12-18T08:14:59.870Z",
+  "updatedLabel": "Auto • 03 h 15",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 3,
+  "count": 4,
   "harvest": {
-    "rows": 93,
-    "announced": 93
+    "rows": 95,
+    "announced": 95
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-18 11:00",
-    "latestOrderLabel": "ven. 18 déc. • 11:00",
-    "latestMovementTime": "2026-12-18 11:03",
-    "latestMovementLabel": "ven. 18 déc. • 11:03",
+    "latestOrderTime": "2026-12-18 15:00",
+    "latestOrderLabel": "ven. 18 déc. • 15:00",
+    "latestMovementTime": "2026-12-18 15:00",
+    "latestMovementLabel": "ven. 18 déc. • 15:00",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : ven. 18 déc. • 11:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : ven. 18 déc. • 15:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -62,7 +62,7 @@
       "port": "TRV",
       "name": "GINGA ENDURANCE",
       "pilotClass": "C0",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
@@ -124,6 +124,45 @@
       "prospectCount": 0,
       "prospectSeeded": false,
       "prospectEntries": [],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
+      "id": "rt-hon-paul-j-martin-bec4-qbc52-202612181500",
+      "port": "BEC",
+      "name": "RT HON PAUL J MARTIN",
+      "pilotClass": "A",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "departure",
+      "movementBadge": "↑ Départ 15:00",
+      "movementTime": "2026-12-18 15:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": false,
+      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
+      "draft": "7 m",
+      "speed": "11.5 nds",
+      "speedKnots": 11.5,
+      "transitDuration": "4h 38m",
+      "orderTime": "2026-12-18 15:00",
+      "origin": "BEC4",
+      "destination": "QBC52",
+      "finalDestination": "QBC52 - Qbc Quai/Wharf 52",
+      "waypoint": null,
+      "berthCode": "BEC4",
+      "berthDesc": "Port de Bécancour",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-18T08:14:59.870Z",
+          "orderTime": "2026-12-18 15:00",
+          "origin": "BEC4",
+          "destination": "QBC52",
+          "berthCode": "BEC4",
+          "seeded": false
+        }
+      ],
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     }
   ]
