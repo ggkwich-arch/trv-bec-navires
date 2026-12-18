@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18T04:11:13.421Z",
-  "updatedLabel": "Auto • 23 h 11",
+  "updatedAt": "2026-12-18T04:54:20.823Z",
+  "updatedLabel": "Auto • 23 h 54",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 94,
-    "announced": 94
+    "rows": 93,
+    "announced": 93
   },
   "horizon": {
     "windowHours": 48,
