@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18T14:54:07.873Z",
-  "updatedLabel": "Auto • 09 h 54",
+  "updatedAt": "2026-12-18T15:29:00.462Z",
+  "updatedLabel": "Auto • 10 h 29",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 4,
   "harvest": {
-    "rows": 89,
-    "announced": 89
+    "rows": 93,
+    "announced": 93
   },
   "horizon": {
     "windowHours": 48,
@@ -88,16 +88,16 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "rt-hon-paul-j-martin-bec4-qbc52-202612181500",
+      "id": "rt-hon-paul-j-martin-bec4-qbc52-202612181700",
       "port": "BEC",
       "name": "RT HON PAUL J MARTIN",
       "pilotClass": "A",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
-      "movementBadge": "↑ Départ 15:00",
-      "movementTime": "2026-12-18 15:00",
+      "movementBadge": "↑ Départ 17:00",
+      "movementTime": "2026-12-18 17:00",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
@@ -105,7 +105,7 @@
       "speed": "11.5 nds",
       "speedKnots": 11.5,
       "transitDuration": "4h 38m",
-      "orderTime": "2026-12-18 15:00",
+      "orderTime": "2026-12-18 17:00",
       "origin": "BEC4",
       "destination": "QBC52",
       "finalDestination": "QBC52 - Qbc Quai/Wharf 52",

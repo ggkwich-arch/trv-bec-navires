@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-18T14:57:08.208Z",
-  "checkedLabel": "Auto • 09 h 57",
+  "checkedAt": "2026-12-18T15:32:00.788Z",
+  "checkedLabel": "Auto • 10 h 32",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 56 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 55 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -52,17 +52,17 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 56,
+      "vesselsInArea": 55,
       "matched": 0,
       "bySource": {
-        "aishub": 37,
-        "aisstream": 19
+        "aishub": 44,
+        "aisstream": 11
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 24,
+      "messages": 17,
       "matched": 0,
       "error": null
     }
@@ -103,7 +103,7 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "rt-hon-paul-j-martin-bec4-qbc52-202612181500",
+      "id": "rt-hon-paul-j-martin-bec4-qbc52-202612181700",
       "name": "RT HON PAUL J MARTIN",
       "mmsi": null,
       "confirmed": false,
