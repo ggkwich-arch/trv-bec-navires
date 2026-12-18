@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-18T21:01:14.070Z",
-  "updatedLabel": "Auto • 16 h 01",
+  "updatedAt": "2026-12-18T22:08:26.148Z",
+  "updatedLabel": "Auto • 17 h 08",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 2,
+  "count": 3,
   "harvest": {
     "rows": 91,
     "announced": 91
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-19 08:00",
-    "latestOrderLabel": "sam. 19 déc. • 08:00",
-    "latestMovementTime": "2026-12-19 08:00",
-    "latestMovementLabel": "sam. 19 déc. • 08:00",
+    "latestOrderTime": "2026-12-19 09:00",
+    "latestOrderLabel": "sam. 19 déc. • 09:00",
+    "latestMovementTime": "2026-12-19 09:00",
+    "latestMovementLabel": "sam. 19 déc. • 09:00",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : sam. 19 déc. • 08:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : sam. 19 déc. • 09:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -79,7 +79,7 @@
       "origin": "TRVSTN",
       "destination": "BEC3",
       "finalDestination": "BEC3 - Bécancour Q/W3",
-      "waypoint": "IRO (Mouvement) 2026-12-18 11:30",
+      "waypoint": "SNL (Mouvement) 2026-12-18 16:00",
       "berthCode": "BEC3",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,
@@ -91,6 +91,45 @@
           "origin": "TRVSTN",
           "destination": "BEC3",
           "berthCode": "BEC3",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
+      "id": "ginga-endurance-trv13-mb56-202612190900",
+      "port": "TRV",
+      "name": "GINGA ENDURANCE",
+      "pilotClass": "C0",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "departure",
+      "movementBadge": "↑ Départ 09:00",
+      "movementTime": "2026-12-19 09:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": false,
+      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
+      "draft": "9 m",
+      "speed": "13 nds",
+      "speedKnots": 13,
+      "transitDuration": "5h 44m",
+      "orderTime": "2026-12-19 09:00",
+      "origin": "TRV13",
+      "destination": "MB56",
+      "finalDestination": "MB56 - Mtl B56",
+      "waypoint": null,
+      "berthCode": "TRV13",
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-18T22:08:26.148Z",
+          "orderTime": "2026-12-19 09:00",
+          "origin": "TRV13",
+          "destination": "MB56",
+          "berthCode": "TRV13",
           "seeded": false
         }
       ],

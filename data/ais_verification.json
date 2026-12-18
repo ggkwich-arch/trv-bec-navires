@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-18T21:04:14.460Z",
-  "checkedLabel": "Auto • 16 h 04",
+  "checkedAt": "2026-12-18T22:11:26.500Z",
+  "checkedLabel": "Auto • 17 h 11",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 52 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 49 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -47,22 +47,22 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 2,
+  "expectedCount": 3,
   "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 52,
+      "vesselsInArea": 49,
       "matched": 0,
       "bySource": {
-        "aishub": 29,
-        "aisstream": 23
+        "aisstream": 24,
+        "aishub": 25
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 21,
+      "messages": 19,
       "matched": 0,
       "error": null
     }
@@ -88,6 +88,23 @@
     {
       "id": "theo-g-trvstn-bec3-202612190800",
       "name": "THEO G",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "ginga-endurance-trv13-mb56-202612190900",
+      "name": "GINGA ENDURANCE",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
