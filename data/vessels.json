@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18T06:11:36.695Z",
-  "updatedLabel": "Auto • 01 h 11",
+  "updatedAt": "2026-12-18T07:13:04.289Z",
+  "updatedLabel": "Auto • 02 h 13",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 95,
-    "announced": 95
+    "rows": 93,
+    "announced": 93
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "TRV",
       "name": "NORD BREMEN",
       "pilotClass": "C2",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
