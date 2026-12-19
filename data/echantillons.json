@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-19T17:36:23.740Z",
+  "lastRunAt": "2026-12-19T18:01:05.784Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -668,10 +668,10 @@
       "name": "GINGA ENDURANCE",
       "movement": "departure",
       "firstSeenAt": "2026-12-18T22:08:26.148Z",
-      "lastSeenAt": "2026-12-19T17:36:23.740Z",
+      "lastSeenAt": "2026-12-19T18:01:05.784Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 34,
+      "observations": 35,
       "tugs": null,
       "tugsSource": null,
       "weather": {
