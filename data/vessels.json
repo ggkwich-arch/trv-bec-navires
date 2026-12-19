@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-19T05:37:47.431Z",
-  "updatedLabel": "Auto • 00 h 37",
+  "updatedAt": "2026-12-19T06:11:54.852Z",
+  "updatedLabel": "Auto • 01 h 11",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 76,
-    "announced": 76
+    "rows": 74,
+    "announced": 74
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-19 09:15",
-    "latestOrderLabel": "sam. 19 déc. • 09:15",
-    "latestMovementTime": "2026-12-19 09:15",
-    "latestMovementLabel": "sam. 19 déc. • 09:15",
+    "latestOrderTime": "2026-12-19 09:05",
+    "latestOrderLabel": "sam. 19 déc. • 09:05",
+    "latestMovementTime": "2026-12-19 09:05",
+    "latestMovementLabel": "sam. 19 déc. • 09:05",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : sam. 19 déc. • 09:15 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : sam. 19 déc. • 09:05 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -58,7 +58,7 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "theo-g-trvstn-bec3-202612190915",
+      "id": "theo-g-trvstn-bec3-202612190905",
       "port": "BEC",
       "name": "THEO G",
       "pilotClass": "C2",
@@ -66,8 +66,8 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Ordre 09:15 · arrivée à déterminer",
-      "movementTime": "2026-12-19 09:15",
+      "movementBadge": "↓ Ordre 09:05 · arrivée à déterminer",
+      "movementTime": "2026-12-19 09:05",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": true,
       "movementTimeBasis": "Transit non publié par e-fiche : l'heure montrée est l'heure de l'ordre à TRVSTN, l'arrivée au quai reste à déterminer.",
@@ -75,11 +75,11 @@
       "speed": "—",
       "speedKnots": null,
       "transitDuration": "—",
-      "orderTime": "2026-12-19 09:15",
+      "orderTime": "2026-12-19 09:05",
       "origin": "TRVSTN",
       "destination": "BEC3",
       "finalDestination": "BEC3 - Bécancour Q/W3",
-      "waypoint": "BOH (Mouvement) 2026-12-18 22:58",
+      "waypoint": "CSC (Mouvement) 2026-12-19 01:03",
       "berthCode": "BEC3",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,
