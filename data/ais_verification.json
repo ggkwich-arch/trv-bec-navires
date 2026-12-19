@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-19T15:03:17.693Z",
-  "checkedLabel": "Auto • 10 h 03",
-  "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 48 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "checkedAt": "2026-12-19T15:33:22.926Z",
+  "checkedLabel": "Auto • 10 h 33",
+  "status": "ok",
+  "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
     [
       [
@@ -46,17 +46,18 @@
     ]
   ],
   "listenSeconds": 180,
-  "confirmedCount": 0,
+  "confirmedCount": 1,
   "expectedCount": 2,
-  "attributions": [],
+  "attributions": [
+    "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
+  ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 48,
-      "matched": 0,
+      "vesselsInArea": 49,
+      "matched": 1,
       "bySource": {
-        "aishub": 47,
-        "aisstream": 1
+        "aishub": 49
       },
       "error": null
     },
@@ -71,19 +72,19 @@
     {
       "id": "ginga-endurance-trv13-mb56-202612190900",
       "name": "GINGA ENDURANCE",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
+      "mmsi": 372916000,
+      "confirmed": true,
+      "lastSeenAt": "2026-12-19T15:07:52.000Z",
+      "lastSeenLabel": "2026-12-19 10 h 07 min 52 s",
+      "aisProvider": "openwaters",
+      "aisSource": "aishub",
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
+      "speedKnots": 11,
+      "course": 276,
+      "navigationalStatus": 0,
+      "distanceKm": 15.1,
       "etaAt": null,
-      "etaUnavailableReason": null
+      "etaUnavailableReason": "départ : pas d’heure d’arrivée à estimer"
     },
     {
       "id": "theo-g-trvstn-bec3-202612190930",
