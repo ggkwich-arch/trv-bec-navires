@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-19T20:17:53.014Z",
-  "checkedLabel": "Auto • 15 h 17",
+  "checkedAt": "2026-12-19T20:51:38.304Z",
+  "checkedLabel": "Auto • 15 h 51",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -74,15 +74,15 @@
       "name": "GINGA ENDURANCE",
       "mmsi": 372916000,
       "confirmed": true,
-      "lastSeenAt": "2026-12-19T20:10:32.000Z",
-      "lastSeenLabel": "2026-12-19 15 h 10 min 32 s",
+      "lastSeenAt": "2026-12-19T20:45:33.000Z",
+      "lastSeenLabel": "2026-12-19 15 h 45 min 33 s",
       "aisProvider": "openwaters",
       "aisSource": "aishub",
       "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
-      "speedKnots": 9.6,
-      "course": 202,
+      "speedKnots": 7.4,
+      "course": 176,
       "navigationalStatus": 0,
-      "distanceKm": 104.9,
+      "distanceKm": 114.1,
       "etaAt": null,
       "etaUnavailableReason": "départ : pas d’heure d’arrivée à estimer"
     }

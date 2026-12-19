@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-19T20:14:52.592Z",
+  "lastRunAt": "2026-12-19T20:48:37.919Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -573,7 +573,7 @@
       "destination": "MB56",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-18T22:08:26.148Z",
-      "lastSeenAt": "2026-12-19T20:14:52.592Z",
+      "lastSeenAt": "2026-12-19T20:48:37.919Z",
       "present": true,
       "closed": false,
       "lastStatus": "Sailing (DDS)",
