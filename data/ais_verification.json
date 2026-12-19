@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-19T12:54:32.744Z",
-  "checkedLabel": "Auto • 07 h 54",
-  "status": "ok",
-  "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
+  "checkedAt": "2026-12-19T13:32:32.513Z",
+  "checkedLabel": "Auto • 08 h 32",
+  "status": "no_data",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 48 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -46,25 +46,23 @@
     ]
   ],
   "listenSeconds": 180,
-  "confirmedCount": 1,
+  "confirmedCount": 0,
   "expectedCount": 2,
-  "attributions": [
-    "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
-  ],
+  "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 49,
-      "matched": 1,
+      "vesselsInArea": 48,
+      "matched": 0,
       "bySource": {
-        "aisstream": 28,
-        "aishub": 21
+        "aisstream": 8,
+        "aishub": 40
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 23,
+      "messages": 27,
       "matched": 0,
       "error": null
     }
@@ -90,18 +88,18 @@
     {
       "id": "theo-g-trvstn-bec3-202612190930",
       "name": "THEO G",
-      "mmsi": 271053634,
-      "confirmed": true,
-      "lastSeenAt": "2026-12-19T12:47:02.000Z",
-      "lastSeenLabel": "2026-12-19 07 h 47 min 02 s",
-      "aisProvider": "openwaters",
-      "aisSource": "aisstream",
-      "attribution": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
-      "speedKnots": 13.7,
-      "course": 37,
-      "navigationalStatus": 0,
-      "distanceKm": 50.8,
-      "etaAt": "2026-12-19T14:47:09.832Z",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
       "etaUnavailableReason": null
     }
   ]
