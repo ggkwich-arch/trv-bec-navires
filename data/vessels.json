@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-19T20:48:37.919Z",
-  "updatedLabel": "Auto • 15 h 48",
+  "updatedAt": "2026-12-19T21:15:07.806Z",
+  "updatedLabel": "Auto • 16 h 15",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 1,
+  "count": 2,
   "harvest": {
     "rows": 65,
     "announced": 65
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-19 09:00",
-    "latestOrderLabel": "sam. 19 déc. • 09:00",
-    "latestMovementTime": "2026-12-19 09:00",
-    "latestMovementLabel": "sam. 19 déc. • 09:00",
+    "latestOrderTime": "2026-12-20 11:30",
+    "latestOrderLabel": "dim. 20 déc. • 11:30",
+    "latestMovementTime": "2026-12-20 11:30",
+    "latestMovementLabel": "dim. 20 déc. • 11:30",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : sam. 19 déc. • 09:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 20 déc. • 11:30 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -52,6 +52,45 @@
           "origin": "TRV13",
           "destination": "MB56",
           "berthCode": "TRV13",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
+      "id": "algoma-endeavour-trvstn-becq-202612201130",
+      "port": "BEC",
+      "name": "ALGOMA ENDEAVOUR",
+      "pilotClass": "A",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "arrival",
+      "movementBadge": "↓ Ordre 11:30 · arrivée à déterminer",
+      "movementTime": "2026-12-20 11:30",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": true,
+      "movementTimeBasis": "Transit non publié par e-fiche : l'heure montrée est l'heure de l'ordre à TRVSTN, l'arrivée au quai reste à déterminer.",
+      "draft": "—",
+      "speed": "—",
+      "speedKnots": null,
+      "transitDuration": "—",
+      "orderTime": "2026-12-20 11:30",
+      "origin": "TRVSTN",
+      "destination": "BECQ",
+      "finalDestination": "BECQ - Bécancour (Quai à confirmer)",
+      "waypoint": "IRO (Mouvement) 2026-12-19 16:00",
+      "berthCode": "BECQ",
+      "berthDesc": "Port de Bécancour",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-19T21:15:07.806Z",
+          "orderTime": "2026-12-20 11:30",
+          "origin": "TRVSTN",
+          "destination": "BECQ",
+          "berthCode": "BECQ",
           "seeded": false
         }
       ],

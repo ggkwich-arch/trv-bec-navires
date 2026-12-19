@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-19T20:48:37.919Z",
+  "lastRunAt": "2026-12-19T21:15:07.806Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -573,7 +573,7 @@
       "destination": "MB56",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-18T22:08:26.148Z",
-      "lastSeenAt": "2026-12-19T20:48:37.919Z",
+      "lastSeenAt": "2026-12-19T21:15:07.806Z",
       "present": true,
       "closed": false,
       "lastStatus": "Sailing (DDS)",
@@ -587,6 +587,33 @@
           "origin": "TRV13",
           "destination": "MB56",
           "berthCode": "TRV13",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "algoma-endeavour-arrival-202612201130",
+      "name": "ALGOMA ENDEAVOUR",
+      "movement": "arrival",
+      "port": "BEC",
+      "origin": "TRVSTN",
+      "destination": "BECQ",
+      "berthCode": "BECQ",
+      "firstSeenAt": "2026-12-19T21:15:07.806Z",
+      "lastSeenAt": "2026-12-19T21:15:07.806Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-20 11:30",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-19T21:15:07.806Z",
+          "orderTime": "2026-12-20 11:30",
+          "origin": "TRVSTN",
+          "destination": "BECQ",
+          "berthCode": "BECQ",
           "seeded": false
         }
       ]
