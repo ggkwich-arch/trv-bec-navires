@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-19T22:42:47.150Z",
-  "updatedLabel": "Auto • 17 h 42",
+  "updatedAt": "2026-12-19T23:10:11.613Z",
+  "updatedLabel": "Auto • 18 h 10",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 4,
   "harvest": {
-    "rows": 69,
-    "announced": 69
+    "rows": 70,
+    "announced": 70
   },
   "horizon": {
     "windowHours": 48,
@@ -19,7 +19,7 @@
   },
   "vessels": [
     {
-      "id": "algoma-endeavour-trvstn-becq-202612201400",
+      "id": "algoma-endeavour-trvstn-becq-202612201300",
       "port": "BEC",
       "name": "ALGOMA ENDEAVOUR",
       "pilotClass": "A",
@@ -27,8 +27,8 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Ordre 14:00 · arrivée à déterminer",
-      "movementTime": "2026-12-20 14:00",
+      "movementBadge": "↓ Ordre 13:00 · arrivée à déterminer",
+      "movementTime": "2026-12-20 13:00",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": true,
       "movementTimeBasis": "Transit non publié par e-fiche : l'heure montrée est l'heure de l'ordre à TRVSTN, l'arrivée au quai reste à déterminer.",
@@ -36,7 +36,7 @@
       "speed": "—",
       "speedKnots": null,
       "transitDuration": "—",
-      "orderTime": "2026-12-20 14:00",
+      "orderTime": "2026-12-20 13:00",
       "origin": "TRVSTN",
       "destination": "BECQ",
       "finalDestination": "BECQ - Bécancour (Quai à confirmer)",
