@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-19T16:37:30.139Z",
-  "checkedLabel": "Auto • 11 h 37",
+  "checkedAt": "2026-12-19T17:11:00.085Z",
+  "checkedLabel": "Auto • 12 h 11",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -47,17 +47,17 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 1,
-  "expectedCount": 2,
+  "expectedCount": 1,
   "attributions": [
     "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 48,
+      "vesselsInArea": 47,
       "matched": 1,
       "bySource": {
-        "aishub": 48
+        "aishub": 47
       },
       "error": null
     },
@@ -74,34 +74,17 @@
       "name": "GINGA ENDURANCE",
       "mmsi": 372916000,
       "confirmed": true,
-      "lastSeenAt": "2026-12-19T16:29:33.000Z",
-      "lastSeenLabel": "2026-12-19 11 h 29 min 33 s",
+      "lastSeenAt": "2026-12-19T17:04:52.000Z",
+      "lastSeenLabel": "2026-12-19 12 h 04 min 52 s",
       "aisProvider": "openwaters",
       "aisSource": "aishub",
       "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
-      "speedKnots": 10.6,
-      "course": 192,
+      "speedKnots": 10.1,
+      "course": 263,
       "navigationalStatus": 0,
-      "distanceKm": 40.5,
+      "distanceKm": 51.6,
       "etaAt": null,
       "etaUnavailableReason": "départ : pas d’heure d’arrivée à estimer"
-    },
-    {
-      "id": "theo-g-trvstn-bec3-202612190930",
-      "name": "THEO G",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
     }
   ]
 }

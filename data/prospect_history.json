@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-19T16:34:29.757Z",
+  "lastRunAt": "2026-12-19T17:07:59.651Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -546,8 +546,8 @@
       "berthCode": "BEC3",
       "firstSeenAt": "2026-12-18T14:54:07.873Z",
       "lastSeenAt": "2026-12-19T16:34:29.757Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-19 09:30",
       "prospectCount": 1,
@@ -561,7 +561,8 @@
           "berthCode": "BEC3",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-19T17:07:59.651Z"
     },
     {
       "id": "ginga-endurance-departure-202612190900",
@@ -572,7 +573,7 @@
       "destination": "MB56",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-18T22:08:26.148Z",
-      "lastSeenAt": "2026-12-19T16:34:29.757Z",
+      "lastSeenAt": "2026-12-19T17:07:59.651Z",
       "present": true,
       "closed": false,
       "lastStatus": "Sailing (DDS)",
