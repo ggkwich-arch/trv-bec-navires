@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-19T12:11:40.871Z",
-  "checkedLabel": "Auto • 07 h 11",
+  "checkedAt": "2026-12-19T12:54:32.744Z",
+  "checkedLabel": "Auto • 07 h 54",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -49,7 +49,7 @@
   "confirmedCount": 1,
   "expectedCount": 2,
   "attributions": [
-    "aisstream.io"
+    "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
   ],
   "sources": {
     "openwaters": {
@@ -57,15 +57,15 @@
       "vesselsInArea": 49,
       "matched": 1,
       "bySource": {
-        "aisstream": 18,
-        "aishub": 31
+        "aisstream": 28,
+        "aishub": 21
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
       "messages": 23,
-      "matched": 2,
+      "matched": 0,
       "error": null
     }
   },
@@ -92,16 +92,16 @@
       "name": "THEO G",
       "mmsi": 271053634,
       "confirmed": true,
-      "lastSeenAt": "2026-12-19T12:10:41.859Z",
-      "lastSeenLabel": "2026-12-19 07 h 10 min 41 s",
-      "aisProvider": "aisstream",
+      "lastSeenAt": "2026-12-19T12:47:02.000Z",
+      "lastSeenLabel": "2026-12-19 07 h 47 min 02 s",
+      "aisProvider": "openwaters",
       "aisSource": "aisstream",
-      "attribution": "aisstream.io",
-      "speedKnots": 9.9,
-      "course": 76,
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
+      "speedKnots": 13.7,
+      "course": 37,
       "navigationalStatus": 0,
-      "distanceKm": 69.2,
-      "etaAt": "2026-12-19T15:57:09.135Z",
+      "distanceKm": 50.8,
+      "etaAt": "2026-12-19T14:47:09.832Z",
       "etaUnavailableReason": null
     }
   ]
