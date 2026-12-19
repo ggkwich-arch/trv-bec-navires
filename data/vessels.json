@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-19T21:45:22.198Z",
-  "updatedLabel": "Auto • 16 h 45",
+  "updatedAt": "2026-12-19T22:13:02.363Z",
+  "updatedLabel": "Auto • 17 h 13",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 5,
   "harvest": {
-    "rows": 70,
-    "announced": 70
+    "rows": 69,
+    "announced": 69
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-20 22:00",
-    "latestOrderLabel": "dim. 20 déc. • 22:00",
-    "latestMovementTime": "2026-12-20 22:00",
-    "latestMovementLabel": "dim. 20 déc. • 22:00",
+    "latestOrderTime": "2026-12-20 21:00",
+    "latestOrderLabel": "dim. 20 déc. • 21:00",
+    "latestMovementTime": "2026-12-20 21:00",
+    "latestMovementLabel": "dim. 20 déc. • 21:00",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 20 déc. • 22:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 20 déc. • 21:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -97,6 +97,45 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
+      "id": "federal-power-trv20-qbcstn-202612201700",
+      "port": "TRV",
+      "name": "FEDERAL POWER",
+      "pilotClass": "C2",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "departure",
+      "movementBadge": "↑ Départ 17:00",
+      "movementTime": "2026-12-20 17:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": false,
+      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
+      "draft": "10.42 m",
+      "speed": "13 nds",
+      "speedKnots": 13,
+      "transitDuration": "4h 40m",
+      "orderTime": "2026-12-20 17:00",
+      "origin": "TRV20",
+      "destination": "QBCSTN",
+      "finalDestination": "LESSTN - Station Les Escoumins",
+      "waypoint": null,
+      "berthCode": "TRV20",
+      "berthDesc": "Port de Trois-Rivières",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-19T21:45:22.198Z",
+          "orderTime": "2026-12-20 22:00",
+          "origin": "TRV20",
+          "destination": "QBCSTN",
+          "berthCode": "TRV20",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
       "id": "federal-kushiro-trv19-qbc50-202612201800",
       "port": "TRV",
       "name": "FEDERAL KUSHIRO",
@@ -169,45 +208,6 @@
           "origin": "TRV10",
           "destination": "QBCSTN",
           "berthCode": "TRV10",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
-    {
-      "id": "federal-power-trv20-qbcstn-202612202200",
-      "port": "TRV",
-      "name": "FEDERAL POWER",
-      "pilotClass": "C2",
-      "pilotStatus": "Prospect",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "departure",
-      "movementBadge": "↑ Départ 22:00",
-      "movementTime": "2026-12-20 22:00",
-      "movementTimeEstimated": false,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
-      "draft": "10.42 m",
-      "speed": "13 nds",
-      "speedKnots": 13,
-      "transitDuration": "4h 55m",
-      "orderTime": "2026-12-20 22:00",
-      "origin": "TRV20",
-      "destination": "QBCSTN",
-      "finalDestination": "LESSTN - Station Les Escoumins",
-      "waypoint": null,
-      "berthCode": "TRV20",
-      "berthDesc": "Port de Trois-Rivières",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-19T21:45:22.198Z",
-          "orderTime": "2026-12-20 22:00",
-          "origin": "TRV20",
-          "destination": "QBCSTN",
-          "berthCode": "TRV20",
           "seeded": false
         }
       ],
