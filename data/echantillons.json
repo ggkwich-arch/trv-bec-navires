@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-19T01:01:03.305Z",
+  "lastRunAt": "2026-12-19T01:51:47.375Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -602,10 +602,10 @@
       "name": "RT HON PAUL J MARTIN",
       "movement": "departure",
       "firstSeenAt": "2026-12-18T08:14:59.870Z",
-      "lastSeenAt": "2026-12-19T01:01:03.305Z",
+      "lastSeenAt": "2026-12-19T01:51:47.375Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 26,
+      "observations": 27,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -635,10 +635,10 @@
       "name": "THEO G",
       "movement": "arrival",
       "firstSeenAt": "2026-12-18T14:54:07.873Z",
-      "lastSeenAt": "2026-12-19T01:01:03.305Z",
+      "lastSeenAt": "2026-12-19T01:51:47.375Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 17,
+      "observations": 18,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -668,10 +668,10 @@
       "name": "GINGA ENDURANCE",
       "movement": "departure",
       "firstSeenAt": "2026-12-18T22:08:26.148Z",
-      "lastSeenAt": "2026-12-19T01:01:03.305Z",
+      "lastSeenAt": "2026-12-19T01:51:47.375Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 6,
+      "observations": 7,
       "tugs": null,
       "tugsSource": null,
       "weather": {
