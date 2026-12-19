@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-19T09:32:16.441Z",
+  "lastRunAt": "2026-12-19T10:08:31.493Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -635,18 +635,18 @@
       "name": "THEO G",
       "movement": "arrival",
       "firstSeenAt": "2026-12-18T14:54:07.873Z",
-      "lastSeenAt": "2026-12-19T09:32:16.441Z",
+      "lastSeenAt": "2026-12-19T10:08:31.493Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 30,
+      "observations": 31,
       "tugs": null,
       "tugsSource": null,
       "weather": {
-        "at": "2026-12-19 09:00",
-        "windKmh": 14.1,
-        "gustKmh": 26.3,
-        "windDirDeg": 338,
-        "tempC": -3.2,
+        "at": "2026-12-19 10:00",
+        "windKmh": 12.8,
+        "gustKmh": 20.2,
+        "windDirDeg": 337,
+        "tempC": -3,
         "precipMm": 0,
         "source": "Open-Meteo (prévision horaire)"
       },
@@ -656,8 +656,8 @@
       "destination": "BEC3",
       "pilotClass": "C2",
       "draftM": null,
-      "orderTime": "2026-12-19 09:05",
-      "movementTime": "2026-12-19 09:05",
+      "orderTime": "2026-12-19 09:45",
+      "movementTime": "2026-12-19 09:45",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": true,
       "finalStatus": "Prospect",
@@ -668,10 +668,10 @@
       "name": "GINGA ENDURANCE",
       "movement": "departure",
       "firstSeenAt": "2026-12-18T22:08:26.148Z",
-      "lastSeenAt": "2026-12-19T09:32:16.441Z",
+      "lastSeenAt": "2026-12-19T10:08:31.493Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 19,
+      "observations": 20,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -679,7 +679,7 @@
         "windKmh": 14.1,
         "gustKmh": 26.3,
         "windDirDeg": 338,
-        "tempC": -3.2,
+        "tempC": -2.9,
         "precipMm": 0,
         "source": "Open-Meteo (prévision horaire)"
       },
@@ -693,7 +693,7 @@
       "movementTime": "2026-12-19 09:00",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": false,
-      "finalStatus": "Prospect",
+      "finalStatus": "Dispatched(PAF)",
       "prospectCount": 1
     }
   ]
