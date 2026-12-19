@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-19T21:15:07.806Z",
+  "lastRunAt": "2026-12-19T21:45:22.198Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -573,7 +573,7 @@
       "destination": "MB56",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-18T22:08:26.148Z",
-      "lastSeenAt": "2026-12-19T21:15:07.806Z",
+      "lastSeenAt": "2026-12-19T21:45:22.198Z",
       "present": true,
       "closed": false,
       "lastStatus": "Sailing (DDS)",
@@ -600,7 +600,7 @@
       "destination": "BECQ",
       "berthCode": "BECQ",
       "firstSeenAt": "2026-12-19T21:15:07.806Z",
-      "lastSeenAt": "2026-12-19T21:15:07.806Z",
+      "lastSeenAt": "2026-12-19T21:45:22.198Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -614,6 +614,87 @@
           "origin": "TRVSTN",
           "destination": "BECQ",
           "berthCode": "BECQ",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "federal-kushiro-departure-202612201800",
+      "name": "FEDERAL KUSHIRO",
+      "movement": "departure",
+      "port": "TRV",
+      "origin": "TRV19",
+      "destination": "QBC50",
+      "berthCode": "TRV19",
+      "firstSeenAt": "2026-12-19T21:45:22.198Z",
+      "lastSeenAt": "2026-12-19T21:45:22.198Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-20 18:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-19T21:45:22.198Z",
+          "orderTime": "2026-12-20 18:00",
+          "origin": "TRV19",
+          "destination": "QBC50",
+          "berthCode": "TRV19",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "federal-satsuki-departure-202612202100",
+      "name": "FEDERAL SATSUKI",
+      "movement": "departure",
+      "port": "TRV",
+      "origin": "TRV10",
+      "destination": "QBCSTN",
+      "berthCode": "TRV10",
+      "firstSeenAt": "2026-12-19T21:45:22.198Z",
+      "lastSeenAt": "2026-12-19T21:45:22.198Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-20 21:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-19T21:45:22.198Z",
+          "orderTime": "2026-12-20 21:00",
+          "origin": "TRV10",
+          "destination": "QBCSTN",
+          "berthCode": "TRV10",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "federal-power-departure-202612202200",
+      "name": "FEDERAL POWER",
+      "movement": "departure",
+      "port": "TRV",
+      "origin": "TRV20",
+      "destination": "QBCSTN",
+      "berthCode": "TRV20",
+      "firstSeenAt": "2026-12-19T21:45:22.198Z",
+      "lastSeenAt": "2026-12-19T21:45:22.198Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-20 22:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-19T21:45:22.198Z",
+          "orderTime": "2026-12-20 22:00",
+          "origin": "TRV20",
+          "destination": "QBCSTN",
+          "berthCode": "TRV20",
           "seeded": false
         }
       ]

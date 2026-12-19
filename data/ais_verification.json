@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-19T21:18:08.075Z",
-  "checkedLabel": "Auto • 16 h 18",
+  "checkedAt": "2026-12-19T21:48:22.636Z",
+  "checkedLabel": "Auto • 16 h 48",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -47,17 +47,17 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 1,
-  "expectedCount": 2,
+  "expectedCount": 5,
   "attributions": [
     "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 51,
+      "vesselsInArea": 49,
       "matched": 1,
       "bySource": {
-        "aishub": 51
+        "aishub": 49
       },
       "error": null
     },
@@ -74,21 +74,72 @@
       "name": "GINGA ENDURANCE",
       "mmsi": 372916000,
       "confirmed": true,
-      "lastSeenAt": "2026-12-19T21:11:12.000Z",
-      "lastSeenLabel": "2026-12-19 16 h 11 min 12 s",
+      "lastSeenAt": "2026-12-19T21:41:22.000Z",
+      "lastSeenLabel": "2026-12-19 16 h 41 min 22 s",
       "aisProvider": "openwaters",
       "aisSource": "aishub",
       "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
-      "speedKnots": 2.8,
-      "course": 220,
+      "speedKnots": 0,
+      "course": 2,
       "navigationalStatus": 0,
-      "distanceKm": 117.4,
+      "distanceKm": 118.2,
       "etaAt": null,
       "etaUnavailableReason": "départ : pas d’heure d’arrivée à estimer"
     },
     {
       "id": "algoma-endeavour-trvstn-becq-202612201130",
       "name": "ALGOMA ENDEAVOUR",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "federal-kushiro-trv19-qbc50-202612201800",
+      "name": "FEDERAL KUSHIRO",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "federal-satsuki-trv10-qbcstn-202612202100",
+      "name": "FEDERAL SATSUKI",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "federal-power-trv20-qbcstn-202612202200",
+      "name": "FEDERAL POWER",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
