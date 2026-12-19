@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-19T22:13:02.363Z",
+  "lastRunAt": "2026-12-19T22:42:47.150Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -574,8 +574,8 @@
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-18T22:08:26.148Z",
       "lastSeenAt": "2026-12-19T22:13:02.363Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-19 09:00",
       "prospectCount": 1,
@@ -589,7 +589,8 @@
           "berthCode": "TRV13",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-19T22:42:47.150Z"
     },
     {
       "id": "algoma-endeavour-arrival-202612201130",
@@ -600,11 +601,11 @@
       "destination": "BECQ",
       "berthCode": "BECQ",
       "firstSeenAt": "2026-12-19T21:15:07.806Z",
-      "lastSeenAt": "2026-12-19T22:13:02.363Z",
+      "lastSeenAt": "2026-12-19T22:42:47.150Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-20 11:30",
+      "lastOrderTime": "2026-12-20 14:00",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -627,7 +628,7 @@
       "destination": "QBC50",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
-      "lastSeenAt": "2026-12-19T22:13:02.363Z",
+      "lastSeenAt": "2026-12-19T22:42:47.150Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -654,7 +655,7 @@
       "destination": "QBCSTN",
       "berthCode": "TRV10",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
-      "lastSeenAt": "2026-12-19T22:13:02.363Z",
+      "lastSeenAt": "2026-12-19T22:42:47.150Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -681,11 +682,11 @@
       "destination": "QBCSTN",
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
-      "lastSeenAt": "2026-12-19T22:13:02.363Z",
+      "lastSeenAt": "2026-12-19T22:42:47.150Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-20 17:00",
+      "lastOrderTime": "2026-12-20 15:00",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
