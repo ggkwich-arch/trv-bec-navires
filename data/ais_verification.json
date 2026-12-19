@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-19T10:42:41.611Z",
-  "checkedLabel": "Auto • 05 h 42",
+  "checkedAt": "2026-12-19T11:11:42.597Z",
+  "checkedLabel": "Auto • 06 h 11",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -54,10 +54,10 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 48,
+      "vesselsInArea": 47,
       "matched": 1,
       "bySource": {
-        "aishub": 48
+        "aishub": 47
       },
       "error": null
     },
@@ -91,16 +91,16 @@
       "name": "THEO G",
       "mmsi": 271053634,
       "confirmed": true,
-      "lastSeenAt": "2026-12-19T10:35:48.000Z",
-      "lastSeenLabel": "2026-12-19 05 h 35 min 48 s",
+      "lastSeenAt": "2026-12-19T11:06:13.000Z",
+      "lastSeenLabel": "2026-12-19 06 h 06 min 13 s",
       "aisProvider": "openwaters",
       "aisSource": "aishub",
       "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
-      "speedKnots": 13.9,
-      "course": 37,
+      "speedKnots": 13.7,
+      "course": 26,
       "navigationalStatus": 0,
-      "distanceKm": 101.7,
-      "etaAt": "2026-12-19T14:32:50.229Z",
+      "distanceKm": 91.2,
+      "etaAt": "2026-12-19T14:41:53.045Z",
       "etaUnavailableReason": null
     }
   ]
