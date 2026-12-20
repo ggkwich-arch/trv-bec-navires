@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-20T07:26:26.742Z",
-  "checkedLabel": "Auto • 02 h 26",
-  "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 48 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "checkedAt": "2026-12-20T08:09:52.510Z",
+  "checkedLabel": "Auto • 03 h 09",
+  "status": "ok",
+  "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
     [
       [
@@ -46,23 +46,25 @@
     ]
   ],
   "listenSeconds": 180,
-  "confirmedCount": 0,
+  "confirmedCount": 1,
   "expectedCount": 4,
-  "attributions": [],
+  "attributions": [
+    "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
+  ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 48,
-      "matched": 0,
+      "vesselsInArea": 49,
+      "matched": 1,
       "bySource": {
-        "aishub": 29,
-        "aisstream": 19
+        "aishub": 21,
+        "aisstream": 28
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 21,
+      "messages": 3,
       "matched": 0,
       "error": null
     }
@@ -71,18 +73,18 @@
     {
       "id": "algoma-endeavour-trvstn-becq-202612201245",
       "name": "ALGOMA ENDEAVOUR",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
+      "mmsi": 316017110,
+      "confirmed": true,
+      "lastSeenAt": "2026-12-20T08:01:05.000Z",
+      "lastSeenLabel": "2026-12-20 03 h 01 min 05 s",
+      "aisProvider": "openwaters",
+      "aisSource": "aishub",
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
+      "speedKnots": 9.9,
+      "course": 44,
+      "navigationalStatus": 0,
+      "distanceKm": 157.7,
+      "etaAt": "2026-12-20T16:37:09.068Z",
       "etaUnavailableReason": null
     },
     {
