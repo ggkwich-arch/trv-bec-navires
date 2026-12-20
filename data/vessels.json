@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20T16:01:01.805Z",
-  "updatedLabel": "Auto • 11 h 01",
+  "updatedAt": "2026-12-20T16:53:42.798Z",
+  "updatedLabel": "Auto • 11 h 53",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 77,
-    "announced": 77
+    "rows": 76,
+    "announced": 76
   },
   "horizon": {
     "windowHours": 48,
@@ -62,7 +62,7 @@
       "port": "TRV",
       "name": "FEDERAL POWER",
       "pilotClass": "C2",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
