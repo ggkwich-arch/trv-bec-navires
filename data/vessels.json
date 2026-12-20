@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20T14:05:33.807Z",
-  "updatedLabel": "Auto • 09 h 05",
+  "updatedAt": "2026-12-20T14:52:04.251Z",
+  "updatedLabel": "Auto • 09 h 52",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 69,
-    "announced": 69
+    "rows": 74,
+    "announced": 74
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "TRV",
       "name": "FEDERAL KUSHIRO",
       "pilotClass": "B1",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
@@ -62,7 +62,7 @@
       "port": "TRV",
       "name": "FEDERAL POWER",
       "pilotClass": "C2",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
