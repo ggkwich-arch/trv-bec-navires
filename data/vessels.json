@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20T12:21:18.695Z",
-  "updatedLabel": "Auto • 07 h 21",
+  "updatedAt": "2026-12-20T13:16:33.133Z",
+  "updatedLabel": "Auto • 08 h 16",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 4,
+  "count": 3,
   "harvest": {
-    "rows": 67,
-    "announced": 67
+    "rows": 65,
+    "announced": 65
   },
   "horizon": {
     "windowHours": 48,
@@ -18,45 +18,6 @@
     "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 20 déc. • 21:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
-    {
-      "id": "algoma-endeavour-trvstn-becq-202612201320",
-      "port": "BEC",
-      "name": "ALGOMA ENDEAVOUR",
-      "pilotClass": "A",
-      "pilotStatus": "Prospect",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "arrival",
-      "movementBadge": "↓ Ordre 13:20 · arrivée à déterminer",
-      "movementTime": "2026-12-20 13:20",
-      "movementTimeEstimated": false,
-      "movementTimeOrderOnly": true,
-      "movementTimeBasis": "Transit non publié par e-fiche : l'heure montrée est l'heure de l'ordre à TRVSTN, l'arrivée au quai reste à déterminer.",
-      "draft": "—",
-      "speed": "—",
-      "speedKnots": null,
-      "transitDuration": "—",
-      "orderTime": "2026-12-20 13:20",
-      "origin": "TRVSTN",
-      "destination": "BECQ",
-      "finalDestination": "BECQ - Bécancour (Quai à confirmer)",
-      "waypoint": "CSC (Mouvement) 2026-12-20 05:07",
-      "berthCode": "BECQ",
-      "berthDesc": "Port de Bécancour",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-19T21:15:07.806Z",
-          "orderTime": "2026-12-20 11:30",
-          "origin": "TRVSTN",
-          "destination": "BECQ",
-          "berthCode": "BECQ",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
     {
       "id": "federal-kushiro-trv19-qbc50-202612201400",
       "port": "TRV",
