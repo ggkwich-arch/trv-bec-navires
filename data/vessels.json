@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20T20:22:25.472Z",
-  "updatedLabel": "Auto • 15 h 22",
+  "updatedAt": "2026-12-20T21:16:16.546Z",
+  "updatedLabel": "Auto • 16 h 16",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 4,
+  "count": 3,
   "harvest": {
-    "rows": 77,
-    "announced": 77
+    "rows": 75,
+    "announced": 75
   },
   "horizon": {
     "windowHours": 48,
@@ -62,7 +62,7 @@
       "port": "TRV",
       "name": "FEDERAL POWER",
       "pilotClass": "C2",
-      "pilotStatus": "Dispatched(PAF)",
+      "pilotStatus": "Sailing (DDS)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
@@ -79,7 +79,7 @@
       "origin": "TRV20",
       "destination": "QBCSTN",
       "finalDestination": "LESSTN - Station Les Escoumins",
-      "waypoint": null,
+      "waypoint": "TRV20 (Mouvement) 2026-12-20 15:20",
       "berthCode": "TRV20",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,
@@ -91,45 +91,6 @@
           "origin": "TRV20",
           "destination": "QBCSTN",
           "berthCode": "TRV20",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
-    {
-      "id": "federal-satsuki-trv10-qbcstn-202612202100",
-      "port": "TRV",
-      "name": "FEDERAL SATSUKI",
-      "pilotClass": "B2",
-      "pilotStatus": "Prospect",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "departure",
-      "movementBadge": "↑ Départ 21:00",
-      "movementTime": "2026-12-20 21:00",
-      "movementTimeEstimated": false,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
-      "draft": "6 m",
-      "speed": "13 nds",
-      "speedKnots": 13,
-      "transitDuration": "4h 47m",
-      "orderTime": "2026-12-20 21:00",
-      "origin": "TRV10",
-      "destination": "QBCSTN",
-      "finalDestination": "GRDQ - Grande - Anse Quai",
-      "waypoint": null,
-      "berthCode": "TRV10",
-      "berthDesc": "Port de Trois-Rivières",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-19T21:45:22.198Z",
-          "orderTime": "2026-12-20 21:00",
-          "origin": "TRV10",
-          "destination": "QBCSTN",
-          "berthCode": "TRV10",
           "seeded": false
         }
       ],

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-20T20:22:25.472Z",
+  "lastRunAt": "2026-12-20T21:16:16.546Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -629,7 +629,7 @@
       "destination": "QBC50",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
-      "lastSeenAt": "2026-12-20T20:22:25.472Z",
+      "lastSeenAt": "2026-12-20T21:16:16.546Z",
       "present": true,
       "closed": false,
       "lastStatus": "Sailing (DDS)",
@@ -657,7 +657,7 @@
       "berthCode": "TRV10",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
       "lastSeenAt": "2026-12-20T20:22:25.472Z",
-      "present": true,
+      "present": false,
       "closed": false,
       "lastStatus": "Prospect",
       "lastOrderTime": "2026-12-20 21:00",
@@ -672,7 +672,8 @@
           "berthCode": "TRV10",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-20T21:16:16.546Z"
     },
     {
       "id": "federal-power-departure-202612202200",
@@ -683,10 +684,10 @@
       "destination": "QBCSTN",
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
-      "lastSeenAt": "2026-12-20T20:22:25.472Z",
+      "lastSeenAt": "2026-12-20T21:16:16.546Z",
       "present": true,
       "closed": false,
-      "lastStatus": "Dispatched(PAF)",
+      "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-20 15:00",
       "prospectCount": 1,
       "prospectSeeded": false,
@@ -710,7 +711,7 @@
       "destination": "TRVSTN",
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-20T17:39:42.799Z",
-      "lastSeenAt": "2026-12-20T20:22:25.472Z",
+      "lastSeenAt": "2026-12-20T21:16:16.546Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
