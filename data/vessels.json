@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-20T16:53:42.798Z",
-  "updatedLabel": "Auto • 11 h 53",
+  "updatedAt": "2026-12-20T17:39:42.799Z",
+  "updatedLabel": "Auto • 12 h 39",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 3,
+  "count": 4,
   "harvest": {
-    "rows": 76,
-    "announced": 76
+    "rows": 84,
+    "announced": 84
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-20 21:00",
-    "latestOrderLabel": "dim. 20 déc. • 21:00",
-    "latestMovementTime": "2026-12-20 21:00",
-    "latestMovementLabel": "dim. 20 déc. • 21:00",
+    "latestOrderTime": "2026-12-21 10:00",
+    "latestOrderLabel": "lun. 21 déc. • 10:00",
+    "latestMovementTime": "2026-12-21 10:00",
+    "latestMovementLabel": "lun. 21 déc. • 10:00",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 20 déc. • 21:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : lun. 21 déc. • 10:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -130,6 +130,45 @@
           "origin": "TRV10",
           "destination": "QBCSTN",
           "berthCode": "TRV10",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+    },
+    {
+      "id": "harbour-express-bec2-trvstn-202612211000",
+      "port": "BEC",
+      "name": "HARBOUR EXPRESS",
+      "pilotClass": "C0",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "departure",
+      "movementBadge": "↑ Départ 10:00",
+      "movementTime": "2026-12-21 10:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": false,
+      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
+      "draft": "6.2 m",
+      "speed": "12 nds",
+      "speedKnots": 12,
+      "transitDuration": "0h 46m",
+      "orderTime": "2026-12-21 10:00",
+      "origin": "BEC2",
+      "destination": "TRVSTN",
+      "finalDestination": "TCYQ - Tracy Quai/Wharf",
+      "waypoint": null,
+      "berthCode": "BEC2",
+      "berthDesc": "Port de Bécancour",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-20T17:39:42.799Z",
+          "orderTime": "2026-12-21 10:00",
+          "origin": "BEC2",
+          "destination": "TRVSTN",
+          "berthCode": "BEC2",
           "seeded": false
         }
       ],

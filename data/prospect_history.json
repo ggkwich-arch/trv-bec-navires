@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-20T16:53:42.798Z",
+  "lastRunAt": "2026-12-20T17:39:42.799Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -629,7 +629,7 @@
       "destination": "QBC50",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
-      "lastSeenAt": "2026-12-20T16:53:42.798Z",
+      "lastSeenAt": "2026-12-20T17:39:42.799Z",
       "present": true,
       "closed": false,
       "lastStatus": "Dispatched(PAF)",
@@ -656,7 +656,7 @@
       "destination": "QBCSTN",
       "berthCode": "TRV10",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
-      "lastSeenAt": "2026-12-20T16:53:42.798Z",
+      "lastSeenAt": "2026-12-20T17:39:42.799Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -683,7 +683,7 @@
       "destination": "QBCSTN",
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
-      "lastSeenAt": "2026-12-20T16:53:42.798Z",
+      "lastSeenAt": "2026-12-20T17:39:42.799Z",
       "present": true,
       "closed": false,
       "lastStatus": "Dispatched(PAF)",
@@ -697,6 +697,33 @@
           "origin": "TRV20",
           "destination": "QBCSTN",
           "berthCode": "TRV20",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "harbour-express-departure-202612211000",
+      "name": "HARBOUR EXPRESS",
+      "movement": "departure",
+      "port": "BEC",
+      "origin": "BEC2",
+      "destination": "TRVSTN",
+      "berthCode": "BEC2",
+      "firstSeenAt": "2026-12-20T17:39:42.799Z",
+      "lastSeenAt": "2026-12-20T17:39:42.799Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-21 10:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-20T17:39:42.799Z",
+          "orderTime": "2026-12-21 10:00",
+          "origin": "BEC2",
+          "destination": "TRVSTN",
+          "berthCode": "BEC2",
           "seeded": false
         }
       ]
