@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-20T10:58:01.662Z",
-  "checkedLabel": "Auto • 05 h 58",
+  "checkedAt": "2026-12-20T11:24:10.701Z",
+  "checkedLabel": "Auto • 06 h 24",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -54,10 +54,10 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 48,
+      "vesselsInArea": 49,
       "matched": 1,
       "bySource": {
-        "aishub": 48
+        "aishub": 49
       },
       "error": null
     },
@@ -74,16 +74,16 @@
       "name": "ALGOMA ENDEAVOUR",
       "mmsi": 316017110,
       "confirmed": true,
-      "lastSeenAt": "2026-12-20T10:53:16.000Z",
-      "lastSeenLabel": "2026-12-20 05 h 53 min 16 s",
+      "lastSeenAt": "2026-12-20T11:18:57.000Z",
+      "lastSeenLabel": "2026-12-20 06 h 18 min 57 s",
       "aisProvider": "openwaters",
       "aisSource": "aishub",
       "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
-      "speedKnots": 5.6,
-      "course": 57,
+      "speedKnots": 5.9,
+      "course": 358,
       "navigationalStatus": 0,
-      "distanceKm": 143.8,
-      "etaAt": "2026-12-21T00:45:11.149Z",
+      "distanceKm": 139.9,
+      "etaAt": "2026-12-21T00:07:09.177Z",
       "etaUnavailableReason": null
     },
     {
