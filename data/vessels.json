@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20T19:11:12.323Z",
-  "updatedLabel": "Auto • 14 h 11",
+  "updatedAt": "2026-12-20T19:45:53.375Z",
+  "updatedLabel": "Auto • 14 h 45",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 4,
   "harvest": {
-    "rows": 80,
-    "announced": 80
+    "rows": 78,
+    "announced": 78
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "TRV",
       "name": "FEDERAL KUSHIRO",
       "pilotClass": "B1",
-      "pilotStatus": "Dispatched(PAF)",
+      "pilotStatus": "Sailing (DDS)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
@@ -40,7 +40,7 @@
       "origin": "TRV19",
       "destination": "QBC50",
       "finalDestination": "QBC50 - Qbc Quai/Wharf 50",
-      "waypoint": null,
+      "waypoint": "TRV19 (Mouvement) 2026-12-20 14:00",
       "berthCode": "TRV19",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,
