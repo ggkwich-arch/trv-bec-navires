@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-20T09:22:15.536Z",
-  "checkedLabel": "Auto • 04 h 22",
+  "checkedAt": "2026-12-20T09:57:34.549Z",
+  "checkedLabel": "Auto • 04 h 57",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -54,10 +54,10 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 50,
+      "vesselsInArea": 49,
       "matched": 1,
       "bySource": {
-        "aishub": 50
+        "aishub": 49
       },
       "error": null
     },
@@ -74,17 +74,17 @@
       "name": "ALGOMA ENDEAVOUR",
       "mmsi": 316017110,
       "confirmed": true,
-      "lastSeenAt": "2026-12-20T09:16:56.000Z",
-      "lastSeenLabel": "2026-12-20 04 h 16 min 56 s",
+      "lastSeenAt": "2026-12-20T09:52:36.000Z",
+      "lastSeenLabel": "2026-12-20 04 h 52 min 36 s",
       "aisProvider": "openwaters",
       "aisSource": "aishub",
       "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
-      "speedKnots": 5.4,
-      "course": 76,
+      "speedKnots": 0.9,
+      "course": 88,
       "navigationalStatus": 0,
-      "distanceKm": 146.2,
-      "etaAt": "2026-12-20T23:54:03.789Z",
-      "etaUnavailableReason": null
+      "distanceKm": 144.8,
+      "etaAt": null,
+      "etaUnavailableReason": "presque immobile (0.9 nœuds)"
     },
     {
       "id": "federal-kushiro-trv19-qbc50-202612201400",
