@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-21T11:10:17.867Z",
+  "lastRunAt": "2026-12-21T11:55:45.512Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -657,7 +657,7 @@
       "destination": "QBCSTN",
       "berthCode": "TRV10",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
-      "lastSeenAt": "2026-12-21T11:10:17.867Z",
+      "lastSeenAt": "2026-12-21T11:55:45.512Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -721,7 +721,7 @@
       "destination": "TRVSTN",
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-20T17:39:42.799Z",
-      "lastSeenAt": "2026-12-21T11:10:17.867Z",
+      "lastSeenAt": "2026-12-21T11:55:45.512Z",
       "present": true,
       "closed": false,
       "lastStatus": "Dispatched(PAF)",
@@ -748,7 +748,7 @@
       "destination": "SNOA",
       "berthCode": "BEC3",
       "firstSeenAt": "2026-12-20T22:00:23.633Z",
-      "lastSeenAt": "2026-12-21T11:10:17.867Z",
+      "lastSeenAt": "2026-12-21T11:55:45.512Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
