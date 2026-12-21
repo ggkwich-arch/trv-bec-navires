@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-21T10:21:49.673Z",
-  "updatedLabel": "Auto • 05 h 21",
+  "updatedAt": "2026-12-21T11:10:17.867Z",
+  "updatedLabel": "Auto • 06 h 10",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 73,
-    "announced": 76
+    "rows": 71,
+    "announced": 71
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "BEC",
       "name": "HARBOUR EXPRESS",
       "pilotClass": "C0",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
