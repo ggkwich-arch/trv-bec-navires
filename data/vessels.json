@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-21T14:31:03.523Z",
-  "updatedLabel": "Auto • 09 h 31",
+  "updatedAt": "2026-12-21T15:23:54.836Z",
+  "updatedLabel": "Auto • 10 h 23",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 69,
-    "announced": 69
+    "rows": 70,
+    "announced": 70
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-21 19:00",
-    "latestOrderLabel": "lun. 21 déc. • 19:00",
-    "latestMovementTime": "2026-12-21 19:00",
-    "latestMovementLabel": "lun. 21 déc. • 19:00",
+    "latestOrderTime": "2026-12-21 22:30",
+    "latestOrderLabel": "lun. 21 déc. • 22:30",
+    "latestMovementTime": "2026-12-21 22:30",
+    "latestMovementLabel": "lun. 21 déc. • 22:30",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : lun. 21 déc. • 19:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : lun. 21 déc. • 22:30 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -39,7 +39,7 @@
       "orderTime": "2026-12-21 10:00",
       "origin": "BEC2",
       "destination": "TRVSTN",
-      "finalDestination": "TCYQ - Tracy Quai/Wharf",
+      "finalDestination": "LANA - Lanoraie Ancrage",
       "waypoint": "BEC2 (Quai) 2026-12-21 10:00",
       "berthCode": "BEC2",
       "berthDesc": "Port de Bécancour",
@@ -105,7 +105,7 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "theo-g-bec3-snoa-202612211900",
+      "id": "theo-g-bec3-snoa-202612212230",
       "port": "BEC",
       "name": "THEO G",
       "pilotClass": "C2",
@@ -113,16 +113,16 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
-      "movementBadge": "↑ Départ 19:00",
-      "movementTime": "2026-12-21 19:00",
+      "movementBadge": "↑ Départ 22:30",
+      "movementTime": "2026-12-21 22:30",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
       "draft": "6.1 m",
       "speed": "12.5 nds",
       "speedKnots": 12.5,
-      "transitDuration": "3h 37m",
-      "orderTime": "2026-12-21 19:00",
+      "transitDuration": "3h 34m",
+      "orderTime": "2026-12-21 22:30",
       "origin": "BEC3",
       "destination": "SNOA",
       "finalDestination": "SNOA - Saint-Nicolas Ancrage",
