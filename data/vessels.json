@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-21T19:33:55.872Z",
-  "updatedLabel": "Auto • 14 h 33",
+  "updatedAt": "2026-12-21T20:14:15.743Z",
+  "updatedLabel": "Auto • 15 h 14",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 73,
-    "announced": 73
+    "rows": 72,
+    "announced": 72
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "TRV",
       "name": "FEDERAL SATSUKI",
       "pilotClass": "B2",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
