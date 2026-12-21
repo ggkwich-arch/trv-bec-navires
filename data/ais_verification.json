@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-21T20:58:45.846Z",
-  "checkedLabel": "Auto • 15 h 58",
-  "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 42 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "checkedAt": "2026-12-21T21:32:50.592Z",
+  "checkedLabel": "Auto • 16 h 32",
+  "status": "ok",
+  "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
     [
       [
@@ -46,23 +46,25 @@
     ]
   ],
   "listenSeconds": 180,
-  "confirmedCount": 0,
-  "expectedCount": 2,
-  "attributions": [],
+  "confirmedCount": 1,
+  "expectedCount": 3,
+  "attributions": [
+    "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
+  ],
   "sources": {
     "openwaters": {
       "ok": true,
       "vesselsInArea": 42,
-      "matched": 0,
+      "matched": 1,
       "bySource": {
-        "aishub": 21,
-        "aisstream": 21
+        "aishub": 29,
+        "aisstream": 13
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 19,
+      "messages": 24,
       "matched": 0,
       "error": null
     }
@@ -101,6 +103,23 @@
       "distanceKm": null,
       "etaAt": null,
       "etaUnavailableReason": null
+    },
+    {
+      "id": "ginga-endurance-trvstn-bec2-202612221300",
+      "name": "GINGA ENDURANCE",
+      "mmsi": 372916000,
+      "confirmed": true,
+      "lastSeenAt": "2026-12-21T21:28:07.000Z",
+      "lastSeenLabel": "2026-12-21 16 h 28 min 07 s",
+      "aisProvider": "openwaters",
+      "aisSource": "aishub",
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
+      "speedKnots": 0,
+      "course": 2,
+      "navigationalStatus": 5,
+      "distanceKm": 127.7,
+      "etaAt": null,
+      "etaUnavailableReason": "amarré selon l’AIS"
     }
   ]
 }

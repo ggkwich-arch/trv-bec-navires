@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-21T20:55:45.394Z",
+  "lastRunAt": "2026-12-21T21:29:50.245Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -866,10 +866,10 @@
       "name": "THEO G",
       "movement": "departure",
       "firstSeenAt": "2026-12-20T22:00:23.633Z",
-      "lastSeenAt": "2026-12-21T20:55:45.394Z",
+      "lastSeenAt": "2026-12-21T21:29:50.245Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 28,
+      "observations": 29,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -899,10 +899,10 @@
       "name": "FEDERAL SATSUKI",
       "movement": "departure",
       "firstSeenAt": "2026-12-21T02:18:23.934Z",
-      "lastSeenAt": "2026-12-21T20:55:45.394Z",
+      "lastSeenAt": "2026-12-21T21:29:50.245Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 23,
+      "observations": 24,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -926,6 +926,39 @@
       "movementTimeOrderOnly": false,
       "finalStatus": "Dispatched(PAF)",
       "prospectCount": 2
+    },
+    {
+      "id": "ginga-endurance-arrival-202612221300",
+      "name": "GINGA ENDURANCE",
+      "movement": "arrival",
+      "firstSeenAt": "2026-12-21T21:29:50.245Z",
+      "lastSeenAt": "2026-12-21T21:29:50.245Z",
+      "present": true,
+      "finalizedAt": null,
+      "observations": 1,
+      "tugs": null,
+      "tugsSource": null,
+      "weather": {
+        "at": "2026-12-22 14:00",
+        "windKmh": 3.6,
+        "gustKmh": 4.3,
+        "windDirDeg": 111,
+        "tempC": -0.6,
+        "precipMm": 0,
+        "source": "Open-Meteo (prévision horaire)"
+      },
+      "port": "BEC",
+      "berthCode": "BEC2",
+      "origin": "TRVSTN",
+      "destination": "BEC2",
+      "pilotClass": "C0",
+      "draftM": 7,
+      "orderTime": "2026-12-22 13:00",
+      "movementTime": "2026-12-22 13:36",
+      "movementTimeEstimated": true,
+      "movementTimeOrderOnly": false,
+      "finalStatus": "Prospect",
+      "prospectCount": 1
     }
   ]
 }
