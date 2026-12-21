@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-21T22:13:33.917Z",
-  "updatedLabel": "Auto • 17 h 13",
+  "updatedAt": "2026-12-21T22:52:02.609Z",
+  "updatedLabel": "Auto • 17 h 52",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 72,
-    "announced": 72
+    "rows": 69,
+    "announced": 69
   },
   "horizon": {
     "windowHours": 48,
@@ -66,24 +66,24 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "theo-g-bec3-snoa-202612212230",
+      "id": "theo-g-bec3-snoa-202612220700",
       "port": "BEC",
       "name": "THEO G",
       "pilotClass": "C2",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
-      "movementBadge": "↑ Départ 22:30",
-      "movementTime": "2026-12-21 22:30",
+      "movementBadge": "↑ Départ 07:00",
+      "movementTime": "2026-12-22 07:00",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
       "draft": "6.1 m",
       "speed": "12.5 nds",
       "speedKnots": 12.5,
-      "transitDuration": "3h 34m",
-      "orderTime": "2026-12-21 22:30",
+      "transitDuration": "3h 36m",
+      "orderTime": "2026-12-22 07:00",
       "origin": "BEC3",
       "destination": "SNOA",
       "finalDestination": "SNOA - Saint-Nicolas Ancrage",
