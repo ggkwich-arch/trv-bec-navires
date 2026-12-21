@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-21T16:08:10.503Z",
+  "lastRunAt": "2026-12-21T16:53:18.481Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -657,7 +657,7 @@
       "destination": "QBCSTN",
       "berthCode": "TRV10",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
-      "lastSeenAt": "2026-12-21T16:08:10.503Z",
+      "lastSeenAt": "2026-12-21T16:53:18.481Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -722,8 +722,8 @@
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-20T17:39:42.799Z",
       "lastSeenAt": "2026-12-21T16:08:10.503Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-21 10:00",
       "prospectCount": 1,
@@ -737,7 +737,8 @@
           "berthCode": "BEC2",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-21T16:53:18.481Z"
     },
     {
       "id": "theo-g-departure-202612211900",
@@ -748,7 +749,7 @@
       "destination": "SNOA",
       "berthCode": "BEC3",
       "firstSeenAt": "2026-12-20T22:00:23.633Z",
-      "lastSeenAt": "2026-12-21T16:08:10.503Z",
+      "lastSeenAt": "2026-12-21T16:53:18.481Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
