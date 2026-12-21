@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-21T16:53:18.481Z",
+  "lastRunAt": "2026-12-21T17:28:52.450Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -866,10 +866,10 @@
       "name": "THEO G",
       "movement": "departure",
       "firstSeenAt": "2026-12-20T22:00:23.633Z",
-      "lastSeenAt": "2026-12-21T16:53:18.481Z",
+      "lastSeenAt": "2026-12-21T17:28:52.450Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 22,
+      "observations": 23,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -899,19 +899,19 @@
       "name": "FEDERAL SATSUKI",
       "movement": "departure",
       "firstSeenAt": "2026-12-21T02:18:23.934Z",
-      "lastSeenAt": "2026-12-21T16:53:18.481Z",
+      "lastSeenAt": "2026-12-21T17:28:52.450Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 17,
+      "observations": 18,
       "tugs": null,
       "tugsSource": null,
       "weather": {
-        "at": "2026-12-21 16:00",
-        "windKmh": 3.1,
-        "gustKmh": 7.9,
-        "windDirDeg": 306,
-        "tempC": -4,
-        "precipMm": 0.4,
+        "at": "2026-12-21 19:00",
+        "windKmh": 6.8,
+        "gustKmh": 9,
+        "windDirDeg": 221,
+        "tempC": -5,
+        "precipMm": 0,
         "source": "Open-Meteo (prévision horaire)"
       },
       "port": "TRV",
@@ -920,11 +920,11 @@
       "destination": "QBCSTN",
       "pilotClass": "B2",
       "draftM": 6,
-      "orderTime": "2026-12-21 16:00",
-      "movementTime": "2026-12-21 16:00",
+      "orderTime": "2026-12-21 19:00",
+      "movementTime": "2026-12-21 19:00",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": false,
-      "finalStatus": "Prospect",
+      "finalStatus": "Order Confirmed",
       "prospectCount": 2
     }
   ]

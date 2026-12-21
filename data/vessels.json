@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-21T16:53:18.481Z",
-  "updatedLabel": "Auto • 11 h 53",
+  "updatedAt": "2026-12-21T17:28:52.450Z",
+  "updatedLabel": "Auto • 12 h 28",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 69,
-    "announced": 69
+    "rows": 72,
+    "announced": 72
   },
   "horizon": {
     "windowHours": 48,
@@ -19,24 +19,24 @@
   },
   "vessels": [
     {
-      "id": "federal-satsuki-trv10-qbcstn-202612211600",
+      "id": "federal-satsuki-trv10-qbcstn-202612211900",
       "port": "TRV",
       "name": "FEDERAL SATSUKI",
       "pilotClass": "B2",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
-      "movementBadge": "↑ Départ 16:00",
-      "movementTime": "2026-12-21 16:00",
+      "movementBadge": "↑ Départ 19:00",
+      "movementTime": "2026-12-21 19:00",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
       "draft": "6 m",
       "speed": "13 nds",
       "speedKnots": 13,
-      "transitDuration": "4h 47m",
-      "orderTime": "2026-12-21 16:00",
+      "transitDuration": "4h 39m",
+      "orderTime": "2026-12-21 19:00",
       "origin": "TRV10",
       "destination": "QBCSTN",
       "finalDestination": "GRDQ - Grande - Anse Quai",
