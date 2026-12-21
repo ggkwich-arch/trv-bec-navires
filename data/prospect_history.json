@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-21T01:12:26.047Z",
+  "lastRunAt": "2026-12-21T02:18:23.934Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -630,8 +630,8 @@
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
       "lastSeenAt": "2026-12-21T01:12:26.047Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-20 14:00",
       "prospectCount": 1,
@@ -645,7 +645,8 @@
           "berthCode": "TRV19",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-21T02:18:23.934Z"
     },
     {
       "id": "federal-satsuki-departure-202612202100",
@@ -656,17 +657,25 @@
       "destination": "QBCSTN",
       "berthCode": "TRV10",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
-      "lastSeenAt": "2026-12-20T20:22:25.472Z",
-      "present": false,
+      "lastSeenAt": "2026-12-21T02:18:23.934Z",
+      "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-20 21:00",
-      "prospectCount": 1,
+      "lastOrderTime": "2026-12-21 16:00",
+      "prospectCount": 2,
       "prospectSeeded": false,
       "prospectEntries": [
         {
           "observedAt": "2026-12-19T21:45:22.198Z",
           "orderTime": "2026-12-20 21:00",
+          "origin": "TRV10",
+          "destination": "QBCSTN",
+          "berthCode": "TRV10",
+          "seeded": false
+        },
+        {
+          "observedAt": "2026-12-21T02:18:23.934Z",
+          "orderTime": "2026-12-21 16:00",
           "origin": "TRV10",
           "destination": "QBCSTN",
           "berthCode": "TRV10",
@@ -685,8 +694,8 @@
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-19T21:45:22.198Z",
       "lastSeenAt": "2026-12-21T01:12:26.047Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-20 15:00",
       "prospectCount": 1,
@@ -700,7 +709,8 @@
           "berthCode": "TRV20",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-21T02:18:23.934Z"
     },
     {
       "id": "harbour-express-departure-202612211000",
@@ -711,7 +721,7 @@
       "destination": "TRVSTN",
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-20T17:39:42.799Z",
-      "lastSeenAt": "2026-12-21T01:12:26.047Z",
+      "lastSeenAt": "2026-12-21T02:18:23.934Z",
       "present": true,
       "closed": false,
       "lastStatus": "Order Confirmed",
@@ -738,7 +748,7 @@
       "destination": "SNOA",
       "berthCode": "BEC3",
       "firstSeenAt": "2026-12-20T22:00:23.633Z",
-      "lastSeenAt": "2026-12-21T01:12:26.047Z",
+      "lastSeenAt": "2026-12-21T02:18:23.934Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",

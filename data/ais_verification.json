@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-21T01:15:26.308Z",
-  "checkedLabel": "Auto • 20 h 15",
+  "checkedAt": "2026-12-21T02:21:24.388Z",
+  "checkedLabel": "Auto • 21 h 21",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 44 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 45 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -47,64 +47,47 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 4,
+  "expectedCount": 3,
   "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 44,
+      "vesselsInArea": 45,
       "matched": 0,
       "bySource": {
-        "aisstream": 28,
-        "aishub": 16
+        "aisstream": 22,
+        "aishub": 23
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 28,
+      "messages": 13,
       "matched": 0,
       "error": null
     }
   },
   "vessels": [
     {
-      "id": "federal-kushiro-trv19-qbc50-202612201400",
-      "name": "FEDERAL KUSHIRO",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
-    {
-      "id": "federal-power-trv20-qbcstn-202612201500",
-      "name": "FEDERAL POWER",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
-    {
       "id": "harbour-express-bec2-trvstn-202612211000",
       "name": "HARBOUR EXPRESS",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "federal-satsuki-trv10-qbcstn-202612211600",
+      "name": "FEDERAL SATSUKI",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
