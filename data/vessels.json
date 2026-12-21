@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20T23:21:30.748Z",
-  "updatedLabel": "Auto • 18 h 21",
+  "updatedAt": "2026-12-20T23:59:12.806Z",
+  "updatedLabel": "Auto • 18 h 59",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 4,
   "harvest": {
-    "rows": 84,
-    "announced": 84
+    "rows": 82,
+    "announced": 82
   },
   "horizon": {
     "windowHours": 48,
@@ -101,7 +101,7 @@
       "port": "BEC",
       "name": "HARBOUR EXPRESS",
       "pilotClass": "C0",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
@@ -118,7 +118,7 @@
       "origin": "BEC2",
       "destination": "TRVSTN",
       "finalDestination": "TCYQ - Tracy Quai/Wharf",
-      "waypoint": null,
+      "waypoint": "BEC2 (Quai) 2026-12-21 10:00",
       "berthCode": "BEC2",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,
