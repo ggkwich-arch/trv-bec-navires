@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-22T05:06:53.045Z",
-  "checkedLabel": "Auto • 00 h 06",
+  "checkedAt": "2026-12-22T05:53:57.659Z",
+  "checkedLabel": "Auto • 00 h 53",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -47,46 +47,29 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 1,
-  "expectedCount": 3,
+  "expectedCount": 2,
   "attributions": [
-    "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
+    "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 43,
+      "vesselsInArea": 45,
       "matched": 1,
       "bySource": {
-        "aisstream": 33,
-        "aishub": 10
+        "aishub": 27,
+        "aisstream": 18
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 21,
+      "messages": 16,
       "matched": 0,
       "error": null
     }
   },
   "vessels": [
-    {
-      "id": "federal-satsuki-trv10-qbcstn-202612211900",
-      "name": "FEDERAL SATSUKI",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
     {
       "id": "theo-g-bec3-snoa-202612220700",
       "name": "THEO G",
@@ -109,11 +92,11 @@
       "name": "GINGA ENDURANCE",
       "mmsi": 372916000,
       "confirmed": true,
-      "lastSeenAt": "2026-12-22T04:49:11.000Z",
-      "lastSeenLabel": "2026-12-21 23 h 49 min 11 s",
+      "lastSeenAt": "2026-12-22T05:49:16.000Z",
+      "lastSeenLabel": "2026-12-22 00 h 49 min 16 s",
       "aisProvider": "openwaters",
-      "aisSource": "aishub",
-      "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
+      "aisSource": "aisstream",
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
       "speedKnots": 0,
       "course": 2,
       "navigationalStatus": 5,

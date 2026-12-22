@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-22T05:03:52.543Z",
-  "updatedLabel": "Auto • 00 h 03",
+  "updatedAt": "2026-12-22T05:50:57.298Z",
+  "updatedLabel": "Auto • 00 h 50",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 3,
+  "count": 2,
   "harvest": {
-    "rows": 65,
-    "announced": 65
+    "rows": 64,
+    "announced": 64
   },
   "horizon": {
     "windowHours": 48,
@@ -18,53 +18,6 @@
     "note": "Dernier ordre TRV/BEC publié par e-fiche : mar. 22 déc. • 10:45 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
-    {
-      "id": "federal-satsuki-trv10-qbcstn-202612211900",
-      "port": "TRV",
-      "name": "FEDERAL SATSUKI",
-      "pilotClass": "B2",
-      "pilotStatus": "Sailing (DDS)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "departure",
-      "movementBadge": "↑ Départ 19:00",
-      "movementTime": "2026-12-21 19:00",
-      "movementTimeEstimated": false,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
-      "draft": "6 m",
-      "speed": "13 nds",
-      "speedKnots": 13,
-      "transitDuration": "4h 39m",
-      "orderTime": "2026-12-21 19:00",
-      "origin": "TRV10",
-      "destination": "QBCSTN",
-      "finalDestination": "GRDQ - Grande - Anse Quai",
-      "waypoint": "TRV10 (Mouvement) 2026-12-21 20:20",
-      "berthCode": "TRV10",
-      "berthDesc": "Port de Trois-Rivières",
-      "prospectCount": 2,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-19T21:45:22.198Z",
-          "orderTime": "2026-12-20 21:00",
-          "origin": "TRV10",
-          "destination": "QBCSTN",
-          "berthCode": "TRV10",
-          "seeded": false
-        },
-        {
-          "observedAt": "2026-12-21T02:18:23.934Z",
-          "orderTime": "2026-12-21 16:00",
-          "origin": "TRV10",
-          "destination": "QBCSTN",
-          "berthCode": "TRV10",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
     {
       "id": "theo-g-bec3-snoa-202612220700",
       "port": "BEC",
