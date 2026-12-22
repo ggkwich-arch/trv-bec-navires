@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-22T00:35:33.225Z",
-  "updatedLabel": "Auto • 19 h 35",
+  "updatedAt": "2026-12-22T01:44:09.668Z",
+  "updatedLabel": "Auto • 20 h 44",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 66,
-    "announced": 66
+    "rows": 70,
+    "announced": 70
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "TRV",
       "name": "FEDERAL SATSUKI",
       "pilotClass": "B2",
-      "pilotStatus": "Dispatched(PAF)",
+      "pilotStatus": "Sailing (DDS)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
@@ -40,7 +40,7 @@
       "origin": "TRV10",
       "destination": "QBCSTN",
       "finalDestination": "GRDQ - Grande - Anse Quai",
-      "waypoint": null,
+      "waypoint": "TRV10 (Mouvement) 2026-12-21 20:20",
       "berthCode": "TRV10",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 2,
