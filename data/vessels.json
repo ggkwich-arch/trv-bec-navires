@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-22T22:27:36.744Z",
-  "updatedLabel": "Auto • 17 h 27",
+  "updatedAt": "2026-12-22T23:00:01.030Z",
+  "updatedLabel": "Auto • 18 h 00",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 1,
   "harvest": {
-    "rows": 66,
-    "announced": 66
+    "rows": 72,
+    "announced": 72
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "BEC",
       "name": "GINGA ENDURANCE",
       "pilotClass": "C0",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
