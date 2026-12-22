@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-22T07:46:24.263Z",
-  "updatedLabel": "Auto • 02 h 46",
+  "updatedAt": "2026-12-22T08:37:42.797Z",
+  "updatedLabel": "Auto • 03 h 37",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 63,
-    "announced": 63
+    "rows": 62,
+    "announced": 62
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "BEC",
       "name": "THEO G",
       "pilotClass": "C2",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
