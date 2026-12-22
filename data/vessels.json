@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-22T15:15:21.509Z",
-  "updatedLabel": "Auto • 10 h 15",
+  "updatedAt": "2026-12-22T16:00:55.211Z",
+  "updatedLabel": "Auto • 11 h 00",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 56,
-    "announced": 56
+    "rows": 53,
+    "announced": 53
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "BEC",
       "name": "THEO G",
       "pilotClass": "C2",
-      "pilotStatus": "Dispatched(PAF)",
+      "pilotStatus": "Sailing (DDS)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
@@ -62,7 +62,7 @@
       "port": "BEC",
       "name": "GINGA ENDURANCE",
       "pilotClass": "C0",
-      "pilotStatus": "Dispatched(PAF)",
+      "pilotStatus": "Sailing (DDS)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
@@ -79,7 +79,7 @@
       "origin": "TRVSTN",
       "destination": "BEC2",
       "finalDestination": "BEC2 - Bécancour Q/W2",
-      "waypoint": "MB57N (Mouvement) 2026-12-22 05:20",
+      "waypoint": "TRVSTN (Mouvement) 2026-12-22 10:15",
       "berthCode": "BEC2",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,

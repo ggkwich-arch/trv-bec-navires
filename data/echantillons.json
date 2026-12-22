@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-22T15:15:21.509Z",
+  "lastRunAt": "2026-12-22T16:00:55.211Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -866,10 +866,10 @@
       "name": "THEO G",
       "movement": "departure",
       "firstSeenAt": "2026-12-20T22:00:23.633Z",
-      "lastSeenAt": "2026-12-22T15:15:21.509Z",
+      "lastSeenAt": "2026-12-22T16:00:55.211Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 51,
+      "observations": 52,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -891,7 +891,7 @@
       "movementTime": "2026-12-22 07:00",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": false,
-      "finalStatus": "Dispatched(PAF)",
+      "finalStatus": "Sailing (DDS)",
       "prospectCount": 1
     },
     {
@@ -932,18 +932,18 @@
       "name": "GINGA ENDURANCE",
       "movement": "arrival",
       "firstSeenAt": "2026-12-21T21:29:50.245Z",
-      "lastSeenAt": "2026-12-22T15:15:21.509Z",
+      "lastSeenAt": "2026-12-22T16:00:55.211Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 23,
+      "observations": 24,
       "tugs": null,
       "tugsSource": null,
       "weather": {
         "at": "2026-12-22 11:00",
-        "windKmh": 4.1,
-        "gustKmh": 11.9,
-        "windDirDeg": 301,
-        "tempC": 0.5,
+        "windKmh": 4.4,
+        "gustKmh": 11.5,
+        "windDirDeg": 251,
+        "tempC": 0.3,
         "precipMm": 0,
         "source": "Open-Meteo (prévision horaire)"
       },
@@ -957,7 +957,7 @@
       "movementTime": "2026-12-22 10:51",
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
-      "finalStatus": "Dispatched(PAF)",
+      "finalStatus": "Sailing (DDS)",
       "prospectCount": 1
     }
   ]
