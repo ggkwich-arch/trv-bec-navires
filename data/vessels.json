@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-22T10:17:04.063Z",
-  "updatedLabel": "Auto • 05 h 17",
+  "updatedAt": "2026-12-22T11:01:03.044Z",
+  "updatedLabel": "Auto • 06 h 01",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 61,
-    "announced": 61
+    "rows": 59,
+    "announced": 59
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-22 10:45",
-    "latestOrderLabel": "mar. 22 déc. • 10:45",
-    "latestMovementTime": "2026-12-22 11:21",
-    "latestMovementLabel": "mar. 22 déc. • 11:21",
+    "latestOrderTime": "2026-12-22 10:15",
+    "latestOrderLabel": "mar. 22 déc. • 10:15",
+    "latestMovementTime": "2026-12-22 10:51",
+    "latestMovementLabel": "mar. 22 déc. • 10:51",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : mar. 22 déc. • 10:45 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : mar. 22 déc. • 10:15 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -58,16 +58,16 @@
       "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
     },
     {
-      "id": "ginga-endurance-trvstn-bec2-202612221045",
+      "id": "ginga-endurance-trvstn-bec2-202612221015",
       "port": "BEC",
       "name": "GINGA ENDURANCE",
       "pilotClass": "C0",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Arrivée 11:21 (estimée)",
-      "movementTime": "2026-12-22 11:21",
+      "movementBadge": "↓ Arrivée 10:51 (estimée)",
+      "movementTime": "2026-12-22 10:51",
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
@@ -75,11 +75,11 @@
       "speed": "12.5 nds",
       "speedKnots": 12.5,
       "transitDuration": "0h 36m",
-      "orderTime": "2026-12-22 10:45",
+      "orderTime": "2026-12-22 10:15",
       "origin": "TRVSTN",
       "destination": "BEC2",
       "finalDestination": "BEC2 - Bécancour Q/W2",
-      "waypoint": null,
+      "waypoint": "MB57N (Mouvement) 2026-12-22 05:20",
       "berthCode": "BEC2",
       "berthDesc": "Port de Bécancour",
       "prospectCount": 1,
