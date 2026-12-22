@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-22T17:29:30.730Z",
+  "lastRunAt": "2026-12-22T21:13:29.132Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -778,8 +778,8 @@
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-21T21:29:50.245Z",
       "lastSeenAt": "2026-12-22T17:29:30.730Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-22 10:15",
       "prospectCount": 1,
@@ -790,6 +790,34 @@
           "orderTime": "2026-12-22 13:00",
           "origin": "TRVSTN",
           "destination": "BEC2",
+          "berthCode": "BEC2",
+          "seeded": false
+        }
+      ],
+      "missedSinceAt": "2026-12-22T21:13:29.132Z"
+    },
+    {
+      "id": "ginga-endurance-departure-202612230700",
+      "name": "GINGA ENDURANCE",
+      "movement": "departure",
+      "port": "BEC",
+      "origin": "BEC2",
+      "destination": "QBCSTN",
+      "berthCode": "BEC2",
+      "firstSeenAt": "2026-12-22T21:13:29.132Z",
+      "lastSeenAt": "2026-12-22T21:13:29.132Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-23 07:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-22T21:13:29.132Z",
+          "orderTime": "2026-12-23 07:00",
+          "origin": "BEC2",
+          "destination": "QBCSTN",
           "berthCode": "BEC2",
           "seeded": false
         }
