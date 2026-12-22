@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-22T03:26:30.241Z",
-  "checkedLabel": "Auto • 22 h 26",
+  "checkedAt": "2026-12-22T04:17:22.545Z",
+  "checkedLabel": "Auto • 23 h 17",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -54,17 +54,17 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 44,
+      "vesselsInArea": 43,
       "matched": 1,
       "bySource": {
-        "aishub": 28,
-        "aisstream": 16
+        "aisstream": 23,
+        "aishub": 20
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 19,
+      "messages": 25,
       "matched": 0,
       "error": null
     }
