@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-23T02:07:09.448Z",
-  "checkedLabel": "Auto • 21 h 07",
+  "checkedAt": "2026-12-23T02:56:09.351Z",
+  "checkedLabel": "Auto • 21 h 56",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -49,22 +49,22 @@
   "confirmedCount": 1,
   "expectedCount": 3,
   "attributions": [
-    "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
+    "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 45,
+      "vesselsInArea": 44,
       "matched": 1,
       "bySource": {
-        "aishub": 18,
-        "aisstream": 27
+        "aishub": 26,
+        "aisstream": 18
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 15,
+      "messages": 17,
       "matched": 0,
       "error": null
     }
@@ -92,11 +92,11 @@
       "name": "BLAIR MCKEIL",
       "mmsi": 316040355,
       "confirmed": true,
-      "lastSeenAt": "2026-12-23T02:01:48.000Z",
-      "lastSeenLabel": "2026-12-22 21 h 01 min 48 s",
+      "lastSeenAt": "2026-12-23T02:37:46.000Z",
+      "lastSeenLabel": "2026-12-22 21 h 37 min 46 s",
       "aisProvider": "openwaters",
-      "aisSource": "aisstream",
-      "attribution": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
+      "aisSource": "aishub",
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
       "speedKnots": 0,
       "course": 247,
       "navigationalStatus": 5,
