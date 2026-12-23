@@ -1,34 +1,34 @@
 {
-  "updatedAt": "2026-12-23T21:22:02.714Z",
-  "updatedLabel": "Auto • 16 h 22",
+  "updatedAt": "2026-12-23T21:58:52.818Z",
+  "updatedLabel": "Auto • 16 h 58",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 1,
   "harvest": {
-    "rows": 87,
-    "announced": 87
+    "rows": 85,
+    "announced": 85
   },
   "horizon": {
     "windowHours": 48,
-    "latestOrderTime": "2026-12-23 21:00",
-    "latestOrderLabel": "mer. 23 déc. • 21:00",
-    "latestMovementTime": "2026-12-23 21:00",
-    "latestMovementLabel": "mer. 23 déc. • 21:00",
+    "latestOrderTime": "2026-12-24 00:00",
+    "latestOrderLabel": "jeu. 24 déc. • 00:00",
+    "latestMovementTime": "2026-12-24 00:00",
+    "latestMovementLabel": "jeu. 24 déc. • 00:00",
     "covers48h": false,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : mer. 23 déc. • 21:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : jeu. 24 déc. • 00:00 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
-      "id": "gadwall-trv9-sora-202612232100",
+      "id": "gadwall-trv9-sora-202612240000",
       "port": "TRV",
       "name": "GADWALL",
       "pilotClass": "C2",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
-      "movementBadge": "↑ Départ 21:00",
-      "movementTime": "2026-12-23 21:00",
+      "movementBadge": "↑ Départ 00:00",
+      "movementTime": "2026-12-24 00:00",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
@@ -36,7 +36,7 @@
       "speed": "13 nds",
       "speedKnots": 13,
       "transitDuration": "2h 31m",
-      "orderTime": "2026-12-23 21:00",
+      "orderTime": "2026-12-24 00:00",
       "origin": "TRV9",
       "destination": "SORA",
       "finalDestination": "SORA - Sorel Ancrage",
