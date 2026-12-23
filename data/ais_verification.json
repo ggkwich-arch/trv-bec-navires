@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-23T17:50:27.270Z",
-  "checkedLabel": "Auto • 12 h 50",
-  "status": "ok",
-  "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
+  "checkedAt": "2026-12-23T18:30:59.441Z",
+  "checkedLabel": "Auto • 13 h 30",
+  "status": "no_data",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 42 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -46,18 +46,16 @@
     ]
   ],
   "listenSeconds": 180,
-  "confirmedCount": 1,
+  "confirmedCount": 0,
   "expectedCount": 2,
-  "attributions": [
-    "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
-  ],
+  "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 43,
-      "matched": 1,
+      "vesselsInArea": 42,
+      "matched": 0,
       "bySource": {
-        "aishub": 43
+        "aishub": 42
       },
       "error": null
     },
@@ -72,19 +70,19 @@
     {
       "id": "blair-mckeil-sor14-trv13-202612231000",
       "name": "BLAIR MCKEIL",
-      "mmsi": 316040355,
-      "confirmed": true,
-      "lastSeenAt": "2026-12-23T17:24:44.000Z",
-      "lastSeenLabel": "2026-12-23 12 h 24 min 44 s",
-      "aisProvider": "openwaters",
-      "aisSource": "aishub",
-      "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
-      "speedKnots": 13.3,
-      "course": 68,
-      "navigationalStatus": 0,
-      "distanceKm": 15.9,
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
       "etaAt": null,
-      "etaUnavailableReason": "signal AIS trop vieux"
+      "etaUnavailableReason": null
     },
     {
       "id": "gadwall-trv9-sora-202612232100",
