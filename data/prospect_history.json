@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-23T00:07:41.749Z",
+  "lastRunAt": "2026-12-23T02:04:09.116Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -805,7 +805,7 @@
       "destination": "QBCSTN",
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-22T21:13:29.132Z",
-      "lastSeenAt": "2026-12-23T00:07:41.749Z",
+      "lastSeenAt": "2026-12-23T02:04:09.116Z",
       "present": true,
       "closed": false,
       "lastStatus": "Order Confirmed",
@@ -819,6 +819,60 @@
           "origin": "BEC2",
           "destination": "QBCSTN",
           "berthCode": "BEC2",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "blair-mckeil-arrival-202612231000",
+      "name": "BLAIR MCKEIL",
+      "movement": "arrival",
+      "port": "TRV",
+      "origin": "SOR14",
+      "destination": "TRV13",
+      "berthCode": "TRV13",
+      "firstSeenAt": "2026-12-23T02:04:09.116Z",
+      "lastSeenAt": "2026-12-23T02:04:09.116Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-23 10:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-23T02:04:09.116Z",
+          "orderTime": "2026-12-23 10:00",
+          "origin": "SOR14",
+          "destination": "TRV13",
+          "berthCode": "TRV13",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "gadwall-departure-202612232100",
+      "name": "GADWALL",
+      "movement": "departure",
+      "port": "TRV",
+      "origin": "TRV9",
+      "destination": "SORA",
+      "berthCode": "TRV9",
+      "firstSeenAt": "2026-12-23T02:04:09.116Z",
+      "lastSeenAt": "2026-12-23T02:04:09.116Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-23 21:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-23T02:04:09.116Z",
+          "orderTime": "2026-12-23 21:00",
+          "origin": "TRV9",
+          "destination": "SORA",
+          "berthCode": "TRV9",
           "seeded": false
         }
       ]

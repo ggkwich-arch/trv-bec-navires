@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-23T00:10:42.071Z",
-  "checkedLabel": "Auto • 19 h 10",
-  "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 44 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "checkedAt": "2026-12-23T02:07:09.448Z",
+  "checkedLabel": "Auto • 21 h 07",
+  "status": "ok",
+  "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
     [
       [
@@ -46,23 +46,25 @@
     ]
   ],
   "listenSeconds": 180,
-  "confirmedCount": 0,
-  "expectedCount": 1,
-  "attributions": [],
+  "confirmedCount": 1,
+  "expectedCount": 3,
+  "attributions": [
+    "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
+  ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 44,
-      "matched": 0,
+      "vesselsInArea": 45,
+      "matched": 1,
       "bySource": {
-        "aisstream": 23,
-        "aishub": 21
+        "aishub": 18,
+        "aisstream": 27
       },
       "error": null
     },
     "aisstream": {
       "ok": true,
-      "messages": 17,
+      "messages": 15,
       "matched": 0,
       "error": null
     }
@@ -71,6 +73,40 @@
     {
       "id": "ginga-endurance-bec2-qbcstn-202612230700",
       "name": "GINGA ENDURANCE",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "blair-mckeil-sor14-trv13-202612231000",
+      "name": "BLAIR MCKEIL",
+      "mmsi": 316040355,
+      "confirmed": true,
+      "lastSeenAt": "2026-12-23T02:01:48.000Z",
+      "lastSeenLabel": "2026-12-22 21 h 01 min 48 s",
+      "aisProvider": "openwaters",
+      "aisSource": "aisstream",
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
+      "speedKnots": 0,
+      "course": 247,
+      "navigationalStatus": 5,
+      "distanceKm": 58.3,
+      "etaAt": null,
+      "etaUnavailableReason": "amarré selon l’AIS"
+    },
+    {
+      "id": "gadwall-trv9-sora-202612232100",
+      "name": "GADWALL",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
