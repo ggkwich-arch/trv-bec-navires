@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-23T14:38:54.772Z",
-  "checkedLabel": "Auto • 09 h 38",
+  "checkedAt": "2026-12-23T16:18:57.092Z",
+  "checkedLabel": "Auto • 11 h 18",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -54,10 +54,10 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 41,
+      "vesselsInArea": 43,
       "matched": 1,
       "bySource": {
-        "aishub": 41
+        "aishub": 43
       },
       "error": null
     },
@@ -91,17 +91,17 @@
       "name": "BLAIR MCKEIL",
       "mmsi": 316040355,
       "confirmed": true,
-      "lastSeenAt": "2026-12-23T14:28:51.000Z",
-      "lastSeenLabel": "2026-12-23 09 h 28 min 51 s",
+      "lastSeenAt": "2026-12-23T16:12:16.000Z",
+      "lastSeenLabel": "2026-12-23 11 h 12 min 16 s",
       "aisProvider": "openwaters",
       "aisSource": "aishub",
       "attribution": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
-      "speedKnots": 0,
-      "course": 247,
-      "navigationalStatus": 5,
-      "distanceKm": 58.3,
-      "etaAt": null,
-      "etaUnavailableReason": "amarré selon l’AIS"
+      "speedKnots": 14.2,
+      "course": 53,
+      "navigationalStatus": 0,
+      "distanceKm": 45.2,
+      "etaAt": "2026-12-23T17:55:23.448Z",
+      "etaUnavailableReason": null
     },
     {
       "id": "gadwall-trv9-sora-202612232100",
