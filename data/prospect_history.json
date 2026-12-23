@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-23T18:27:59.133Z",
+  "lastRunAt": "2026-12-23T19:30:51.387Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -834,8 +834,8 @@
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-23T02:04:09.116Z",
       "lastSeenAt": "2026-12-23T18:27:59.133Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Dispatched(PAF)",
       "lastOrderTime": "2026-12-23 10:00",
       "prospectCount": 1,
@@ -849,7 +849,8 @@
           "berthCode": "TRV13",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-23T19:30:51.387Z"
     },
     {
       "id": "gadwall-departure-202612232100",
@@ -860,7 +861,7 @@
       "destination": "SORA",
       "berthCode": "TRV9",
       "firstSeenAt": "2026-12-23T02:04:09.116Z",
-      "lastSeenAt": "2026-12-23T18:27:59.133Z",
+      "lastSeenAt": "2026-12-23T19:30:51.387Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
