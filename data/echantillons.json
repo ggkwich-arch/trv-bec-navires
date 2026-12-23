@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-23T11:59:39.971Z",
+  "lastRunAt": "2026-12-23T12:51:34.124Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -965,10 +965,10 @@
       "name": "GINGA ENDURANCE",
       "movement": "departure",
       "firstSeenAt": "2026-12-22T21:13:29.132Z",
-      "lastSeenAt": "2026-12-23T11:59:39.971Z",
+      "lastSeenAt": "2026-12-23T12:51:34.124Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 19,
+      "observations": 20,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -998,10 +998,10 @@
       "name": "BLAIR MCKEIL",
       "movement": "arrival",
       "firstSeenAt": "2026-12-23T02:04:09.116Z",
-      "lastSeenAt": "2026-12-23T11:59:39.971Z",
+      "lastSeenAt": "2026-12-23T12:51:34.124Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 13,
+      "observations": 14,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -1031,10 +1031,10 @@
       "name": "GADWALL",
       "movement": "departure",
       "firstSeenAt": "2026-12-23T02:04:09.116Z",
-      "lastSeenAt": "2026-12-23T11:59:39.971Z",
+      "lastSeenAt": "2026-12-23T12:51:34.124Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 13,
+      "observations": 14,
       "tugs": null,
       "tugsSource": null,
       "weather": {
