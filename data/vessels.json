@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-23T06:08:41.765Z",
-  "updatedLabel": "Auto • 01 h 08",
+  "updatedAt": "2026-12-23T07:08:23.822Z",
+  "updatedLabel": "Auto • 02 h 08",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 74,
-    "announced": 74
+    "rows": 76,
+    "announced": 76
   },
   "horizon": {
     "windowHours": 48,
@@ -62,7 +62,7 @@
       "port": "TRV",
       "name": "BLAIR MCKEIL",
       "pilotClass": "C0",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
