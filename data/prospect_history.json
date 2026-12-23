@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-23T16:15:56.684Z",
+  "lastRunAt": "2026-12-23T17:06:48.670Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -806,8 +806,8 @@
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-22T21:13:29.132Z",
       "lastSeenAt": "2026-12-23T16:15:56.684Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-23 07:00",
       "prospectCount": 1,
@@ -821,7 +821,8 @@
           "berthCode": "BEC2",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-23T17:06:48.670Z"
     },
     {
       "id": "blair-mckeil-arrival-202612231000",
@@ -832,7 +833,7 @@
       "destination": "TRV13",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-23T02:04:09.116Z",
-      "lastSeenAt": "2026-12-23T16:15:56.684Z",
+      "lastSeenAt": "2026-12-23T17:06:48.670Z",
       "present": true,
       "closed": false,
       "lastStatus": "Dispatched(PAF)",
@@ -859,7 +860,7 @@
       "destination": "SORA",
       "berthCode": "TRV9",
       "firstSeenAt": "2026-12-23T02:04:09.116Z",
-      "lastSeenAt": "2026-12-23T16:15:56.684Z",
+      "lastSeenAt": "2026-12-23T17:06:48.670Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
