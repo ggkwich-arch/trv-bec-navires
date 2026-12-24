@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-24T00:23:51.461Z",
-  "updatedLabel": "Auto • 19 h 23",
+  "updatedAt": "2026-12-24T01:34:23.534Z",
+  "updatedLabel": "Auto • 20 h 34",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 1,
   "harvest": {
-    "rows": 93,
-    "announced": 93
+    "rows": 88,
+    "announced": 88
   },
   "horizon": {
     "windowHours": 48,
@@ -23,7 +23,7 @@
       "port": "TRV",
       "name": "GADWALL",
       "pilotClass": "C2",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
