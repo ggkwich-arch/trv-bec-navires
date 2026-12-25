@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-24T05:45:41.297Z",
+  "lastRunAt": "2026-12-25T03:22:12.512Z",
   "entries": [
     {
       "id": "federal-satsuki-arrival-202612112035",
@@ -862,8 +862,8 @@
       "berthCode": "TRV9",
       "firstSeenAt": "2026-12-23T02:04:09.116Z",
       "lastSeenAt": "2026-12-24T05:45:41.297Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Dispatched(PAF)",
       "lastOrderTime": "2026-12-24 00:00",
       "prospectCount": 1,
@@ -875,6 +875,61 @@
           "origin": "TRV9",
           "destination": "SORA",
           "berthCode": "TRV9",
+          "seeded": false
+        }
+      ],
+      "missedSinceAt": "2026-12-25T03:22:12.512Z"
+    },
+    {
+      "id": "umiak-i-arrival-202612251720",
+      "name": "UMIAK I",
+      "movement": "arrival",
+      "port": "TRV",
+      "origin": "QBCSTN",
+      "destination": "TRV20",
+      "berthCode": "TRV20",
+      "firstSeenAt": "2026-12-25T03:22:12.512Z",
+      "lastSeenAt": "2026-12-25T03:22:12.512Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-25 17:20",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-25T03:22:12.512Z",
+          "orderTime": "2026-12-25 17:20",
+          "origin": "QBCSTN",
+          "destination": "TRV20",
+          "berthCode": "TRV20",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "eddystone-arrival-202612262254",
+      "name": "EDDYSTONE",
+      "movement": "arrival",
+      "port": "BEC",
+      "origin": "QBCSTN",
+      "destination": "BEC2",
+      "berthCode": "BEC2",
+      "firstSeenAt": "2026-12-25T03:22:12.512Z",
+      "lastSeenAt": "2026-12-25T03:22:12.512Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-26 22:54",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-25T03:22:12.512Z",
+          "orderTime": "2026-12-26 22:54",
+          "origin": "QBCSTN",
+          "destination": "BEC2",
+          "berthCode": "BEC2",
           "seeded": false
         }
       ]
