@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-25T10:53:03.053Z",
+  "lastRunAt": "2026-12-25T17:26:22.753Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -1064,10 +1064,10 @@
       "name": "UMIAK I",
       "movement": "arrival",
       "firstSeenAt": "2026-12-25T03:22:12.512Z",
-      "lastSeenAt": "2026-12-25T10:53:03.053Z",
+      "lastSeenAt": "2026-12-25T17:26:22.753Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 2,
+      "observations": 3,
       "tugs": null,
       "tugsSource": null,
       "weather": {
@@ -1097,10 +1097,10 @@
       "name": "EDDYSTONE",
       "movement": "arrival",
       "firstSeenAt": "2026-12-25T03:22:12.512Z",
-      "lastSeenAt": "2026-12-25T10:53:03.053Z",
+      "lastSeenAt": "2026-12-25T17:26:22.753Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 2,
+      "observations": 3,
       "tugs": null,
       "tugsSource": null,
       "weather": {

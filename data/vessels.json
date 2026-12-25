@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-25T10:53:03.053Z",
-  "updatedLabel": "Auto • 05 h 53",
+  "updatedAt": "2026-12-25T17:26:22.753Z",
+  "updatedLabel": "Auto • 12 h 26",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 76,
-    "announced": 76
+    "rows": 67,
+    "announced": 67
   },
   "horizon": {
     "windowHours": 48,
@@ -40,7 +40,7 @@
       "origin": "QBCSTN",
       "destination": "TRV20",
       "finalDestination": "TRV20 - T-R B20",
-      "waypoint": "MAN (Mouvement) 2026-12-25 03:00",
+      "waypoint": "LESSTN (Mouvement) 2026-12-25 09:00",
       "berthCode": "TRV20",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,
