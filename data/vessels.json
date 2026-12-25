@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-25T03:22:12.512Z",
-  "updatedLabel": "Auto • 22 h 22",
+  "updatedAt": "2026-12-25T10:53:03.053Z",
+  "updatedLabel": "Auto • 05 h 53",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 87,
-    "announced": 87
+    "rows": 76,
+    "announced": 76
   },
   "horizon": {
     "windowHours": 48,
@@ -14,8 +14,8 @@
     "latestOrderLabel": "sam. 26 déc. • 22:54",
     "latestMovementTime": "2026-12-27 02:03",
     "latestMovementLabel": "dim. 27 déc. • 02:03",
-    "covers48h": true,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : sam. 26 déc. • 22:54 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés couvrent au moins 48 h."
+    "covers48h": false,
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : sam. 26 déc. • 22:54 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -40,7 +40,7 @@
       "origin": "QBCSTN",
       "destination": "TRV20",
       "finalDestination": "TRV20 - T-R B20",
-      "waypoint": "66W (Mouvement) 2026-12-24 19:00",
+      "waypoint": "MAN (Mouvement) 2026-12-25 03:00",
       "berthCode": "TRV20",
       "berthDesc": "Port de Trois-Rivières",
       "prospectCount": 1,
