@@ -1,36 +1,8 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-26T19:29:10.321Z",
+  "lastRunAt": "2026-12-26T22:57:26.180Z",
   "entries": [
-    {
-      "id": "fagelgracht-arrival-202612120945",
-      "name": "FAGELGRACHT",
-      "movement": "arrival",
-      "port": "TRV",
-      "origin": "QBCSTN",
-      "destination": "TRV9",
-      "berthCode": "TRV9",
-      "firstSeenAt": "2026-12-12T01:48:06.892Z",
-      "lastSeenAt": "2026-12-12T21:50:43.215Z",
-      "present": false,
-      "closed": true,
-      "lastStatus": "Sailing (DDS)",
-      "lastOrderTime": "2026-12-12 09:45",
-      "prospectCount": 1,
-      "prospectSeeded": true,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-12T01:48:06.892Z",
-          "orderTime": "2026-12-12 09:45",
-          "origin": "QBCSTN",
-          "destination": "TRV9",
-          "berthCode": "TRV9",
-          "seeded": true
-        }
-      ],
-      "missedSinceAt": "2026-12-12T22:46:50.276Z"
-    },
     {
       "id": "vezhen-arrival-202612130805",
       "name": "VEZHEN",
@@ -851,7 +823,7 @@
       "destination": "BEC2",
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-25T03:22:12.512Z",
-      "lastSeenAt": "2026-12-26T19:29:10.321Z",
+      "lastSeenAt": "2026-12-26T22:57:26.180Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -878,7 +850,7 @@
       "destination": "TRV10",
       "berthCode": "TRV10",
       "firstSeenAt": "2026-12-26T15:18:01.990Z",
-      "lastSeenAt": "2026-12-26T19:29:10.321Z",
+      "lastSeenAt": "2026-12-26T22:57:26.180Z",
       "present": true,
       "closed": false,
       "lastStatus": "Order Confirmed",
