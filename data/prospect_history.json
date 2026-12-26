@@ -1,27 +1,8 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-26T02:13:37.706Z",
+  "lastRunAt": "2026-12-26T08:41:58.623Z",
   "entries": [
-    {
-      "id": "federal-satsuki-arrival-202612112035",
-      "name": "FEDERAL SATSUKI",
-      "movement": "arrival",
-      "port": "TRV",
-      "origin": "QBCSTN",
-      "destination": "TRV10",
-      "berthCode": "TRV10",
-      "firstSeenAt": "2026-12-12T01:48:06.892Z",
-      "lastSeenAt": "2026-12-12T06:36:52.547Z",
-      "present": false,
-      "closed": true,
-      "lastStatus": "Sailing (DDS)",
-      "lastOrderTime": "2026-12-11 20:35",
-      "prospectCount": 0,
-      "prospectSeeded": true,
-      "prospectEntries": [],
-      "missedSinceAt": "2026-12-12T08:27:11.663Z"
-    },
     {
       "id": "lowlands-hope-departure-202612120600",
       "name": "LOWLANDS HOPE",
@@ -890,8 +871,8 @@
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-25T03:22:12.512Z",
       "lastSeenAt": "2026-12-26T02:13:37.706Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-25 17:40",
       "prospectCount": 1,
@@ -905,7 +886,8 @@
           "berthCode": "TRV20",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-26T08:41:58.623Z"
     },
     {
       "id": "eddystone-arrival-202612262254",
@@ -916,7 +898,7 @@
       "destination": "BEC2",
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-25T03:22:12.512Z",
-      "lastSeenAt": "2026-12-26T02:13:37.706Z",
+      "lastSeenAt": "2026-12-26T08:41:58.623Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",

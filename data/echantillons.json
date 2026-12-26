@@ -1,7 +1,7 @@
 {
   "version": 1,
   "samplingSince": "2026-12-12T15:18:44.773Z",
-  "lastRunAt": "2026-12-26T02:13:37.706Z",
+  "lastRunAt": "2026-12-26T08:41:58.623Z",
   "weatherAttribution": "Météo : Open-Meteo.com (CC BY 4.0)",
   "samples": [
     {
@@ -1065,8 +1065,8 @@
       "movement": "arrival",
       "firstSeenAt": "2026-12-25T03:22:12.512Z",
       "lastSeenAt": "2026-12-26T02:13:37.706Z",
-      "present": true,
-      "finalizedAt": null,
+      "present": false,
+      "finalizedAt": "2026-12-26T08:41:58.623Z",
       "observations": 5,
       "tugs": null,
       "tugsSource": null,
@@ -1097,17 +1097,17 @@
       "name": "EDDYSTONE",
       "movement": "arrival",
       "firstSeenAt": "2026-12-25T03:22:12.512Z",
-      "lastSeenAt": "2026-12-26T02:13:37.706Z",
+      "lastSeenAt": "2026-12-26T08:41:58.623Z",
       "present": true,
       "finalizedAt": null,
-      "observations": 5,
+      "observations": 6,
       "tugs": null,
       "tugsSource": null,
       "weather": {
         "at": "2026-12-27 02:00",
-        "windKmh": 17.2,
-        "gustKmh": 39.2,
-        "windDirDeg": 233,
+        "windKmh": 18,
+        "gustKmh": 41,
+        "windDirDeg": 222,
         "tempC": 2.1,
         "precipMm": 0,
         "source": "Open-Meteo (prévision horaire)"
