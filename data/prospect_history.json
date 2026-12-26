@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-26T08:41:58.623Z",
+  "lastRunAt": "2026-12-26T15:18:01.990Z",
   "entries": [
     {
       "id": "lowlands-hope-departure-202612120600",
@@ -898,11 +898,11 @@
       "destination": "BEC2",
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-25T03:22:12.512Z",
-      "lastSeenAt": "2026-12-26T08:41:58.623Z",
+      "lastSeenAt": "2026-12-26T15:18:01.990Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-26 22:54",
+      "lastOrderTime": "2026-12-26 23:25",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -912,6 +912,33 @@
           "origin": "QBCSTN",
           "destination": "BEC2",
           "berthCode": "BEC2",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "fagelgracht-arrival-202612270800",
+      "name": "FAGELGRACHT",
+      "movement": "arrival",
+      "port": "TRV",
+      "origin": "TRVA",
+      "destination": "TRV10",
+      "berthCode": "TRV10",
+      "firstSeenAt": "2026-12-26T15:18:01.990Z",
+      "lastSeenAt": "2026-12-26T15:18:01.990Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-27 08:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-26T15:18:01.990Z",
+          "orderTime": "2026-12-27 08:00",
+          "origin": "TRVA",
+          "destination": "TRV10",
+          "berthCode": "TRV10",
           "seeded": false
         }
       ]
