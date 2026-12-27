@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-27T08:59:43.499Z",
+  "lastRunAt": "2026-12-27T15:59:05.260Z",
   "entries": [
     {
       "id": "vezhen-arrival-202612130805",
@@ -824,8 +824,8 @@
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-25T03:22:12.512Z",
       "lastSeenAt": "2026-12-27T08:59:43.499Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-27 01:30",
       "prospectCount": 1,
@@ -839,7 +839,8 @@
           "berthCode": "BEC2",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-27T15:59:05.260Z"
     },
     {
       "id": "fagelgracht-arrival-202612270800",
@@ -851,8 +852,8 @@
       "berthCode": "TRV10",
       "firstSeenAt": "2026-12-26T15:18:01.990Z",
       "lastSeenAt": "2026-12-27T08:59:43.499Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Dispatched(PAF)",
       "lastOrderTime": "2026-12-27 08:00",
       "prospectCount": 1,
@@ -866,7 +867,8 @@
           "berthCode": "TRV10",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-27T15:59:05.260Z"
     },
     {
       "id": "eddystone-departure-202612271200",
@@ -877,10 +879,10 @@
       "destination": "QBCSTN",
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-27T02:17:46.465Z",
-      "lastSeenAt": "2026-12-27T08:59:43.499Z",
+      "lastSeenAt": "2026-12-27T15:59:05.260Z",
       "present": true,
       "closed": false,
-      "lastStatus": "Order Confirmed",
+      "lastStatus": "Dispatched(PAF)",
       "lastOrderTime": "2026-12-27 12:00",
       "prospectCount": 0,
       "prospectSeeded": false,
@@ -895,7 +897,7 @@
       "destination": "QBC103",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-27T08:59:43.499Z",
-      "lastSeenAt": "2026-12-27T08:59:43.499Z",
+      "lastSeenAt": "2026-12-27T15:59:05.260Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",

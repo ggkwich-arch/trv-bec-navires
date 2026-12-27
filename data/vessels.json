@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-27T08:59:43.499Z",
-  "updatedLabel": "Auto • 03 h 59",
+  "updatedAt": "2026-12-27T15:59:05.260Z",
+  "updatedLabel": "Auto • 10 h 59",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 4,
+  "count": 2,
   "harvest": {
-    "rows": 48,
-    "announced": 48
+    "rows": 45,
+    "announced": 45
   },
   "horizon": {
     "windowHours": 48,
@@ -19,89 +19,11 @@
   },
   "vessels": [
     {
-      "id": "eddystone-qbcstn-bec2-202612270130",
-      "port": "BEC",
-      "name": "EDDYSTONE",
-      "pilotClass": "B1",
-      "pilotStatus": "Sailing (DDS)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "arrival",
-      "movementBadge": "↓ Arrivée 04:40 (estimée)",
-      "movementTime": "2026-12-27 04:40",
-      "movementTimeEstimated": true,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
-      "draft": "5.9 m",
-      "speed": "20.7 nds",
-      "speedKnots": 20.7,
-      "transitDuration": "3h 10m",
-      "orderTime": "2026-12-27 01:30",
-      "origin": "QBCSTN",
-      "destination": "BEC2",
-      "finalDestination": "BEC2 - Bécancour Q/W2",
-      "waypoint": "QBCSTN (Mouvement) 2026-12-27 01:30",
-      "berthCode": "BEC2",
-      "berthDesc": "Port de Bécancour",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-25T03:22:12.512Z",
-          "orderTime": "2026-12-26 22:54",
-          "origin": "QBCSTN",
-          "destination": "BEC2",
-          "berthCode": "BEC2",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
-    {
-      "id": "fagelgracht-trva-trv10-202612270800",
-      "port": "TRV",
-      "name": "FAGELGRACHT",
-      "pilotClass": "C0",
-      "pilotStatus": "Dispatched(PAF)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "arrival",
-      "movementBadge": "↓ Arrivée 08:12 (estimée)",
-      "movementTime": "2026-12-27 08:12",
-      "movementTimeEstimated": true,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
-      "draft": "8.5 m",
-      "speed": "13 nds",
-      "speedKnots": 13,
-      "transitDuration": "0h 12m",
-      "orderTime": "2026-12-27 08:00",
-      "origin": "TRVA",
-      "destination": "TRV10",
-      "finalDestination": "TRV10 - T-R B10",
-      "waypoint": null,
-      "berthCode": "TRV10",
-      "berthDesc": "Port de Trois-Rivières",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-26T15:18:01.990Z",
-          "orderTime": "2026-12-27 08:00",
-          "origin": "TRVA",
-          "destination": "TRV10",
-          "berthCode": "TRV10",
-          "seeded": false
-        }
-      ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
-    {
       "id": "eddystone-bec2-qbcstn-202612271200",
       "port": "BEC",
       "name": "EDDYSTONE",
       "pilotClass": "B1",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",

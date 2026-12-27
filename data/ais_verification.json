@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-27T09:02:43.921Z",
-  "checkedLabel": "Auto • 04 h 02",
+  "checkedAt": "2026-12-27T16:02:05.676Z",
+  "checkedLabel": "Auto • 11 h 02",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 48 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 46 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -47,15 +47,15 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 4,
+  "expectedCount": 2,
   "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 48,
+      "vesselsInArea": 46,
       "matched": 0,
       "bySource": {
-        "aishub": 48
+        "aishub": 46
       },
       "error": null
     },
@@ -67,40 +67,6 @@
     }
   },
   "vessels": [
-    {
-      "id": "eddystone-qbcstn-bec2-202612270130",
-      "name": "EDDYSTONE",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
-    {
-      "id": "fagelgracht-trva-trv10-202612270800",
-      "name": "FAGELGRACHT",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
     {
       "id": "eddystone-bec2-qbcstn-202612271200",
       "name": "EDDYSTONE",
