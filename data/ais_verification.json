@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-27T20:32:43.204Z",
-  "checkedLabel": "Auto • 15 h 32",
+  "checkedAt": "2026-12-27T23:32:02.056Z",
+  "checkedLabel": "Auto • 18 h 32",
   "status": "no_data",
   "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 47 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
@@ -47,7 +47,7 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 3,
+  "expectedCount": 2,
   "attributions": [],
   "sources": {
     "openwaters": {
@@ -68,24 +68,7 @@
   },
   "vessels": [
     {
-      "id": "eddystone-bec2-qbcstn-202612271200",
-      "name": "EDDYSTONE",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
-    {
-      "id": "umiak-i-trv19-qbc103-202612272300",
+      "id": "umiak-i-trv19-qbc103-202612280001",
       "name": "UMIAK I",
       "mmsi": null,
       "confirmed": false,

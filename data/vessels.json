@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-27T20:29:42.910Z",
-  "updatedLabel": "Auto • 15 h 29",
+  "updatedAt": "2026-12-27T23:29:01.673Z",
+  "updatedLabel": "Auto • 18 h 29",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 3,
+  "count": 2,
   "harvest": {
-    "rows": 55,
-    "announced": 55
+    "rows": 58,
+    "announced": 58
   },
   "horizon": {
     "windowHours": 48,
@@ -19,54 +19,24 @@
   },
   "vessels": [
     {
-      "id": "eddystone-bec2-qbcstn-202612271200",
-      "port": "BEC",
-      "name": "EDDYSTONE",
-      "pilotClass": "B1",
-      "pilotStatus": "Sailing (DDS)",
-      "pilots": 1,
-      "isCommercial": true,
-      "movement": "departure",
-      "movementBadge": "↑ Départ 12:00",
-      "movementTime": "2026-12-27 12:00",
-      "movementTimeEstimated": false,
-      "movementTimeOrderOnly": false,
-      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
-      "draft": "5.8 m",
-      "speed": "20.7 nds",
-      "speedKnots": 20.7,
-      "transitDuration": "2h 39m",
-      "orderTime": "2026-12-27 12:00",
-      "origin": "BEC2",
-      "destination": "QBCSTN",
-      "finalDestination": "LESSTN - Station Les Escoumins",
-      "waypoint": null,
-      "berthCode": "BEC2",
-      "berthDesc": "Port de Bécancour",
-      "prospectCount": 0,
-      "prospectSeeded": false,
-      "prospectEntries": [],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
-    },
-    {
-      "id": "umiak-i-trv19-qbc103-202612272300",
+      "id": "umiak-i-trv19-qbc103-202612280001",
       "port": "TRV",
       "name": "UMIAK I",
       "pilotClass": "B1",
-      "pilotStatus": "Prospect",
+      "pilotStatus": "Order Confirmed",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
-      "movementBadge": "↑ Départ 23:00",
-      "movementTime": "2026-12-27 23:00",
+      "movementBadge": "↑ Départ 00:01",
+      "movementTime": "2026-12-28 00:01",
       "movementTimeEstimated": false,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
       "draft": "9.8 m",
       "speed": "13 nds",
       "speedKnots": 13,
-      "transitDuration": "4h 36m",
-      "orderTime": "2026-12-27 23:00",
+      "transitDuration": "4h 33m",
+      "orderTime": "2026-12-28 00:01",
       "origin": "TRV19",
       "destination": "QBC103",
       "finalDestination": "QBC103 - Qbc Quai/Wharf 103 (Anse au Foulon)",
@@ -85,7 +55,11 @@
           "seeded": false
         }
       ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z",
+      "turn180": null,
+      "arrivalOrigin": null,
+      "arrivalDirection": null,
+      "departureDirection": "descendant"
     },
     {
       "id": "smew-qbcstn-trv19-202612292030",
@@ -124,7 +98,11 @@
           "seeded": false
         }
       ],
-      "prospectTrackingSince": "2026-12-12T01:48:06.892Z"
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z",
+      "turn180": null,
+      "arrivalOrigin": "QBCSTN",
+      "arrivalDirection": "montant",
+      "departureDirection": null
     }
   ]
 }

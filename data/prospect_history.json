@@ -1,64 +1,8 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-27T20:29:42.910Z",
+  "lastRunAt": "2026-12-27T23:29:01.673Z",
   "entries": [
-    {
-      "id": "vezhen-arrival-202612130805",
-      "name": "VEZHEN",
-      "movement": "arrival",
-      "port": "TRV",
-      "origin": "QBCSTN",
-      "destination": "TRV19",
-      "berthCode": "TRV19",
-      "firstSeenAt": "2026-12-12T01:48:06.892Z",
-      "lastSeenAt": "2026-12-13T20:37:38.032Z",
-      "present": false,
-      "closed": true,
-      "lastStatus": "Sailing (DDS)",
-      "lastOrderTime": "2026-12-13 08:20",
-      "prospectCount": 1,
-      "prospectSeeded": true,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-12T01:48:06.892Z",
-          "orderTime": "2026-12-13 08:05",
-          "origin": "QBCSTN",
-          "destination": "TRV19",
-          "berthCode": "TRV19",
-          "seeded": true
-        }
-      ],
-      "missedSinceAt": "2026-12-13T21:41:15.747Z"
-    },
-    {
-      "id": "ginga-endurance-arrival-202612132000",
-      "name": "GINGA ENDURANCE",
-      "movement": "arrival",
-      "port": "TRV",
-      "origin": "QBCSTN",
-      "destination": "TRV13",
-      "berthCode": "TRV13",
-      "firstSeenAt": "2026-12-12T03:56:37.433Z",
-      "lastSeenAt": "2026-12-13T22:45:30.935Z",
-      "present": false,
-      "closed": false,
-      "lastStatus": "Order Confirmed",
-      "lastOrderTime": "2026-12-13 23:00",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-12T03:56:37.433Z",
-          "orderTime": "2026-12-13 20:00",
-          "origin": "QBCSTN",
-          "destination": "TRV13",
-          "berthCode": "TRV13",
-          "seeded": false
-        }
-      ],
-      "missedSinceAt": "2026-12-13T23:42:09.768Z"
-    },
     {
       "id": "federal-alster-departure-202612141000",
       "name": "FEDERAL ALSTER",
@@ -880,13 +824,14 @@
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-27T02:17:46.465Z",
       "lastSeenAt": "2026-12-27T20:29:42.910Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-27 12:00",
       "prospectCount": 0,
       "prospectSeeded": false,
-      "prospectEntries": []
+      "prospectEntries": [],
+      "missedSinceAt": "2026-12-27T23:29:01.673Z"
     },
     {
       "id": "umiak-i-departure-202612272300",
@@ -897,11 +842,11 @@
       "destination": "QBC103",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-27T08:59:43.499Z",
-      "lastSeenAt": "2026-12-27T20:29:42.910Z",
+      "lastSeenAt": "2026-12-27T23:29:01.673Z",
       "present": true,
       "closed": false,
-      "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-27 23:00",
+      "lastStatus": "Order Confirmed",
+      "lastOrderTime": "2026-12-28 00:01",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -924,7 +869,7 @@
       "destination": "TRV19",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-27T20:29:42.910Z",
-      "lastSeenAt": "2026-12-27T20:29:42.910Z",
+      "lastSeenAt": "2026-12-27T23:29:01.673Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
