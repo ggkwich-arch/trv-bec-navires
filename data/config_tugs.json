@@ -1,16 +1,18 @@
 {
   "version": 1,
   "commentaire": [
-    "Configuration de la logique 1 ou 2 tugs — À REMPLIR AVEC GORDON.",
+    "Configuration de la logique 1 ou 2 tugs — règles dictées par Gordon.",
     "Aucune règle métier n'est inventée ici : les règles et la géométrie des quais",
-    "viennent de l'expertise de Gordon, pas de l'app. Tant que c'est vide,",
+    "viennent de l'expertise de Gordon, pas de l'app. Sans règle applicable,",
     "l'app ne prédit rien sans statistiques suffisantes (voir app.js).",
+    "Première règle, dictée le 2026-12-27 : un 180° à faire prend 2 tugs.",
     "",
     "REGLES : chaque règle = { id, description, quand: {...}, tugs: 0|1|2 }.",
     "Toutes les conditions présentes dans 'quand' doivent correspondre (ET).",
     "Conditions possibles : classe (\"B2\" ou [\"B2\",\"C1\"]), quai (\"TRV9\" ou liste),",
     "port (\"TRV\"|\"BEC\"), mouvement (\"arrival\"|\"departure\"|\"shift\"),",
-    "serre (true/false, lu dans la table des quais), rotation180 (true/false),",
+    "serre (true/false, lu dans la table des quais), rotation180 (true/false :",
+    "180° déduit pour cette manœuvre par le robot, sinon table des quais),",
     "ventMinKmh (vent prévu à l'heure de manœuvre, échantillon robot).",
     "Exemple (à ne pas activer sans Gordon) :",
     "{ \"id\": \"exemple\", \"description\": \"...\", \"quand\": { \"classe\": \"C1\", \"serre\": true }, \"tugs\": 2 }",
@@ -20,7 +22,14 @@
     "doit faire 180° pour changer de direction. exposition : texte libre",
     "(ex. \"vent du nord-ouest de travers\"). Ajouter les quais au fil des visites."
   ],
-  "regles": [],
+  "regles": [
+    {
+      "id": "rotation-180",
+      "description": "règle : 180° à faire = 2 tugs",
+      "quand": { "rotation180": true },
+      "tugs": 2
+    }
+  ],
   "quais": {
     "BEC4": {
       "exposition": null,
