@@ -54,7 +54,8 @@
 // Usage : node scripts/scripts/scrape_efiche.mjs
 // Sorties : data/vessels.json + data/prospect_history.json (suivi des
 // entrées en Prospect) + data/echantillons.json (échantillonnage pour
-// la logique 1 ou 2 tugs, voir plus bas).
+// la logique 1 ou 2 tugs, voir plus bas) + data/orientations.json
+// (sens d'arrivée au quai, pour déduire le 180° au départ).
 //
 // Les fonctions de parsing sont exportées et Playwright n'est importé que
 // dans main() : un test de parsing isolé peut donc importer ce fichier
@@ -68,6 +69,7 @@ const EFICHE_URL = 'https://efiche.live.pilotagestlaurent.gc.ca/';
 const OUT_FILE = path.join('data', 'vessels.json');
 const PROSPECT_HISTORY_FILE = path.join('data', 'prospect_history.json');
 const SAMPLES_FILE = path.join('data', 'echantillons.json');
+const ORIENTATIONS_FILE = path.join('data', 'orientations.json');
 const MAX_ATTEMPTS = 3;
 const RETRY_DELAY_MS = 10_000;
 
@@ -667,6 +669,286 @@ function annotateProspect(vessel, entry, state) {
   };
 }
 
+/* ---------- Orientation au quai et 180° au départ ----------
+ *
+ * Gordon (2026-12-27) : un navire est rarement viré avant d'accoster ;
+ * il s'accoste dans le sens de son arrivée, fait ce qu'il a à faire,
+ * puis se fait virer de bord si son départ repart dans l'autre sens.
+ * Le sens d'arrivée se déduit donc du tronçon d'arrivée publié par
+ * e-fiche, et le 180° du tronçon de départ :
+ *   - arrivé de l'aval (Québec, Les Escoumins…) en montant : proue
+ *     vers l'amont ; repartir vers l'aval (en descendant) = 180°.
+ *   - arrivé de l'amont (Sorel, Montréal…) en descendant : proue
+ *     vers l'aval ; repartir vers l'aval = départ direct, repartir
+ *     vers l'amont = 180°.
+ * Règle d'expert de Gordon pour l'échantillonnage 1/2 tugs : un 180°
+ * à faire prend 2 tugs (règle dans data/config_tugs.json, lue par
+ * l'app ; le robot enregistre turn180 dans chaque échantillon).
+ *
+ * Codes de route observés dans les relevés e-fiche (rapports des
+ * 12–24 déc. 2026) — seuls les codes dont le côté est établi sont
+ * classés, le reste donne « inconnu » plutôt qu'une devinette :
+ *   - aval (est, en aval de TRV/BEC) : QBC* (QBCSTN, QBC50/52/53/87,
+ *     QBC18, QBC103…), LESSTN (Les Escoumins), SNOA (ancrage de
+ *     Saint-Nicolas, près de Québec).
+ *   - amont (ouest) : SORA (ancrage de Sorel), SOR* (quais de Sorel,
+ *     ex. SOR15, SORH), SLBSTN (station Saint-Lambert/Montréal),
+ *     MB* (quais de Montréal, ex. MB56, MB57N, MB102E), MTL*
+ *     (ex. MTLH), TCYQ (quai de Tracy, près de Sorel).
+ *   - ambigus, jamais classés : TRVSTN (station de Trois-Rivières
+ *     même : un tronçon TRVSTN → quai peut venir des deux bords, le
+ *     tronçon précédent n'est pas gardé par le robot), TRVA et PORA
+ *     (mouillages locaux de Trois-Rivières / Pointe des Ormes),
+ *     quais TRV/BEC (déplacement local), et tout code inconnu
+ *     (ex. PALPO2, GRDQ vus une fois, côté non établi).
+ * Pour un départ vers un code ambigu (souvent TRVSTN), la destination
+ * finale publiée sert de repli quand son côté est établi (ex.
+ * BEC3 → TRVSTN, destination finale SORA = départ en montant ;
+ * TRV20 → QBCSTN, destination finale LESSTN = descendant). Elle ne
+ * sert qu'à ça, jamais à classer le tronçon.
+ *
+ * État : data/orientations.json, une entrée par navire + quai,
+ * commité par le workflow comme les autres états. Une arrivée publiée
+ * (même future) enregistre le sens ; un départ présent dans la liste
+ * garde l'entrée vivante ; quand le départ disparaît après un statut
+ * Dispatched/Sailing, l'entrée est retirée (navire parti). Un
+ * déplacement de quai (shift) efface le sens connu : la traversée
+ * change l'orientation, on préfère « inconnu » à un faux 180°.
+ * Élagage : entrées non vues depuis plus de 14 jours. Au premier run,
+ * seules les arrivées alors publiées sont enregistrées — un navire
+ * déjà accosté sans arrivée publiée reste inconnu, rien n'est inventé.
+ */
+
+const ORIENTATION_PRUNE_MS = 14 * 24 * 3600 * 1000;
+
+// Côté d'un code de route par rapport à TRV/BEC : 'aval', 'amont' ou
+// null (ambigu/inconnu). Voir le tableau dans le commentaire ci-dessus.
+export function codeSide(code) {
+  const c = String(code || '').trim().toUpperCase();
+  if (!c) return null;
+  if (/^QBC/.test(c) || c === 'LESSTN' || c === 'SNOA') return 'aval';
+  if (
+    c === 'SORA' || /^SOR/.test(c) || c === 'SLBSTN' ||
+    /^MB\d/.test(c) || /^MTL/.test(c) || c === 'TCYQ'
+  ) return 'amont';
+  return null;
+}
+
+// Sens de navigation d'une arrivée depuis ce code : venu de l'aval =
+// en montant, venu de l'amont = en descendant, sinon inconnu.
+export function arrivalDirectionFor(origin) {
+  const side = codeSide(origin);
+  return side === 'aval' ? 'montant' : side === 'amont' ? 'descendant' : null;
+}
+
+// Sens de navigation d'un départ vers ce code : vers l'aval = en
+// descendant, vers l'amont = en montant. Repli sur la destination
+// finale (« SORA - Saint-Nicolas Ancrage ») si le code du tronçon est
+// ambigu (ex. TRVSTN).
+export function departureDirectionFor(destination, finalDestination) {
+  let side = codeSide(destination);
+  if (!side && finalDestination) {
+    const m = String(finalDestination).trim().toUpperCase().match(/^([A-Z0-9]+)/);
+    if (m) side = codeSide(m[1]);
+  }
+  return side === 'aval' ? 'descendant' : side === 'amont' ? 'montant' : null;
+}
+
+export function emptyOrientationState(observedAt) {
+  return { version: 1, trackingSince: observedAt, lastRunAt: null, entries: [] };
+}
+
+export function parseOrientationState(text) {
+  if (!text) return null;
+  try {
+    const data = JSON.parse(text);
+    if (!data || typeof data !== 'object' || !Array.isArray(data.entries)) return null;
+    const entries = data.entries.filter(
+      (e) =>
+        e && typeof e === 'object' &&
+        typeof e.name === 'string' && typeof e.berthCode === 'string' &&
+        (e.arrivalDirection === 'montant' || e.arrivalDirection === 'descendant')
+    );
+    return {
+      version: 1,
+      trackingSince: typeof data.trackingSince === 'string' ? data.trackingSince : null,
+      lastRunAt: typeof data.lastRunAt === 'string' ? data.lastRunAt : null,
+      entries,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function loadOrientationState() {
+  try {
+    const text = fs.readFileSync(ORIENTATIONS_FILE, 'utf8');
+    const state = parseOrientationState(text);
+    if (!state) {
+      console.warn(`${ORIENTATIONS_FILE} illisible ou forme inattendue : orientations réamorcées.`);
+    }
+    return state;
+  } catch {
+    return null; // absent au premier run : normal
+  }
+}
+
+function orientationKey(name, berthCode) {
+  return `${name}|${berthCode}`;
+}
+
+// Met à jour les orientations avec les manœuvres d'un run et annote
+// chaque manœuvre : turn180 (true/false/null, départs seulement),
+// arrivalOrigin, arrivalDirection ('montant'/'descendant'/null) et
+// departureDirection (départs). Fonction pure, comme les autres.
+export function updateOrientations(previousState, vessels, observedAt) {
+  const observedMs = Date.parse(observedAt);
+  const bootstrap = !previousState;
+  const state = bootstrap
+    ? emptyOrientationState(observedAt)
+    : JSON.parse(JSON.stringify(previousState));
+  if (!state.trackingSince) state.trackingSince = observedAt;
+
+  const byKey = new Map(state.entries.map((e) => [orientationKey(e.name, e.berthCode), e]));
+  const replayed =
+    state.lastRunAt && Number.isFinite(observedMs) && observedMs <= Date.parse(state.lastRunAt);
+
+  if (!replayed) {
+    // 1. Arrivées publiées (même futures) : enregistrer le sens quand
+    //    l'origine le dit. Une origine ambiguë n'écrase jamais un sens
+    //    déjà connu pour ce navire à ce quai.
+    for (const v of vessels) {
+      if (v.movement !== 'arrival') continue;
+      const direction = arrivalDirectionFor(v.origin);
+      if (!direction) continue;
+      const key = orientationKey(v.name, v.berthCode);
+      const existing = byKey.get(key);
+      if (existing) {
+        existing.arrivalOrigin = v.origin;
+        existing.arrivalDirection = direction;
+        existing.arrivalOrderTime = v.orderTime || existing.arrivalOrderTime || null;
+        existing.port = v.port || existing.port || null;
+        existing.lastSeenAt = observedAt;
+        existing.present = true;
+        existing.departureClosedSeen = false;
+      } else {
+        const entry = {
+          name: v.name,
+          berthCode: v.berthCode,
+          port: v.port || null,
+          arrivalOrigin: v.origin,
+          arrivalDirection: direction,
+          arrivalOrderTime: v.orderTime || null,
+          firstSeenAt: observedAt,
+          lastSeenAt: observedAt,
+          present: true,
+          departureClosedSeen: false,
+        };
+        state.entries.push(entry);
+        byKey.set(key, entry);
+      }
+    }
+    // 2. Déplacements de quai : orientation après traversée inconnue,
+    //    on efface le sens plutôt que risquer un faux 180°.
+    for (const v of vessels) {
+      if (v.movement !== 'shift') continue;
+      const key = orientationKey(v.name, v.origin);
+      const entry = byKey.get(key);
+      if (entry) {
+        state.entries = state.entries.filter((e) => e !== entry);
+        byKey.delete(key);
+      }
+    }
+    // 3. Départs présents : garder l'entrée vivante, noter si le
+    //    départ est déjà en cours (Dispatched/Sailing) pour la
+    //    retirer quand il disparaîtra de la liste.
+    for (const v of vessels) {
+      if (v.movement !== 'departure') continue;
+      const entry = byKey.get(orientationKey(v.name, v.berthCode));
+      if (!entry) continue;
+      entry.lastSeenAt = observedAt;
+      entry.present = true;
+      if (isClosedStatus(v.pilotStatus)) entry.departureClosedSeen = true;
+    }
+    // 4. Disparitions et élagage : parti (départ fermé puis disparu)
+    //    = retiré tout de suite ; sinon retiré après 14 jours sans
+    //    être revu (navire accosté longtemps sans tronçon publié).
+    const touched = new Set();
+    for (const v of vessels) {
+      if (v.movement === 'arrival' || v.movement === 'departure') {
+        touched.add(orientationKey(v.name, v.berthCode));
+      }
+    }
+    const beforePrune = state.entries.length;
+    state.entries = state.entries.filter((entry) => {
+      const key = orientationKey(entry.name, entry.berthCode);
+      if (touched.has(key)) return true;
+      if (entry.present && entry.departureClosedSeen) return false; // parti
+      entry.present = false;
+      const lastSeenMs = Date.parse(entry.lastSeenAt || '');
+      return !Number.isFinite(lastSeenMs) || !Number.isFinite(observedMs)
+        ? true
+        : observedMs - lastSeenMs <= ORIENTATION_PRUNE_MS;
+    });
+    state.lastRunAt = observedAt;
+    var stats = {
+      tracked: state.entries.length,
+      knownDepartures: 0,
+      turn180: 0,
+      pruned: beforePrune - state.entries.length,
+    };
+  }
+
+  // Annotation (aussi en run rejoué, depuis l'état tel quel).
+  const finalByKey = new Map(state.entries.map((e) => [orientationKey(e.name, e.berthCode), e]));
+  const annotated = vessels.map((v) => {
+    if (v.movement === 'arrival') {
+      return {
+        ...v,
+        turn180: null,
+        arrivalOrigin: v.origin || null,
+        arrivalDirection: arrivalDirectionFor(v.origin),
+        departureDirection: null,
+      };
+    }
+    if (v.movement === 'departure') {
+      const entry = finalByKey.get(orientationKey(v.name, v.berthCode)) || null;
+      const departureDirection = departureDirectionFor(v.destination, v.finalDestination);
+      const turn180 =
+        entry && departureDirection ? departureDirection !== entry.arrivalDirection : null;
+      if (!replayed) {
+        if (turn180 !== null) stats.knownDepartures += 1;
+        if (turn180 === true) stats.turn180 += 1;
+      }
+      return {
+        ...v,
+        turn180,
+        arrivalOrigin: entry ? entry.arrivalOrigin : null,
+        arrivalDirection: entry ? entry.arrivalDirection : null,
+        departureDirection,
+      };
+    }
+    // Déplacement : pas de 180° déductible.
+    return {
+      ...v,
+      turn180: null,
+      arrivalOrigin: null,
+      arrivalDirection: null,
+      departureDirection: null,
+    };
+  });
+
+  return {
+    state,
+    vessels: annotated,
+    replayed: Boolean(replayed),
+    bootstrap,
+    stats: replayed
+      ? { tracked: state.entries.length, knownDepartures: 0, turn180: 0, pruned: 0 }
+      : stats,
+  };
+}
+
 /* ---------- Échantillonnage pour la logique 1 ou 2 tugs ----------
  *
  * Gordon (2026-12-12) : 2 remorqueurs à Trois-Rivières, priorité 1 fait
@@ -926,6 +1208,13 @@ export function updateSamples(previousState, vessels, observedAt, weather = null
     if (isKnownStatus(vessel.pilotStatus)) sample.finalStatus = vessel.pilotStatus;
     else if (sample.finalStatus === undefined) sample.finalStatus = null;
     if (Number.isFinite(vessel.prospectCount)) sample.prospectCount = vessel.prospectCount;
+    // Facteur 180° (règle de Gordon : 180° à faire = 2 tugs) : figé
+    // dans l'échantillon pour que les cas étiquetés le portent.
+    // true/false seulement quand déduit, null = inconnu, jamais deviné.
+    sample.turn180 = typeof vessel.turn180 === 'boolean' ? vessel.turn180 : null;
+    sample.arrivalOrigin = vessel.arrivalOrigin || null;
+    sample.arrivalDirection = vessel.arrivalDirection || null;
+    sample.departureDirection = vessel.departureDirection || null;
     sample.present = true;
     sample.lastSeenAt = observedAt;
     sample.observations += 1;
@@ -1340,6 +1629,18 @@ async function main() {
       (prospect.bootstrap ? ' (amorçage du suivi)' : '')
   );
 
+  // Orientation au quai / 180° : après les prospects, avant
+  // l'échantillonnage (les échantillons portent turn180).
+  const orientations = updateOrientations(loadOrientationState(), vessels, observedAt);
+  vessels = orientations.vessels;
+  console.log(
+    `Orientations : ${orientations.stats.tracked} navire(s) à quai suivi(s), ` +
+      `${orientations.stats.knownDepartures} départ(s) avec sens connu, ` +
+      `${orientations.stats.turn180} avec 180° à faire, ` +
+      `${orientations.stats.pruned} élaguée(s)` +
+      (orientations.bootstrap ? ' (amorçage)' : '')
+  );
+
   // Échantillonnage 1/2 tugs : même heure d'observation, météo
   // Open-Meteo en meilleur effort. Tout échec ici est absorbé : le
   // robot publie vessels.json quoi qu'il arrive.
@@ -1373,6 +1674,7 @@ async function main() {
     fs.renameSync(tmp, file);
   };
   writeJsonAtomic(PROSPECT_HISTORY_FILE, prospect.state);
+  writeJsonAtomic(ORIENTATIONS_FILE, orientations.state);
   if (sampleState) writeJsonAtomic(SAMPLES_FILE, sampleState);
   writeJsonAtomic(
     OUT_FILE,
