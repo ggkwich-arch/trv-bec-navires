@@ -82,6 +82,8 @@ jobs:
           # Créé par le robot au premier run réussi ; absent avant, git add
           # échouerait et bloquerait toute la publication.
           git add data/echantillons.json 2>/dev/null || true
+          # Même chose : orientations au quai (180°), créé au premier run.
+          git add data/orientations.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Auto-update e-fiche + vérification AIS"
           git pull --rebase origin main || true
           git push
