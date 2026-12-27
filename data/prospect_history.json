@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-26T22:57:26.180Z",
+  "lastRunAt": "2026-12-27T02:17:46.465Z",
   "entries": [
     {
       "id": "vezhen-arrival-202612130805",
@@ -823,11 +823,11 @@
       "destination": "BEC2",
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-25T03:22:12.512Z",
-      "lastSeenAt": "2026-12-26T22:57:26.180Z",
+      "lastSeenAt": "2026-12-27T02:17:46.465Z",
       "present": true,
       "closed": false,
-      "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-26 23:25",
+      "lastStatus": "Order Confirmed",
+      "lastOrderTime": "2026-12-27 01:30",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -850,7 +850,7 @@
       "destination": "TRV10",
       "berthCode": "TRV10",
       "firstSeenAt": "2026-12-26T15:18:01.990Z",
-      "lastSeenAt": "2026-12-26T22:57:26.180Z",
+      "lastSeenAt": "2026-12-27T02:17:46.465Z",
       "present": true,
       "closed": false,
       "lastStatus": "Order Confirmed",
@@ -867,6 +867,24 @@
           "seeded": false
         }
       ]
+    },
+    {
+      "id": "eddystone-departure-202612271200",
+      "name": "EDDYSTONE",
+      "movement": "departure",
+      "port": "BEC",
+      "origin": "BEC2",
+      "destination": "QBCSTN",
+      "berthCode": "BEC2",
+      "firstSeenAt": "2026-12-27T02:17:46.465Z",
+      "lastSeenAt": "2026-12-27T02:17:46.465Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Order Confirmed",
+      "lastOrderTime": "2026-12-27 12:00",
+      "prospectCount": 0,
+      "prospectSeeded": false,
+      "prospectEntries": []
     }
   ]
 }
