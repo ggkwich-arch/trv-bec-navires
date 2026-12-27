@@ -198,6 +198,38 @@ function prospectBadgeHTML(v) {
   return `<span class="tl-flag prospect" title="Entré en Prospect ${v.prospectCount} fois depuis le début du suivi">Prospect ×${v.prospectCount}</span>`;
 }
 
+/* ---------- Orientation au quai et 180° au départ ----------
+ * Le robot retient de quel bord chaque navire est arrivé au quai
+ * (data/orientations.json) : arrivé de Québec en montant, proue en
+ * montant ; repartir en descendant = 180° à faire. Gordon : les
+ * navires sont rarement virés avant d'accoster, et un 180° prend
+ * 2 tugs (règle d'expert dans data/config_tugs.json). turn180 vaut
+ * true/false seulement quand déduit des tronçons e-fiche, null =
+ * inconnu : on n'affiche alors rien plutôt que deviner. */
+function turnBadgeHTML(v) {
+  if (v.turn180 !== true) return '';
+  return '<span class="tl-flag turn180" title="180° à faire : arrivé dans l’autre sens, il faut le virer de bord">↩ 180°</span>';
+}
+
+function turnDetailHTML(v) {
+  const dirWord = (d) => (d === 'montant' ? 'en montant' : 'en descendant');
+  if (v.movement === 'arrival') {
+    if (!v.arrivalDirection) return '';
+    return `<p class="turn-detail">🧭 Arrivée <strong>${dirWord(v.arrivalDirection)}</strong>` +
+      `${v.arrivalOrigin ? ` (de ${v.arrivalOrigin})` : ''} — une fois accosté, sa proue pointe ${dirWord(v.arrivalDirection)}.</p>`;
+  }
+  if (v.movement !== 'departure' || typeof v.turn180 !== 'boolean') return '';
+  const arrived = v.arrivalOrigin
+    ? `arrivé de ${v.arrivalOrigin} ${dirWord(v.arrivalDirection)}`
+    : `arrivé ${dirWord(v.arrivalDirection)}`;
+  const departs = `repart ${dirWord(v.departureDirection)}${v.destination ? ` vers ${v.destination}` : ''}`;
+  return v.turn180
+    ? `<p class="turn-detail"><strong>↩ 180° à faire</strong> — ${arrived}, ${departs} : il faut le virer de bord. ` +
+      'Déduit des tronçons e-fiche (un navire s’accoste normalement dans son sens d’arrivée).</p>'
+    : `<p class="turn-detail"><strong>Départ direct</strong> — ${arrived}, ${departs} : pas de virage. ` +
+      'Déduit des tronçons e-fiche.</p>';
+}
+
 function formatObservedAt(iso) {
   const date = new Date(iso || '');
   if (Number.isNaN(date.getTime())) return null;
@@ -403,8 +435,9 @@ function bindAdjustControls(container) {
  *    limite honnête : les collègues ne la voient pas, et le robot ne la
  *    reçoit pas. La structure (identité + date + instantané des
  *    facteurs) est prête pour une future synchro sans tout refaire.
- * 2. Règles d'expert de data/config_tugs.json — vide au départ : aucune
- *    règle métier inventée, Gordon les dictera.
+ * 2. Règles d'expert de data/config_tugs.json — aucune règle métier
+ *    inventée, Gordon les dicte. Première règle (2026-12-27) :
+ *    180° à faire = 2 tugs.
  * 3. Statistiques sur les cas étiquetés (locaux + échantillons robot
  *    dont le résultat serait connu un jour) : groupe le plus précis
  *    avec au moins 5 cas, badge seulement si le résultat dominant
@@ -514,7 +547,15 @@ function matchTugRule(v) {
     if (q.port !== undefined && q.port !== v.port) continue;
     if (q.mouvement !== undefined && q.mouvement !== v.movement) continue;
     if (q.serre !== undefined && (!berth || berth.serre !== q.serre)) continue;
-    if (q.rotation180 !== undefined && (!berth || berth.rotation180 !== q.rotation180)) continue;
+    // rotation180 : d'abord le 180° déduit pour CETTE manœuvre
+    // (v.turn180, robot), sinon la géométrie du quai si Gordon l'a
+    // décrite. Inconnu des deux côtés = la condition ne correspond pas.
+    if (q.rotation180 !== undefined) {
+      const rotation = typeof v.turn180 === 'boolean'
+        ? v.turn180
+        : berth ? berth.rotation180 : null;
+      if (rotation !== q.rotation180) continue;
+    }
     if (q.ventMinKmh !== undefined && (wind === null || wind < q.ventMinKmh)) continue;
     return rule;
   }
@@ -637,6 +678,8 @@ function tugDetailHTML(v) {
   const berth = berthConfig(v);
   const sample = sampleFor(v);
   const facts = [];
+  if (v.turn180 === true) facts.push('180° à faire');
+  if (v.turn180 === false) facts.push('départ direct, pas de 180°');
   if (berth) {
     if (berth.serre === true) facts.push('quai serré');
     if (berth.serre === false) facts.push('quai dégagé');
@@ -703,6 +746,10 @@ function bindTugControls(container) {
           origin: v.origin,
           destination: v.destination,
           pilotClass: v.pilotClass,
+          turn180: typeof v.turn180 === 'boolean' ? v.turn180 : null,
+          arrivalOrigin: v.arrivalOrigin || null,
+          arrivalDirection: v.arrivalDirection || null,
+          departureDirection: v.departureDirection || null,
           movementTime: v.movementTime,
           source: 'gordon-local',
           labelledAt: new Date().toISOString(),
@@ -732,7 +779,7 @@ function bindTugControls(container) {
  * robot apprend : échantillons e-fiche + résultats réels de Gordon).
  * Replis : presse-papiers, puis affichage du texte à copier à la main.
  * Aucune donnée n'est envoyée nulle part par l'app elle-même. */
-const APP_VERSION = '2.6.2';
+const APP_VERSION = '2.7.0';
 const SHARE_FORMAT = 1;
 
 function movementWordFr(movement) {
@@ -1409,7 +1456,7 @@ function timelineBlockHTML(b) {
   const leftPct = b.col * widthPct;
   const style = `top:${b.top.toFixed(1)}px;height:${b.height}px;left:calc(${leftPct.toFixed(2)}% + ${b.col * 4}px);width:calc(${widthPct.toFixed(2)}% - ${b.cols > 1 ? 4 : 0}px);`;
   const mine = isMineByPriority(v);
-  return `<button type="button" class="tl-block ${moveCls}${mine ? ' mine' : ''}${selectedBlockId === v.id ? ' selected' : ''}" data-block="${v.id}" style="${style}" aria-label="${v.name}, ${movementBadge(v)}${mine ? ', ta manœuvre selon ta priorité' : ''}${getAdjustment(v) ? ', heure ajustée par toi' : ''}${v.prospectCount >= 2 ? `, entré en Prospect ${v.prospectCount} fois` : ''}">
+  return `<button type="button" class="tl-block ${moveCls}${mine ? ' mine' : ''}${selectedBlockId === v.id ? ' selected' : ''}" data-block="${v.id}" style="${style}" aria-label="${v.name}, ${movementBadge(v)}${mine ? ', ta manœuvre selon ta priorité' : ''}${getAdjustment(v) ? ', heure ajustée par toi' : ''}${v.prospectCount >= 2 ? `, entré en Prospect ${v.prospectCount} fois` : ''}${v.turn180 === true ? ', 180 degrés à faire' : ''}">
     <span class="tl-block-row1">
       ${mine ? '<span class="tl-mine-star" aria-hidden="true">★</span>' : ''}
       <span class="tl-block-time">${time}</span>
@@ -1420,6 +1467,7 @@ function timelineBlockHTML(b) {
       <span class="berth">${v.berthCode}</span>
       ${v.pilotClass && v.pilotClass !== '—' ? `<span class="cls" title="Classe pilote">(${v.pilotClass})</span>` : ''}
       ${statusBadgeHTML(v)}
+      ${turnBadgeHTML(v)}
       ${prospectBadgeHTML(v)}
       ${adjustBadgeHTML(v)}
       ${tugBadgeHTML(v)}
@@ -1470,6 +1518,7 @@ function renderTimelineDetail(v, date) {
       <div><span class="lbl">Classe pilote</span><strong>${v.pilotClass}</strong></div>
     </div>
     ${orderOnlyNoteHTML(v)}
+    ${turnDetailHTML(v)}
     ${adjustInfoHTML(v)}
     ${adjustControlHTML(v)}
     ${tugDetailHTML(v)}

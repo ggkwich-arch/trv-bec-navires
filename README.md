@@ -186,15 +186,22 @@ besoin de remorquage, priorité 2 seulement ceux qui en ont besoin de 2.
 
 - **Échantillonnage** : le robot archive chaque manœuvre à quai dans
   `data/echantillons.json` (classe, tirant, quai, route, heures, statut
-  final, entrées en Prospect, météo prévue à l'heure de manœuvre —
-  Open-Meteo, CC BY 4.0). Élagage à 12 mois, plafond 3000.
+  final, entrées en Prospect, 180° déduit, météo prévue à l'heure de
+  manœuvre — Open-Meteo, CC BY 4.0). Élagage à 12 mois, plafond 3000.
+- **180° au départ** : le robot retient de quel bord chaque navire est
+  arrivé au quai (`data/orientations.json`) — un navire s'accoste
+  normalement dans son sens d'arrivée, donc repartir dans l'autre
+  sens = 180° à faire, montré par un badge « ↩ 180° » dans la
+  timeline et expliqué dans le détail. Codes ambigus (TRVSTN, TRVA,
+  PORA, déplacements locaux) = inconnu, rien n'est deviné.
 - **Résultat réel** : Gordon étiquette 0/1/2 tugs dans le détail d'une
   manœuvre. Pour l'instant, étiquettes **locales à son téléphone**
   seulement (structure prête pour une future synchro).
 - **Prédiction honnête** : badge seulement avec une base réelle — règle
-  d'expert de `data/config_tugs.json` (vide au départ, aucune règle
-  inventée) ou statistiques sur ≥5 cas étiquetés semblables, résultat
-  dominant ≥50 %, toujours avec le nombre de cas. Sans base, aucun badge.
+  d'expert de `data/config_tugs.json` (aucune règle inventée ; première
+  règle dictée par Gordon le 2026-12-27 : 180° à faire = 2 tugs) ou
+  statistiques sur ≥5 cas étiquetés semblables, résultat dominant
+  ≥50 %, toujours avec le nombre de cas. Sans base, aucun badge.
 - **Priorité du quart** : sélecteur Priorité 1 / 2 dans l'app ; les
   manœuvres prédites pour cette priorité sont marquées ★.
 - **Table des quais** (serré / 180° / exposition) dans

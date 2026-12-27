@@ -17,7 +17,7 @@
  *   pouvait précacher un app.js périmé dans le nouveau cache.
  * - à chaque nouvelle version du cache, les anciens caches sont supprimés.
  */
-const CACHE = 'trv-bec-v11';
+const CACHE = 'trv-bec-v12';
 
 const PRECACHE = [
   './',

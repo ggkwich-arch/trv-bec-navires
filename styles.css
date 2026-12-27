@@ -225,6 +225,8 @@ a { color: var(--sky); }
 .tl-flag.adjusted { background: rgba(56, 189, 248, 0.28); color: #bae6fd; border-color: rgba(56, 189, 248, 0.7); }
 .tl-flag.tugs { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border-color: rgba(245, 158, 11, 0.6); white-space: nowrap; }
 .tl-flag.tugs.labelled { background: rgba(245, 158, 11, 0.4); color: #fff7ed; }
+.tl-flag.turn180 { background: rgba(239, 68, 68, 0.28); color: #fca5a5; border-color: rgba(248, 113, 113, 0.65); white-space: nowrap; }
+.turn-detail { margin: 0.6rem 0 0; font-size: 0.75rem; color: #fecaca; line-height: 1.5; }
 /* Ta manœuvre selon ta priorité : étoile + halo doré, sans cacher la couleur du mouvement. */
 .tl-block.mine { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.85), 0 0 14px rgba(245, 158, 11, 0.35); z-index: 3; }
 .tl-mine-star { color: #f59e0b; font-size: 0.95rem; flex-shrink: 0; }
