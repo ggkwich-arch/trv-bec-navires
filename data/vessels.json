@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-28T00:09:53.664Z",
-  "updatedLabel": "Auto • 19 h 09",
+  "updatedAt": "2026-12-28T06:17:04.422Z",
+  "updatedLabel": "Auto • 01 h 17",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 2,
   "harvest": {
-    "rows": 59,
-    "announced": 59
+    "rows": 63,
+    "announced": 63
   },
   "horizon": {
     "windowHours": 48,
@@ -14,8 +14,8 @@
     "latestOrderLabel": "mar. 29 déc. • 20:30",
     "latestMovementTime": "2026-12-30 01:57",
     "latestMovementLabel": "mer. 30 déc. • 01:57",
-    "covers48h": true,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : mar. 29 déc. • 20:30 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés couvrent au moins 48 h."
+    "covers48h": false,
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : mar. 29 déc. • 20:30 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
     {
@@ -23,7 +23,7 @@
       "port": "TRV",
       "name": "UMIAK I",
       "pilotClass": "B1",
-      "pilotStatus": "Order Confirmed",
+      "pilotStatus": "Dispatched(PAF)",
       "pilots": 1,
       "isCommercial": true,
       "movement": "departure",
