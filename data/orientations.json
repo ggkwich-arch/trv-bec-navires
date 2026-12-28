@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-27T23:29:01.673Z",
-  "lastRunAt": "2026-12-28T06:17:04.422Z",
+  "lastRunAt": "2026-12-28T16:56:01.406Z",
   "entries": [
     {
       "name": "SMEW",
@@ -11,7 +11,19 @@
       "arrivalDirection": "montant",
       "arrivalOrderTime": "2026-12-29 20:30",
       "firstSeenAt": "2026-12-27T23:29:01.673Z",
-      "lastSeenAt": "2026-12-28T06:17:04.422Z",
+      "lastSeenAt": "2026-12-28T16:56:01.406Z",
+      "present": true,
+      "departureClosedSeen": false
+    },
+    {
+      "name": "HARBOUR FIRST",
+      "berthCode": "BECQ",
+      "port": "BEC",
+      "arrivalOrigin": "QBCSTN",
+      "arrivalDirection": "montant",
+      "arrivalOrderTime": "2026-12-31 12:23",
+      "firstSeenAt": "2026-12-28T16:56:01.406Z",
+      "lastSeenAt": "2026-12-28T16:56:01.406Z",
       "present": true,
       "departureClosedSeen": false
     }

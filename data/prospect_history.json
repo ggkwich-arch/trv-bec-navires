@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-28T06:17:04.422Z",
+  "lastRunAt": "2026-12-28T16:56:01.406Z",
   "entries": [
     {
       "id": "federal-alster-departure-202612141000",
@@ -843,8 +843,8 @@
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-27T08:59:43.499Z",
       "lastSeenAt": "2026-12-28T06:17:04.422Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Dispatched(PAF)",
       "lastOrderTime": "2026-12-28 00:01",
       "prospectCount": 1,
@@ -858,7 +858,8 @@
           "berthCode": "TRV19",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-28T16:56:01.406Z"
     },
     {
       "id": "smew-arrival-202612292030",
@@ -869,7 +870,7 @@
       "destination": "TRV19",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-27T20:29:42.910Z",
-      "lastSeenAt": "2026-12-28T06:17:04.422Z",
+      "lastSeenAt": "2026-12-28T16:56:01.406Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -883,6 +884,33 @@
           "origin": "QBCSTN",
           "destination": "TRV19",
           "berthCode": "TRV19",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "harbour-first-arrival-202612311223",
+      "name": "HARBOUR FIRST",
+      "movement": "arrival",
+      "port": "BEC",
+      "origin": "QBCSTN",
+      "destination": "BECQ",
+      "berthCode": "BECQ",
+      "firstSeenAt": "2026-12-28T16:56:01.406Z",
+      "lastSeenAt": "2026-12-28T16:56:01.406Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-31 12:23",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-28T16:56:01.406Z",
+          "orderTime": "2026-12-31 12:23",
+          "origin": "QBCSTN",
+          "destination": "BECQ",
+          "berthCode": "BECQ",
           "seeded": false
         }
       ]

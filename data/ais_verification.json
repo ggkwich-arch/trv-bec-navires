@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-28T06:20:04.848Z",
-  "checkedLabel": "Auto • 01 h 20",
+  "checkedAt": "2026-12-28T16:59:01.839Z",
+  "checkedLabel": "Auto • 11 h 59",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 47 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 48 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -52,10 +52,11 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 47,
+      "vesselsInArea": 48,
       "matched": 0,
       "bySource": {
-        "aishub": 47
+        "aishub": 43,
+        "station:ed25519:0oK9HsG3KXMrPEUGOfUw4avKlN3MPkY4ftYrNLnBhEc": 5
       },
       "error": null
     },
@@ -68,8 +69,8 @@
   },
   "vessels": [
     {
-      "id": "umiak-i-trv19-qbc103-202612280001",
-      "name": "UMIAK I",
+      "id": "smew-qbcstn-trv19-202612292030",
+      "name": "SMEW",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
@@ -85,8 +86,8 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "smew-qbcstn-trv19-202612292030",
-      "name": "SMEW",
+      "id": "harbour-first-qbcstn-becq-202612311223",
+      "name": "HARBOUR FIRST",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
