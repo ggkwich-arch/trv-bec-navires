@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-29T07:49:15.896Z",
-  "checkedLabel": "Auto • 02 h 49",
+  "checkedAt": "2026-12-29T16:02:27.690Z",
+  "checkedLabel": "Auto • 11 h 02",
   "status": "no_data",
   "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 49 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
@@ -47,7 +47,7 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 2,
+  "expectedCount": 4,
   "attributions": [],
   "sources": {
     "openwaters": {
@@ -69,7 +69,7 @@
   },
   "vessels": [
     {
-      "id": "smew-qbcstn-trv19-202612292030",
+      "id": "smew-qbcstn-trv19-202612301001",
       "name": "SMEW",
       "mmsi": null,
       "confirmed": false,
@@ -88,6 +88,40 @@
     {
       "id": "harbour-first-qbcstn-becq-202612311223",
       "name": "HARBOUR FIRST",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "maccoa-qbcstn-trv20-202612311923",
+      "name": "MACCOA",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "koznitza-qbcstn-bec5-202612312148",
+      "name": "KOZNITZA",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,

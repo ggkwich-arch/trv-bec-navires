@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-27T23:29:01.673Z",
-  "lastRunAt": "2026-12-29T07:46:15.507Z",
+  "lastRunAt": "2026-12-29T15:59:27.270Z",
   "entries": [
     {
       "name": "SMEW",
@@ -9,9 +9,9 @@
       "port": "TRV",
       "arrivalOrigin": "QBCSTN",
       "arrivalDirection": "montant",
-      "arrivalOrderTime": "2026-12-29 20:30",
+      "arrivalOrderTime": "2026-12-30 10:01",
       "firstSeenAt": "2026-12-27T23:29:01.673Z",
-      "lastSeenAt": "2026-12-29T07:46:15.507Z",
+      "lastSeenAt": "2026-12-29T15:59:27.270Z",
       "present": true,
       "departureClosedSeen": false
     },
@@ -23,7 +23,31 @@
       "arrivalDirection": "montant",
       "arrivalOrderTime": "2026-12-31 12:23",
       "firstSeenAt": "2026-12-28T16:56:01.406Z",
-      "lastSeenAt": "2026-12-29T07:46:15.507Z",
+      "lastSeenAt": "2026-12-29T15:59:27.270Z",
+      "present": true,
+      "departureClosedSeen": false
+    },
+    {
+      "name": "MACCOA",
+      "berthCode": "TRV20",
+      "port": "TRV",
+      "arrivalOrigin": "QBCSTN",
+      "arrivalDirection": "montant",
+      "arrivalOrderTime": "2026-12-31 19:23",
+      "firstSeenAt": "2026-12-29T15:59:27.270Z",
+      "lastSeenAt": "2026-12-29T15:59:27.270Z",
+      "present": true,
+      "departureClosedSeen": false
+    },
+    {
+      "name": "KOZNITZA",
+      "berthCode": "BEC5",
+      "port": "BEC",
+      "arrivalOrigin": "QBCSTN",
+      "arrivalDirection": "montant",
+      "arrivalOrderTime": "2026-12-31 21:48",
+      "firstSeenAt": "2026-12-29T15:59:27.270Z",
+      "lastSeenAt": "2026-12-29T15:59:27.270Z",
       "present": true,
       "departureClosedSeen": false
     }

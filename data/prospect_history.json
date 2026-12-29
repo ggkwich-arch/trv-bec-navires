@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-29T07:46:15.507Z",
+  "lastRunAt": "2026-12-29T15:59:27.270Z",
   "entries": [
     {
       "id": "federal-alster-departure-202612141000",
@@ -32,34 +32,6 @@
       "missedSinceAt": "2026-12-17T04:11:57.868Z"
     },
     {
-      "id": "federal-franklin-departure-202612141800",
-      "name": "FEDERAL FRANKLIN",
-      "movement": "departure",
-      "port": "BEC",
-      "origin": "BEC5",
-      "destination": "QBCSTN",
-      "berthCode": "BEC5",
-      "firstSeenAt": "2026-12-13T22:45:30.935Z",
-      "lastSeenAt": "2026-12-15T13:34:33.422Z",
-      "present": false,
-      "closed": true,
-      "lastStatus": "Sailing (DDS)",
-      "lastOrderTime": "2026-12-15 04:00",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-13T22:45:30.935Z",
-          "orderTime": "2026-12-14 18:00",
-          "origin": "BEC5",
-          "destination": "SNOA",
-          "berthCode": "BEC5",
-          "seeded": false
-        }
-      ],
-      "missedSinceAt": "2026-12-15T15:16:12.869Z"
-    },
-    {
       "id": "federal-kushiro-arrival-202612150900",
       "name": "FEDERAL KUSHIRO",
       "movement": "arrival",
@@ -86,34 +58,6 @@
         }
       ],
       "missedSinceAt": "2026-12-16T08:29:39.793Z"
-    },
-    {
-      "id": "genco-freedom-departure-202612142200",
-      "name": "GENCO FREEDOM",
-      "movement": "departure",
-      "port": "BEC",
-      "origin": "BEC4",
-      "destination": "QBCSTN",
-      "berthCode": "BEC4",
-      "firstSeenAt": "2026-12-14T14:40:05.470Z",
-      "lastSeenAt": "2026-12-15T15:16:12.869Z",
-      "present": false,
-      "closed": true,
-      "lastStatus": "Sailing (DDS)",
-      "lastOrderTime": "2026-12-15 06:00",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-14T14:40:05.470Z",
-          "orderTime": "2026-12-14 22:00",
-          "origin": "BEC4",
-          "destination": "QBCSTN",
-          "berthCode": "BEC4",
-          "seeded": false
-        }
-      ],
-      "missedSinceAt": "2026-12-15T16:55:42.499Z"
     },
     {
       "id": "harbour-express-arrival-202612161400",
@@ -786,11 +730,11 @@
       "destination": "TRV19",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-27T20:29:42.910Z",
-      "lastSeenAt": "2026-12-29T07:46:15.507Z",
+      "lastSeenAt": "2026-12-29T15:59:27.270Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-29 20:30",
+      "lastOrderTime": "2026-12-30 10:01",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -813,7 +757,7 @@
       "destination": "BECQ",
       "berthCode": "BECQ",
       "firstSeenAt": "2026-12-28T16:56:01.406Z",
-      "lastSeenAt": "2026-12-29T07:46:15.507Z",
+      "lastSeenAt": "2026-12-29T15:59:27.270Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -827,6 +771,60 @@
           "origin": "QBCSTN",
           "destination": "BECQ",
           "berthCode": "BECQ",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "maccoa-arrival-202612311923",
+      "name": "MACCOA",
+      "movement": "arrival",
+      "port": "TRV",
+      "origin": "QBCSTN",
+      "destination": "TRV20",
+      "berthCode": "TRV20",
+      "firstSeenAt": "2026-12-29T15:59:27.270Z",
+      "lastSeenAt": "2026-12-29T15:59:27.270Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-31 19:23",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-29T15:59:27.270Z",
+          "orderTime": "2026-12-31 19:23",
+          "origin": "QBCSTN",
+          "destination": "TRV20",
+          "berthCode": "TRV20",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "koznitza-arrival-202612312148",
+      "name": "KOZNITZA",
+      "movement": "arrival",
+      "port": "BEC",
+      "origin": "QBCSTN",
+      "destination": "BEC5",
+      "berthCode": "BEC5",
+      "firstSeenAt": "2026-12-29T15:59:27.270Z",
+      "lastSeenAt": "2026-12-29T15:59:27.270Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-31 21:48",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-29T15:59:27.270Z",
+          "orderTime": "2026-12-31 21:48",
+          "origin": "QBCSTN",
+          "destination": "BEC5",
+          "berthCode": "BEC5",
           "seeded": false
         }
       ]
