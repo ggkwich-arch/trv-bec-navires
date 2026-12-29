@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-28T16:56:01.406Z",
+  "lastRunAt": "2026-12-29T00:51:38.027Z",
   "entries": [
     {
       "id": "federal-alster-departure-202612141000",
@@ -870,7 +870,7 @@
       "destination": "TRV19",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-27T20:29:42.910Z",
-      "lastSeenAt": "2026-12-28T16:56:01.406Z",
+      "lastSeenAt": "2026-12-29T00:51:38.027Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -897,7 +897,7 @@
       "destination": "BECQ",
       "berthCode": "BECQ",
       "firstSeenAt": "2026-12-28T16:56:01.406Z",
-      "lastSeenAt": "2026-12-28T16:56:01.406Z",
+      "lastSeenAt": "2026-12-29T00:51:38.027Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
