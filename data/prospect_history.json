@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-29T15:59:27.270Z",
+  "lastRunAt": "2026-12-29T22:06:50.157Z",
   "entries": [
     {
       "id": "federal-alster-departure-202612141000",
@@ -730,11 +730,11 @@
       "destination": "TRV19",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-27T20:29:42.910Z",
-      "lastSeenAt": "2026-12-29T15:59:27.270Z",
+      "lastSeenAt": "2026-12-29T22:06:50.157Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-30 10:01",
+      "lastOrderTime": "2026-12-30 09:45",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -757,11 +757,11 @@
       "destination": "BECQ",
       "berthCode": "BECQ",
       "firstSeenAt": "2026-12-28T16:56:01.406Z",
-      "lastSeenAt": "2026-12-29T15:59:27.270Z",
+      "lastSeenAt": "2026-12-29T22:06:50.157Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-31 12:23",
+      "lastOrderTime": "2026-12-31 10:05",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -784,7 +784,7 @@
       "destination": "TRV20",
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-29T15:59:27.270Z",
+      "lastSeenAt": "2026-12-29T22:06:50.157Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -811,7 +811,7 @@
       "destination": "BEC5",
       "berthCode": "BEC5",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-29T15:59:27.270Z",
+      "lastSeenAt": "2026-12-29T22:06:50.157Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -825,6 +825,60 @@
           "origin": "QBCSTN",
           "destination": "BEC5",
           "berthCode": "BEC5",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "federal-tweed-arrival-202612300615",
+      "name": "FEDERAL TWEED",
+      "movement": "arrival",
+      "port": "BEC",
+      "origin": "QBCSTN",
+      "destination": "BEC3",
+      "berthCode": "BEC3",
+      "firstSeenAt": "2026-12-29T22:06:50.157Z",
+      "lastSeenAt": "2026-12-29T22:06:50.157Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-30 06:15",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-29T22:06:50.157Z",
+          "orderTime": "2026-12-30 06:15",
+          "origin": "QBCSTN",
+          "destination": "BEC3",
+          "berthCode": "BEC3",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "unistar-arrival-202612310820",
+      "name": "UNISTAR",
+      "movement": "arrival",
+      "port": "TRV",
+      "origin": "QBCSTN",
+      "destination": "TRV9",
+      "berthCode": "TRV9",
+      "firstSeenAt": "2026-12-29T22:06:50.157Z",
+      "lastSeenAt": "2026-12-29T22:06:50.157Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2026-12-31 08:20",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2026-12-29T22:06:50.157Z",
+          "orderTime": "2026-12-31 08:20",
+          "origin": "QBCSTN",
+          "destination": "TRV9",
+          "berthCode": "TRV9",
           "seeded": false
         }
       ]
