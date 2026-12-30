@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-30T17:24:24.352Z",
+  "lastRunAt": "2026-12-30T22:51:49.648Z",
   "entries": [
     {
       "id": "federal-alster-departure-202612141000",
@@ -702,10 +702,10 @@
       "destination": "TRV19",
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-27T20:29:42.910Z",
-      "lastSeenAt": "2026-12-30T17:24:24.352Z",
+      "lastSeenAt": "2026-12-30T22:51:49.648Z",
       "present": true,
       "closed": false,
-      "lastStatus": "Dispatched(PAF)",
+      "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-30 10:00",
       "prospectCount": 1,
       "prospectSeeded": false,
@@ -729,11 +729,11 @@
       "destination": "BECQ",
       "berthCode": "BECQ",
       "firstSeenAt": "2026-12-28T16:56:01.406Z",
-      "lastSeenAt": "2026-12-30T17:24:24.352Z",
+      "lastSeenAt": "2026-12-30T22:51:49.648Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-31 10:06",
+      "lastOrderTime": "2026-12-31 09:31",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -756,7 +756,7 @@
       "destination": "TRV20",
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-30T17:24:24.352Z",
+      "lastSeenAt": "2026-12-30T22:51:49.648Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -783,7 +783,7 @@
       "destination": "BEC5",
       "berthCode": "BEC5",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-30T17:24:24.352Z",
+      "lastSeenAt": "2026-12-30T22:51:49.648Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -811,8 +811,8 @@
       "berthCode": "BEC3",
       "firstSeenAt": "2026-12-29T22:06:50.157Z",
       "lastSeenAt": "2026-12-30T17:24:24.352Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-30 09:45",
       "prospectCount": 1,
@@ -826,7 +826,8 @@
           "berthCode": "BEC3",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-30T22:51:49.648Z"
     },
     {
       "id": "unistar-arrival-202612310820",
@@ -837,11 +838,11 @@
       "destination": "TRV9",
       "berthCode": "TRV9",
       "firstSeenAt": "2026-12-29T22:06:50.157Z",
-      "lastSeenAt": "2026-12-30T17:24:24.352Z",
+      "lastSeenAt": "2026-12-30T22:51:49.648Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-31 09:20",
+      "lastOrderTime": "2026-12-31 08:40",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
