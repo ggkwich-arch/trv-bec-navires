@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-30T02:42:56.017Z",
-  "checkedLabel": "Auto • 21 h 42",
+  "checkedAt": "2026-12-30T09:56:58.416Z",
+  "checkedLabel": "Auto • 04 h 56",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 54 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 56 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -52,11 +52,11 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 54,
+      "vesselsInArea": 56,
       "matched": 0,
       "bySource": {
         "aishub": 50,
-        "station:ed25519:0oK9HsG3KXMrPEUGOfUw4avKlN3MPkY4ftYrNLnBhEc": 4
+        "station:ed25519:0oK9HsG3KXMrPEUGOfUw4avKlN3MPkY4ftYrNLnBhEc": 6
       },
       "error": null
     },
@@ -69,8 +69,8 @@
   },
   "vessels": [
     {
-      "id": "smew-qbcstn-trv19-202612300959",
-      "name": "SMEW",
+      "id": "federal-tweed-qbcstn-bec3-202612300930",
+      "name": "FEDERAL TWEED",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
@@ -86,8 +86,8 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "federal-tweed-qbcstn-bec3-202612302331",
-      "name": "FEDERAL TWEED",
+      "id": "smew-qbcstn-trv19-202612300950",
+      "name": "SMEW",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
