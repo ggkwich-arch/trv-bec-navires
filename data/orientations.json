@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-27T23:29:01.673Z",
-  "lastRunAt": "2026-12-29T22:06:50.157Z",
+  "lastRunAt": "2026-12-30T02:39:55.733Z",
   "entries": [
     {
       "name": "SMEW",
@@ -9,9 +9,9 @@
       "port": "TRV",
       "arrivalOrigin": "QBCSTN",
       "arrivalDirection": "montant",
-      "arrivalOrderTime": "2026-12-30 09:45",
+      "arrivalOrderTime": "2026-12-30 09:59",
       "firstSeenAt": "2026-12-27T23:29:01.673Z",
-      "lastSeenAt": "2026-12-29T22:06:50.157Z",
+      "lastSeenAt": "2026-12-30T02:39:55.733Z",
       "present": true,
       "departureClosedSeen": false
     },
@@ -23,7 +23,7 @@
       "arrivalDirection": "montant",
       "arrivalOrderTime": "2026-12-31 10:05",
       "firstSeenAt": "2026-12-28T16:56:01.406Z",
-      "lastSeenAt": "2026-12-29T22:06:50.157Z",
+      "lastSeenAt": "2026-12-30T02:39:55.733Z",
       "present": true,
       "departureClosedSeen": false
     },
@@ -35,7 +35,7 @@
       "arrivalDirection": "montant",
       "arrivalOrderTime": "2026-12-31 19:23",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-29T22:06:50.157Z",
+      "lastSeenAt": "2026-12-30T02:39:55.733Z",
       "present": true,
       "departureClosedSeen": false
     },
@@ -47,7 +47,7 @@
       "arrivalDirection": "montant",
       "arrivalOrderTime": "2026-12-31 21:48",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-29T22:06:50.157Z",
+      "lastSeenAt": "2026-12-30T02:39:55.733Z",
       "present": true,
       "departureClosedSeen": false
     },
@@ -57,9 +57,9 @@
       "port": "BEC",
       "arrivalOrigin": "QBCSTN",
       "arrivalDirection": "montant",
-      "arrivalOrderTime": "2026-12-30 06:15",
+      "arrivalOrderTime": "2026-12-30 23:31",
       "firstSeenAt": "2026-12-29T22:06:50.157Z",
-      "lastSeenAt": "2026-12-29T22:06:50.157Z",
+      "lastSeenAt": "2026-12-30T02:39:55.733Z",
       "present": true,
       "departureClosedSeen": false
     },
@@ -71,7 +71,7 @@
       "arrivalDirection": "montant",
       "arrivalOrderTime": "2026-12-31 08:20",
       "firstSeenAt": "2026-12-29T22:06:50.157Z",
-      "lastSeenAt": "2026-12-29T22:06:50.157Z",
+      "lastSeenAt": "2026-12-30T02:39:55.733Z",
       "present": true,
       "departureClosedSeen": false
     }
