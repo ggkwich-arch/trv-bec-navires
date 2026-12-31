@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-31T18:18:02.203Z",
-  "checkedLabel": "Auto • 13 h 18",
-  "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 53 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "checkedAt": "2026-12-31T23:44:06.224Z",
+  "checkedLabel": "Auto • 18 h 44",
+  "status": "ok",
+  "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
     [
       [
@@ -46,17 +46,19 @@
     ]
   ],
   "listenSeconds": 180,
-  "confirmedCount": 0,
-  "expectedCount": 5,
-  "attributions": [],
+  "confirmedCount": 1,
+  "expectedCount": 4,
+  "attributions": [
+    "Open Waters AIS (https://openwaters.io/ais/)"
+  ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 53,
-      "matched": 0,
+      "vesselsInArea": 52,
+      "matched": 1,
       "bySource": {
-        "aishub": 46,
-        "station:ed25519:0oK9HsG3KXMrPEUGOfUw4avKlN3MPkY4ftYrNLnBhEc": 7
+        "aishub": 47,
+        "station:ed25519:0oK9HsG3KXMrPEUGOfUw4avKlN3MPkY4ftYrNLnBhEc": 5
       },
       "error": null
     },
@@ -68,23 +70,6 @@
     }
   },
   "vessels": [
-    {
-      "id": "harbour-first-qbcstn-bec2-202612311020",
-      "name": "HARBOUR FIRST",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
     {
       "id": "unistar-qbcstn-trv9-202612310900",
       "name": "UNISTAR",
@@ -103,24 +88,24 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "koznitza-qbcstn-bec5-202612312330",
+      "id": "koznitza-qbcstn-bec5-202612312320",
       "name": "KOZNITZA",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
+      "mmsi": 249142000,
+      "confirmed": true,
+      "lastSeenAt": "2026-12-31T23:44:02.000Z",
+      "lastSeenLabel": "2026-12-31 18 h 44 min 02 s",
+      "aisProvider": "openwaters",
+      "aisSource": "station:ed25519:0oK9HsG3KXMrPEUGOfUw4avKlN3MPkY4ftYrNLnBhEc",
+      "attribution": "Open Waters AIS (https://openwaters.io/ais/)",
+      "speedKnots": 11.1,
+      "course": 251,
+      "navigationalStatus": 0,
+      "distanceKm": 212.5,
+      "etaAt": "2027-01-01T10:04:15.239Z",
       "etaUnavailableReason": null
     },
     {
-      "id": "maccoa-qbcstn-trv20-202701010050",
+      "id": "maccoa-qbcstn-trv20-202701010100",
       "name": "MACCOA",
       "mmsi": null,
       "confirmed": false,

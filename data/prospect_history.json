@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-31T18:18:01.419Z",
+  "lastRunAt": "2026-12-31T23:44:04.918Z",
   "entries": [
     {
       "id": "rt-hon-paul-j-martin-arrival-202612171400",
@@ -647,8 +647,8 @@
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-28T16:56:01.406Z",
       "lastSeenAt": "2026-12-31T18:18:01.419Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-31 10:20",
       "prospectCount": 1,
@@ -662,7 +662,8 @@
           "berthCode": "BECQ",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-31T23:44:04.918Z"
     },
     {
       "id": "maccoa-arrival-202612311923",
@@ -673,11 +674,11 @@
       "destination": "TRV20",
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-31T18:18:01.419Z",
+      "lastSeenAt": "2026-12-31T23:44:04.918Z",
       "present": true,
       "closed": false,
-      "lastStatus": "Prospect",
-      "lastOrderTime": "2027-01-01 00:50",
+      "lastStatus": "Order Confirmed",
+      "lastOrderTime": "2027-01-01 01:00",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -700,11 +701,11 @@
       "destination": "BEC5",
       "berthCode": "BEC5",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-31T18:18:01.419Z",
+      "lastSeenAt": "2026-12-31T23:44:04.918Z",
       "present": true,
       "closed": false,
-      "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-31 23:30",
+      "lastStatus": "Order Confirmed",
+      "lastOrderTime": "2026-12-31 23:20",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -755,7 +756,7 @@
       "destination": "TRV9",
       "berthCode": "TRV9",
       "firstSeenAt": "2026-12-29T22:06:50.157Z",
-      "lastSeenAt": "2026-12-31T18:18:01.419Z",
+      "lastSeenAt": "2026-12-31T23:44:04.918Z",
       "present": true,
       "closed": false,
       "lastStatus": "Sailing (DDS)",
@@ -782,7 +783,7 @@
       "destination": "QBCSTN",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-31T18:18:01.419Z",
-      "lastSeenAt": "2026-12-31T18:18:01.419Z",
+      "lastSeenAt": "2026-12-31T23:44:04.918Z",
       "present": true,
       "closed": false,
       "lastStatus": "Order Confirmed",
