@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-30T22:51:49.648Z",
+  "lastRunAt": "2026-12-31T03:11:24.980Z",
   "entries": [
     {
       "id": "federal-alster-departure-202612141000",
@@ -703,8 +703,8 @@
       "berthCode": "TRV19",
       "firstSeenAt": "2026-12-27T20:29:42.910Z",
       "lastSeenAt": "2026-12-30T22:51:49.648Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2026-12-30 10:00",
       "prospectCount": 1,
@@ -718,7 +718,8 @@
           "berthCode": "TRV19",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2026-12-31T03:11:24.980Z"
     },
     {
       "id": "harbour-first-arrival-202612311223",
@@ -726,10 +727,10 @@
       "movement": "arrival",
       "port": "BEC",
       "origin": "QBCSTN",
-      "destination": "BECQ",
-      "berthCode": "BECQ",
+      "destination": "BEC2",
+      "berthCode": "BEC2",
       "firstSeenAt": "2026-12-28T16:56:01.406Z",
-      "lastSeenAt": "2026-12-30T22:51:49.648Z",
+      "lastSeenAt": "2026-12-31T03:11:24.980Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -756,11 +757,11 @@
       "destination": "TRV20",
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-30T22:51:49.648Z",
+      "lastSeenAt": "2026-12-31T03:11:24.980Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-31 21:53",
+      "lastOrderTime": "2026-12-31 22:20",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -783,11 +784,11 @@
       "destination": "BEC5",
       "berthCode": "BEC5",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-30T22:51:49.648Z",
+      "lastSeenAt": "2026-12-31T03:11:24.980Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-31 21:48",
+      "lastOrderTime": "2026-12-31 23:30",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -838,11 +839,11 @@
       "destination": "TRV9",
       "berthCode": "TRV9",
       "firstSeenAt": "2026-12-29T22:06:50.157Z",
-      "lastSeenAt": "2026-12-30T22:51:49.648Z",
+      "lastSeenAt": "2026-12-31T03:11:24.980Z",
       "present": true,
       "closed": false,
-      "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-31 08:40",
+      "lastStatus": "Order Confirmed",
+      "lastOrderTime": "2026-12-31 08:45",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [

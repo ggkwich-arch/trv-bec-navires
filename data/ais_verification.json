@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-30T22:51:50.226Z",
-  "checkedLabel": "Auto • 17 h 51",
+  "checkedAt": "2026-12-31T03:11:25.796Z",
+  "checkedLabel": "Auto • 22 h 11",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 52 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 53 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -47,15 +47,15 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 5,
+  "expectedCount": 4,
   "attributions": [],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 52,
+      "vesselsInArea": 53,
       "matched": 0,
       "bySource": {
-        "aishub": 48,
+        "aishub": 49,
         "station:ed25519:0oK9HsG3KXMrPEUGOfUw4avKlN3MPkY4ftYrNLnBhEc": 4
       },
       "error": null
@@ -69,24 +69,7 @@
   },
   "vessels": [
     {
-      "id": "smew-qbcstn-trv19-202612301000",
-      "name": "SMEW",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
-    {
-      "id": "harbour-first-qbcstn-becq-202612310931",
+      "id": "harbour-first-qbcstn-bec2-202612310931",
       "name": "HARBOUR FIRST",
       "mmsi": null,
       "confirmed": false,
@@ -103,7 +86,7 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "unistar-qbcstn-trv9-202612310840",
+      "id": "unistar-qbcstn-trv9-202612310845",
       "name": "UNISTAR",
       "mmsi": null,
       "confirmed": false,
@@ -120,8 +103,8 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "koznitza-qbcstn-bec5-202612312148",
-      "name": "KOZNITZA",
+      "id": "maccoa-qbcstn-trv20-202612312220",
+      "name": "MACCOA",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
@@ -137,8 +120,8 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "maccoa-qbcstn-trv20-202612312153",
-      "name": "MACCOA",
+      "id": "koznitza-qbcstn-bec5-202612312330",
+      "name": "KOZNITZA",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,

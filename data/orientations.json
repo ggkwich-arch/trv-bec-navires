@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-27T23:29:01.673Z",
-  "lastRunAt": "2026-12-30T22:51:49.648Z",
+  "lastRunAt": "2026-12-31T03:11:24.980Z",
   "entries": [
     {
       "name": "SMEW",
@@ -12,7 +12,7 @@
       "arrivalOrderTime": "2026-12-30 10:00",
       "firstSeenAt": "2026-12-27T23:29:01.673Z",
       "lastSeenAt": "2026-12-30T22:51:49.648Z",
-      "present": true,
+      "present": false,
       "departureClosedSeen": false
     },
     {
@@ -24,7 +24,7 @@
       "arrivalOrderTime": "2026-12-31 09:31",
       "firstSeenAt": "2026-12-28T16:56:01.406Z",
       "lastSeenAt": "2026-12-30T22:51:49.648Z",
-      "present": true,
+      "present": false,
       "departureClosedSeen": false
     },
     {
@@ -33,9 +33,9 @@
       "port": "TRV",
       "arrivalOrigin": "QBCSTN",
       "arrivalDirection": "montant",
-      "arrivalOrderTime": "2026-12-31 21:53",
+      "arrivalOrderTime": "2026-12-31 22:20",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-30T22:51:49.648Z",
+      "lastSeenAt": "2026-12-31T03:11:24.980Z",
       "present": true,
       "departureClosedSeen": false
     },
@@ -45,9 +45,9 @@
       "port": "BEC",
       "arrivalOrigin": "QBCSTN",
       "arrivalDirection": "montant",
-      "arrivalOrderTime": "2026-12-31 21:48",
+      "arrivalOrderTime": "2026-12-31 23:30",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-30T22:51:49.648Z",
+      "lastSeenAt": "2026-12-31T03:11:24.980Z",
       "present": true,
       "departureClosedSeen": false
     },
@@ -69,9 +69,21 @@
       "port": "TRV",
       "arrivalOrigin": "QBCSTN",
       "arrivalDirection": "montant",
-      "arrivalOrderTime": "2026-12-31 08:40",
+      "arrivalOrderTime": "2026-12-31 08:45",
       "firstSeenAt": "2026-12-29T22:06:50.157Z",
-      "lastSeenAt": "2026-12-30T22:51:49.648Z",
+      "lastSeenAt": "2026-12-31T03:11:24.980Z",
+      "present": true,
+      "departureClosedSeen": false
+    },
+    {
+      "name": "HARBOUR FIRST",
+      "berthCode": "BEC2",
+      "port": "BEC",
+      "arrivalOrigin": "QBCSTN",
+      "arrivalDirection": "montant",
+      "arrivalOrderTime": "2026-12-31 09:31",
+      "firstSeenAt": "2026-12-31T03:11:24.980Z",
+      "lastSeenAt": "2026-12-31T03:11:24.980Z",
       "present": true,
       "departureClosedSeen": false
     }
