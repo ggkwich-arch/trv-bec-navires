@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2026-12-31T10:51:39.568Z",
+  "lastRunAt": "2026-12-31T18:18:01.419Z",
   "entries": [
     {
       "id": "rt-hon-paul-j-martin-arrival-202612171400",
@@ -58,34 +58,6 @@
         }
       ],
       "missedSinceAt": "2026-12-18T17:51:11.282Z"
-    },
-    {
-      "id": "serene-monaco-arrival-202612180200",
-      "name": "SERENE MONACO",
-      "movement": "arrival",
-      "port": "BEC",
-      "origin": "QBCSTN",
-      "destination": "BECQ",
-      "berthCode": "BECQ",
-      "firstSeenAt": "2026-12-17T13:18:19.279Z",
-      "lastSeenAt": "2026-12-17T14:24:50.709Z",
-      "present": false,
-      "closed": false,
-      "lastStatus": "Prospect",
-      "lastOrderTime": "2026-12-18 02:00",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-17T13:18:19.279Z",
-          "orderTime": "2026-12-18 02:00",
-          "origin": "QBCSTN",
-          "destination": "BECQ",
-          "berthCode": "BECQ",
-          "seeded": false
-        }
-      ],
-      "missedSinceAt": "2026-12-17T15:11:01.196Z"
     },
     {
       "id": "ginga-endurance-arrival-202612172305",
@@ -674,11 +646,11 @@
       "destination": "BEC2",
       "berthCode": "BEC2",
       "firstSeenAt": "2026-12-28T16:56:01.406Z",
-      "lastSeenAt": "2026-12-31T10:51:39.568Z",
+      "lastSeenAt": "2026-12-31T18:18:01.419Z",
       "present": true,
       "closed": false,
-      "lastStatus": "Order Confirmed",
-      "lastOrderTime": "2026-12-31 10:01",
+      "lastStatus": "Sailing (DDS)",
+      "lastOrderTime": "2026-12-31 10:20",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -701,7 +673,7 @@
       "destination": "TRV20",
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-31T10:51:39.568Z",
+      "lastSeenAt": "2026-12-31T18:18:01.419Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -728,7 +700,7 @@
       "destination": "BEC5",
       "berthCode": "BEC5",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-31T10:51:39.568Z",
+      "lastSeenAt": "2026-12-31T18:18:01.419Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -783,11 +755,11 @@
       "destination": "TRV9",
       "berthCode": "TRV9",
       "firstSeenAt": "2026-12-29T22:06:50.157Z",
-      "lastSeenAt": "2026-12-31T10:51:39.568Z",
+      "lastSeenAt": "2026-12-31T18:18:01.419Z",
       "present": true,
       "closed": false,
-      "lastStatus": "Dispatched(PAF)",
-      "lastOrderTime": "2026-12-31 08:45",
+      "lastStatus": "Sailing (DDS)",
+      "lastOrderTime": "2026-12-31 09:00",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -800,6 +772,24 @@
           "seeded": false
         }
       ]
+    },
+    {
+      "id": "blair-mckeil-departure-202701010900",
+      "name": "BLAIR MCKEIL",
+      "movement": "departure",
+      "port": "TRV",
+      "origin": "TRV13",
+      "destination": "QBCSTN",
+      "berthCode": "TRV13",
+      "firstSeenAt": "2026-12-31T18:18:01.419Z",
+      "lastSeenAt": "2026-12-31T18:18:01.419Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Order Confirmed",
+      "lastOrderTime": "2027-01-01 09:00",
+      "prospectCount": 0,
+      "prospectSeeded": false,
+      "prospectEntries": []
     }
   ]
 }

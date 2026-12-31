@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-27T23:29:01.673Z",
-  "lastRunAt": "2026-12-31T10:51:39.568Z",
+  "lastRunAt": "2026-12-31T18:18:01.419Z",
   "entries": [
     {
       "name": "SMEW",
@@ -35,7 +35,7 @@
       "arrivalDirection": "montant",
       "arrivalOrderTime": "2027-01-01 00:50",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-31T10:51:39.568Z",
+      "lastSeenAt": "2026-12-31T18:18:01.419Z",
       "present": true,
       "departureClosedSeen": false
     },
@@ -47,7 +47,7 @@
       "arrivalDirection": "montant",
       "arrivalOrderTime": "2026-12-31 23:30",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2026-12-31T10:51:39.568Z",
+      "lastSeenAt": "2026-12-31T18:18:01.419Z",
       "present": true,
       "departureClosedSeen": false
     },
@@ -69,9 +69,9 @@
       "port": "TRV",
       "arrivalOrigin": "QBCSTN",
       "arrivalDirection": "montant",
-      "arrivalOrderTime": "2026-12-31 08:45",
+      "arrivalOrderTime": "2026-12-31 09:00",
       "firstSeenAt": "2026-12-29T22:06:50.157Z",
-      "lastSeenAt": "2026-12-31T10:51:39.568Z",
+      "lastSeenAt": "2026-12-31T18:18:01.419Z",
       "present": true,
       "departureClosedSeen": false
     },
@@ -81,9 +81,9 @@
       "port": "BEC",
       "arrivalOrigin": "QBCSTN",
       "arrivalDirection": "montant",
-      "arrivalOrderTime": "2026-12-31 10:01",
+      "arrivalOrderTime": "2026-12-31 10:20",
       "firstSeenAt": "2026-12-31T03:11:24.980Z",
-      "lastSeenAt": "2026-12-31T10:51:39.568Z",
+      "lastSeenAt": "2026-12-31T18:18:01.419Z",
       "present": true,
       "departureClosedSeen": false
     }
