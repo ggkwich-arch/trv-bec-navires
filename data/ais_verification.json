@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-31T23:44:06.224Z",
-  "checkedLabel": "Auto • 18 h 44",
+  "checkedAt": "2027-01-01T04:05:06.701Z",
+  "checkedLabel": "Auto • 23 h 05",
   "status": "ok",
   "statusReason": "1 navire(s) d'e-fiche vu(s) par AIS sur le Saint-Laurent (Montréal à Matane).",
   "boundingBoxes": [
@@ -47,18 +47,17 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 1,
-  "expectedCount": 4,
+  "expectedCount": 3,
   "attributions": [
     "Open Waters AIS (https://openwaters.io/ais/)"
   ],
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 52,
+      "vesselsInArea": 4,
       "matched": 1,
       "bySource": {
-        "aishub": 47,
-        "station:ed25519:0oK9HsG3KXMrPEUGOfUw4avKlN3MPkY4ftYrNLnBhEc": 5
+        "station:ed25519:0oK9HsG3KXMrPEUGOfUw4avKlN3MPkY4ftYrNLnBhEc": 4
       },
       "error": null
     },
@@ -71,8 +70,8 @@
   },
   "vessels": [
     {
-      "id": "unistar-qbcstn-trv9-202612310900",
-      "name": "UNISTAR",
+      "id": "koznitza-qbcstn-bec5-202612312300",
+      "name": "KOZNITZA",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,
@@ -88,37 +87,20 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "koznitza-qbcstn-bec5-202612312320",
-      "name": "KOZNITZA",
-      "mmsi": 249142000,
+      "id": "maccoa-qbcstn-trv20-202701010130",
+      "name": "MACCOA",
+      "mmsi": 212340000,
       "confirmed": true,
-      "lastSeenAt": "2026-12-31T23:44:02.000Z",
-      "lastSeenLabel": "2026-12-31 18 h 44 min 02 s",
+      "lastSeenAt": "2027-01-01T04:05:05.000Z",
+      "lastSeenLabel": "2026-12-31 23 h 05 min 05 s",
       "aisProvider": "openwaters",
       "aisSource": "station:ed25519:0oK9HsG3KXMrPEUGOfUw4avKlN3MPkY4ftYrNLnBhEc",
       "attribution": "Open Waters AIS (https://openwaters.io/ais/)",
-      "speedKnots": 11.1,
-      "course": 251,
+      "speedKnots": 13.4,
+      "course": 215,
       "navigationalStatus": 0,
-      "distanceKm": 212.5,
-      "etaAt": "2027-01-01T10:04:15.239Z",
-      "etaUnavailableReason": null
-    },
-    {
-      "id": "maccoa-qbcstn-trv20-202701010100",
-      "name": "MACCOA",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
+      "distanceKm": 182.8,
+      "etaAt": "2027-01-01T11:27:02.520Z",
       "etaUnavailableReason": null
     },
     {
