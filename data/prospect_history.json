@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2027-01-01T04:05:05.843Z",
+  "lastRunAt": "2027-01-01T12:40:10.389Z",
   "entries": [
     {
       "id": "nord-bremen-departure-202612171600",
@@ -646,10 +646,10 @@
       "destination": "TRV20",
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2027-01-01T04:05:05.843Z",
+      "lastSeenAt": "2027-01-01T12:40:10.389Z",
       "present": true,
       "closed": false,
-      "lastStatus": "Dispatched(PAF)",
+      "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2027-01-01 01:30",
       "prospectCount": 1,
       "prospectSeeded": false,
@@ -674,8 +674,8 @@
       "berthCode": "BEC5",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
       "lastSeenAt": "2027-01-01T04:05:05.843Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Dispatched(PAF)",
       "lastOrderTime": "2026-12-31 23:00",
       "prospectCount": 1,
@@ -689,7 +689,8 @@
           "berthCode": "BEC5",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2027-01-01T12:40:10.389Z"
     },
     {
       "id": "federal-tweed-arrival-202612300615",
@@ -756,14 +757,68 @@
       "destination": "QBCSTN",
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-31T18:18:01.419Z",
-      "lastSeenAt": "2027-01-01T04:05:05.843Z",
+      "lastSeenAt": "2027-01-01T12:40:10.389Z",
       "present": true,
       "closed": false,
-      "lastStatus": "Order Confirmed",
+      "lastStatus": "Dispatched(PAF)",
       "lastOrderTime": "2027-01-01 09:00",
       "prospectCount": 0,
       "prospectSeeded": false,
       "prospectEntries": []
+    },
+    {
+      "id": "miedwie-arrival-202701012100",
+      "name": "MIEDWIE",
+      "movement": "arrival",
+      "port": "TRV",
+      "origin": "SLBSTN",
+      "destination": "TRVQ",
+      "berthCode": "TRVQ",
+      "firstSeenAt": "2027-01-01T12:40:10.389Z",
+      "lastSeenAt": "2027-01-01T12:40:10.389Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2027-01-01 21:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2027-01-01T12:40:10.389Z",
+          "orderTime": "2027-01-01 21:00",
+          "origin": "SLBSTN",
+          "destination": "TRVQ",
+          "berthCode": "TRVQ",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "bulk-valor-arrival-202701031107",
+      "name": "BULK VALOR",
+      "movement": "arrival",
+      "port": "TRV",
+      "origin": "QBCSTN",
+      "destination": "TRV13",
+      "berthCode": "TRV13",
+      "firstSeenAt": "2027-01-01T12:40:10.389Z",
+      "lastSeenAt": "2027-01-01T12:40:10.389Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2027-01-03 11:07",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2027-01-01T12:40:10.389Z",
+          "orderTime": "2027-01-03 11:07",
+          "origin": "QBCSTN",
+          "destination": "TRV13",
+          "berthCode": "TRV13",
+          "seeded": false
+        }
+      ]
     }
   ]
 }

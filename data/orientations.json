@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-27T23:29:01.673Z",
-  "lastRunAt": "2027-01-01T04:05:05.843Z",
+  "lastRunAt": "2027-01-01T12:40:10.389Z",
   "entries": [
     {
       "name": "SMEW",
@@ -35,7 +35,7 @@
       "arrivalDirection": "montant",
       "arrivalOrderTime": "2027-01-01 01:30",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
-      "lastSeenAt": "2027-01-01T04:05:05.843Z",
+      "lastSeenAt": "2027-01-01T12:40:10.389Z",
       "present": true,
       "departureClosedSeen": false
     },
@@ -48,7 +48,7 @@
       "arrivalOrderTime": "2026-12-31 23:00",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
       "lastSeenAt": "2027-01-01T04:05:05.843Z",
-      "present": true,
+      "present": false,
       "departureClosedSeen": false
     },
     {
@@ -85,6 +85,30 @@
       "firstSeenAt": "2026-12-31T03:11:24.980Z",
       "lastSeenAt": "2026-12-31T18:18:01.419Z",
       "present": false,
+      "departureClosedSeen": false
+    },
+    {
+      "name": "MIEDWIE",
+      "berthCode": "TRVQ",
+      "port": "TRV",
+      "arrivalOrigin": "SLBSTN",
+      "arrivalDirection": "descendant",
+      "arrivalOrderTime": "2027-01-01 21:00",
+      "firstSeenAt": "2027-01-01T12:40:10.389Z",
+      "lastSeenAt": "2027-01-01T12:40:10.389Z",
+      "present": true,
+      "departureClosedSeen": false
+    },
+    {
+      "name": "BULK VALOR",
+      "berthCode": "TRV13",
+      "port": "TRV",
+      "arrivalOrigin": "QBCSTN",
+      "arrivalDirection": "montant",
+      "arrivalOrderTime": "2027-01-03 11:07",
+      "firstSeenAt": "2027-01-01T12:40:10.389Z",
+      "lastSeenAt": "2027-01-01T12:40:10.389Z",
+      "present": true,
       "departureClosedSeen": false
     }
   ]
