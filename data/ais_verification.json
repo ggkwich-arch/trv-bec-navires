@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2027-01-01T12:40:11.162Z",
-  "checkedLabel": "Auto • 07 h 40",
-  "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 16 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "checkedAt": "2027-01-01T20:30:46.721Z",
+  "checkedLabel": "Auto • 15 h 30",
+  "status": "connection_failed",
+  "statusReason": "Open Waters et AISStream injoignables pour le moment.",
   "boundingBoxes": [
     [
       [
@@ -47,18 +47,15 @@
   ],
   "listenSeconds": 180,
   "confirmedCount": 0,
-  "expectedCount": 4,
+  "expectedCount": 2,
   "attributions": [],
   "sources": {
     "openwaters": {
-      "ok": true,
-      "vesselsInArea": 16,
+      "ok": false,
+      "vesselsInArea": 0,
       "matched": 0,
-      "bySource": {
-        "station:ed25519:GSBJj8pWXG4JwlfJgcSOjId0PthSJk1rJE6VcjOQHwM": 13,
-        "station:ed25519:0oK9HsG3KXMrPEUGOfUw4avKlN3MPkY4ftYrNLnBhEc": 3
-      },
-      "error": null
+      "bySource": null,
+      "error": "fetch failed"
     },
     "aisstream": {
       "ok": false,
@@ -69,59 +66,25 @@
   },
   "vessels": [
     {
-      "id": "maccoa-qbcstn-trv20-202701010130",
-      "name": "MACCOA",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
-    {
-      "id": "blair-mckeil-trv13-qbcstn-202701010900",
-      "name": "BLAIR MCKEIL",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
-    {
-      "id": "miedwie-slbstn-trvq-202701012100",
-      "name": "MIEDWIE",
-      "mmsi": null,
-      "confirmed": false,
-      "lastSeenAt": null,
-      "lastSeenLabel": null,
-      "aisProvider": null,
-      "aisSource": null,
-      "attribution": null,
-      "speedKnots": null,
-      "course": null,
-      "navigationalStatus": null,
-      "distanceKm": null,
-      "etaAt": null,
-      "etaUnavailableReason": null
-    },
-    {
       "id": "bulk-valor-qbcstn-trv13-202701031107",
       "name": "BULK VALOR",
+      "mmsi": null,
+      "confirmed": false,
+      "lastSeenAt": null,
+      "lastSeenLabel": null,
+      "aisProvider": null,
+      "aisSource": null,
+      "attribution": null,
+      "speedKnots": null,
+      "course": null,
+      "navigationalStatus": null,
+      "distanceKm": null,
+      "etaAt": null,
+      "etaUnavailableReason": null
+    },
+    {
+      "id": "miedwie-trva-trv19-202701032222",
+      "name": "MIEDWIE",
       "mmsi": null,
       "confirmed": false,
       "lastSeenAt": null,

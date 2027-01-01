@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-27T23:29:01.673Z",
-  "lastRunAt": "2027-01-01T12:40:10.389Z",
+  "lastRunAt": "2027-01-01T20:30:46.050Z",
   "entries": [
     {
       "name": "SMEW",
@@ -36,7 +36,7 @@
       "arrivalOrderTime": "2027-01-01 01:30",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
       "lastSeenAt": "2027-01-01T12:40:10.389Z",
-      "present": true,
+      "present": false,
       "departureClosedSeen": false
     },
     {
@@ -96,7 +96,7 @@
       "arrivalOrderTime": "2027-01-01 21:00",
       "firstSeenAt": "2027-01-01T12:40:10.389Z",
       "lastSeenAt": "2027-01-01T12:40:10.389Z",
-      "present": true,
+      "present": false,
       "departureClosedSeen": false
     },
     {
@@ -107,7 +107,7 @@
       "arrivalDirection": "montant",
       "arrivalOrderTime": "2027-01-03 11:07",
       "firstSeenAt": "2027-01-01T12:40:10.389Z",
-      "lastSeenAt": "2027-01-01T12:40:10.389Z",
+      "lastSeenAt": "2027-01-01T20:30:46.050Z",
       "present": true,
       "departureClosedSeen": false
     }

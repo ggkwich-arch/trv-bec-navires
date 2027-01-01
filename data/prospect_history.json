@@ -1,83 +1,8 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2027-01-01T12:40:10.389Z",
+  "lastRunAt": "2027-01-01T20:30:46.050Z",
   "entries": [
-    {
-      "id": "nord-bremen-departure-202612171600",
-      "name": "NORD BREMEN",
-      "movement": "departure",
-      "port": "TRV",
-      "origin": "TRV13",
-      "destination": "QBCSTN",
-      "berthCode": "TRV13",
-      "firstSeenAt": "2026-12-17T01:24:20.938Z",
-      "lastSeenAt": "2026-12-18T17:17:38.936Z",
-      "present": false,
-      "closed": true,
-      "lastStatus": "Sailing (DDS)",
-      "lastOrderTime": "2026-12-18 06:00",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-17T01:24:20.938Z",
-          "orderTime": "2026-12-17 16:00",
-          "origin": "TRV13",
-          "destination": "QBCSTN",
-          "berthCode": "TRV13",
-          "seeded": false
-        }
-      ],
-      "missedSinceAt": "2026-12-18T17:51:11.282Z"
-    },
-    {
-      "id": "ginga-endurance-arrival-202612172305",
-      "name": "GINGA ENDURANCE",
-      "movement": "arrival",
-      "port": "TRV",
-      "origin": "TRVA",
-      "destination": "TRV13",
-      "berthCode": "TRV13",
-      "firstSeenAt": "2026-12-17T16:27:03.291Z",
-      "lastSeenAt": "2026-12-18T13:21:13.198Z",
-      "present": false,
-      "closed": true,
-      "lastStatus": "Sailing (DDS)",
-      "lastOrderTime": "2026-12-18 06:30",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-17T16:27:03.291Z",
-          "orderTime": "2026-12-17 23:05",
-          "origin": "TRVA",
-          "destination": "TRV13",
-          "berthCode": "TRV13",
-          "seeded": false
-        }
-      ],
-      "missedSinceAt": "2026-12-18T14:09:44.714Z"
-    },
-    {
-      "id": "federal-power-arrival-202612181100",
-      "name": "FEDERAL POWER",
-      "movement": "arrival",
-      "port": "TRV",
-      "origin": "PORA",
-      "destination": "TRV20",
-      "berthCode": "TRV20",
-      "firstSeenAt": "2026-12-17T21:34:07.960Z",
-      "lastSeenAt": "2026-12-18T18:22:25.622Z",
-      "present": false,
-      "closed": true,
-      "lastStatus": "Dispatched(PAF)",
-      "lastOrderTime": "2026-12-18 11:00",
-      "prospectCount": 0,
-      "prospectSeeded": false,
-      "prospectEntries": [],
-      "missedSinceAt": "2026-12-18T19:14:41.427Z"
-    },
     {
       "id": "rt-hon-paul-j-martin-departure-202612181500",
       "name": "RT HON PAUL J MARTIN",
@@ -647,8 +572,8 @@
       "berthCode": "TRV20",
       "firstSeenAt": "2026-12-29T15:59:27.270Z",
       "lastSeenAt": "2027-01-01T12:40:10.389Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Sailing (DDS)",
       "lastOrderTime": "2027-01-01 01:30",
       "prospectCount": 1,
@@ -662,7 +587,8 @@
           "berthCode": "TRV20",
           "seeded": false
         }
-      ]
+      ],
+      "missedSinceAt": "2027-01-01T20:30:46.050Z"
     },
     {
       "id": "koznitza-arrival-202612312148",
@@ -758,28 +684,29 @@
       "berthCode": "TRV13",
       "firstSeenAt": "2026-12-31T18:18:01.419Z",
       "lastSeenAt": "2027-01-01T12:40:10.389Z",
-      "present": true,
-      "closed": false,
+      "present": false,
+      "closed": true,
       "lastStatus": "Dispatched(PAF)",
       "lastOrderTime": "2027-01-01 09:00",
       "prospectCount": 0,
       "prospectSeeded": false,
-      "prospectEntries": []
+      "prospectEntries": [],
+      "missedSinceAt": "2027-01-01T20:30:46.050Z"
     },
     {
       "id": "miedwie-arrival-202701012100",
       "name": "MIEDWIE",
       "movement": "arrival",
       "port": "TRV",
-      "origin": "SLBSTN",
-      "destination": "TRVQ",
-      "berthCode": "TRVQ",
+      "origin": "TRVA",
+      "destination": "TRV19",
+      "berthCode": "TRV19",
       "firstSeenAt": "2027-01-01T12:40:10.389Z",
-      "lastSeenAt": "2027-01-01T12:40:10.389Z",
+      "lastSeenAt": "2027-01-01T20:30:46.050Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2027-01-01 21:00",
+      "lastOrderTime": "2027-01-03 22:22",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -802,7 +729,7 @@
       "destination": "TRV13",
       "berthCode": "TRV13",
       "firstSeenAt": "2027-01-01T12:40:10.389Z",
-      "lastSeenAt": "2027-01-01T12:40:10.389Z",
+      "lastSeenAt": "2027-01-01T20:30:46.050Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
