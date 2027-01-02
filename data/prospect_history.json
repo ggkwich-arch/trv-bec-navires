@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2027-01-01T20:30:46.050Z",
+  "lastRunAt": "2027-01-02T01:31:17.927Z",
   "entries": [
     {
       "id": "rt-hon-paul-j-martin-departure-202612181500",
@@ -702,7 +702,7 @@
       "destination": "TRV19",
       "berthCode": "TRV19",
       "firstSeenAt": "2027-01-01T12:40:10.389Z",
-      "lastSeenAt": "2027-01-01T20:30:46.050Z",
+      "lastSeenAt": "2027-01-02T01:31:17.927Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -729,7 +729,7 @@
       "destination": "TRV13",
       "berthCode": "TRV13",
       "firstSeenAt": "2027-01-01T12:40:10.389Z",
-      "lastSeenAt": "2027-01-01T20:30:46.050Z",
+      "lastSeenAt": "2027-01-02T01:31:17.927Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
