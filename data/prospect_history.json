@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2027-01-02T08:20:51.113Z",
+  "lastRunAt": "2027-01-02T15:33:20.013Z",
   "entries": [
     {
       "id": "theo-g-arrival-202612190800",
@@ -674,7 +674,7 @@
       "destination": "TRV19",
       "berthCode": "TRV19",
       "firstSeenAt": "2027-01-01T12:40:10.389Z",
-      "lastSeenAt": "2027-01-02T08:20:51.113Z",
+      "lastSeenAt": "2027-01-02T15:33:20.013Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -701,11 +701,11 @@
       "destination": "TRV13",
       "berthCode": "TRV13",
       "firstSeenAt": "2027-01-01T12:40:10.389Z",
-      "lastSeenAt": "2027-01-02T08:20:51.113Z",
+      "lastSeenAt": "2027-01-02T15:33:20.013Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
-      "lastOrderTime": "2027-01-03 11:07",
+      "lastOrderTime": "2027-01-03 11:35",
       "prospectCount": 1,
       "prospectSeeded": false,
       "prospectEntries": [
@@ -728,7 +728,7 @@
       "destination": "QBCSTN",
       "berthCode": "BEC2",
       "firstSeenAt": "2027-01-02T08:20:51.113Z",
-      "lastSeenAt": "2027-01-02T08:20:51.113Z",
+      "lastSeenAt": "2027-01-02T15:33:20.013Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",

@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2027-01-02T08:20:51.113Z",
-  "updatedLabel": "Auto • 03 h 20",
+  "updatedAt": "2027-01-02T15:33:20.013Z",
+  "updatedLabel": "Auto • 10 h 33",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
   "count": 3,
   "harvest": {
-    "rows": 56,
-    "announced": 56
+    "rows": 55,
+    "announced": 55
   },
   "horizon": {
     "windowHours": 48,
@@ -62,7 +62,7 @@
       "departureDirection": "descendant"
     },
     {
-      "id": "bulk-valor-qbcstn-trv13-202701031107",
+      "id": "bulk-valor-qbcstn-trv13-202701031135",
       "port": "TRV",
       "name": "BULK VALOR",
       "pilotClass": "B1",
@@ -70,16 +70,16 @@
       "pilots": 1,
       "isCommercial": true,
       "movement": "arrival",
-      "movementBadge": "↓ Arrivée 17:26 (estimée)",
-      "movementTime": "2027-01-03 17:26",
+      "movementBadge": "↓ Arrivée 17:44 (estimée)",
+      "movementTime": "2027-01-03 17:44",
       "movementTimeEstimated": true,
       "movementTimeOrderOnly": false,
       "movementTimeBasis": "Estimée : heure de l'ordre + temps de transit publiés par e-fiche.",
       "draft": "10.63 m",
       "speed": "12 nds",
       "speedKnots": 12,
-      "transitDuration": "6h 19m",
-      "orderTime": "2027-01-03 11:07",
+      "transitDuration": "6h 09m",
+      "orderTime": "2027-01-03 11:35",
       "origin": "QBCSTN",
       "destination": "TRV13",
       "finalDestination": "TRV13 - T-R B13",

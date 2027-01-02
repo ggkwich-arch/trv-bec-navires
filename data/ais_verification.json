@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2027-01-02T08:20:51.911Z",
-  "checkedLabel": "Auto • 03 h 20",
+  "checkedAt": "2027-01-02T15:33:20.913Z",
+  "checkedLabel": "Auto • 10 h 33",
   "status": "no_data",
-  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 15 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
+  "statusReason": "Aucun navire d’e-fiche vu par AIS (Open Waters : 18 navire(s) dans la zone ; écoute AISStream 180 s) — couverture AIS gratuite limitée, navires à quai sans émission, ou l’e-fiche a changé.",
   "boundingBoxes": [
     [
       [
@@ -52,11 +52,11 @@
   "sources": {
     "openwaters": {
       "ok": true,
-      "vesselsInArea": 15,
+      "vesselsInArea": 18,
       "matched": 0,
       "bySource": {
         "station:ed25519:GSBJj8pWXG4JwlfJgcSOjId0PthSJk1rJE6VcjOQHwM": 13,
-        "station:ed25519:0oK9HsG3KXMrPEUGOfUw4avKlN3MPkY4ftYrNLnBhEc": 2
+        "station:ed25519:0oK9HsG3KXMrPEUGOfUw4avKlN3MPkY4ftYrNLnBhEc": 5
       },
       "error": null
     },
@@ -86,7 +86,7 @@
       "etaUnavailableReason": null
     },
     {
-      "id": "bulk-valor-qbcstn-trv13-202701031107",
+      "id": "bulk-valor-qbcstn-trv13-202701031135",
       "name": "BULK VALOR",
       "mmsi": null,
       "confirmed": false,

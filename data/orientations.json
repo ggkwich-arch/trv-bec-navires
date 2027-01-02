@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trackingSince": "2026-12-27T23:29:01.673Z",
-  "lastRunAt": "2027-01-02T08:20:51.113Z",
+  "lastRunAt": "2027-01-02T15:33:20.013Z",
   "entries": [
     {
       "name": "SMEW",
@@ -83,7 +83,7 @@
       "arrivalDirection": "montant",
       "arrivalOrderTime": "2026-12-31 10:20",
       "firstSeenAt": "2026-12-31T03:11:24.980Z",
-      "lastSeenAt": "2027-01-02T08:20:51.113Z",
+      "lastSeenAt": "2027-01-02T15:33:20.013Z",
       "present": true,
       "departureClosedSeen": false
     },
@@ -105,9 +105,9 @@
       "port": "TRV",
       "arrivalOrigin": "QBCSTN",
       "arrivalDirection": "montant",
-      "arrivalOrderTime": "2027-01-03 11:07",
+      "arrivalOrderTime": "2027-01-03 11:35",
       "firstSeenAt": "2027-01-01T12:40:10.389Z",
-      "lastSeenAt": "2027-01-02T08:20:51.113Z",
+      "lastSeenAt": "2027-01-02T15:33:20.013Z",
       "present": true,
       "departureClosedSeen": false
     }
