@@ -1,36 +1,8 @@
 {
   "version": 1,
   "trackingSince": "2026-12-12T01:48:06.892Z",
-  "lastRunAt": "2027-01-02T01:31:17.927Z",
+  "lastRunAt": "2027-01-02T08:20:51.113Z",
   "entries": [
-    {
-      "id": "rt-hon-paul-j-martin-departure-202612181500",
-      "name": "RT HON PAUL J MARTIN",
-      "movement": "departure",
-      "port": "BEC",
-      "origin": "BEC4",
-      "destination": "QBC52",
-      "berthCode": "BEC4",
-      "firstSeenAt": "2026-12-18T08:14:59.870Z",
-      "lastSeenAt": "2026-12-19T03:49:18.013Z",
-      "present": false,
-      "closed": true,
-      "lastStatus": "Sailing (DDS)",
-      "lastOrderTime": "2026-12-18 17:00",
-      "prospectCount": 1,
-      "prospectSeeded": false,
-      "prospectEntries": [
-        {
-          "observedAt": "2026-12-18T08:14:59.870Z",
-          "orderTime": "2026-12-18 15:00",
-          "origin": "BEC4",
-          "destination": "QBC52",
-          "berthCode": "BEC4",
-          "seeded": false
-        }
-      ],
-      "missedSinceAt": "2026-12-19T04:25:36.584Z"
-    },
     {
       "id": "theo-g-arrival-202612190800",
       "name": "THEO G",
@@ -702,7 +674,7 @@
       "destination": "TRV19",
       "berthCode": "TRV19",
       "firstSeenAt": "2027-01-01T12:40:10.389Z",
-      "lastSeenAt": "2027-01-02T01:31:17.927Z",
+      "lastSeenAt": "2027-01-02T08:20:51.113Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -729,7 +701,7 @@
       "destination": "TRV13",
       "berthCode": "TRV13",
       "firstSeenAt": "2027-01-01T12:40:10.389Z",
-      "lastSeenAt": "2027-01-02T01:31:17.927Z",
+      "lastSeenAt": "2027-01-02T08:20:51.113Z",
       "present": true,
       "closed": false,
       "lastStatus": "Prospect",
@@ -743,6 +715,33 @@
           "origin": "QBCSTN",
           "destination": "TRV13",
           "berthCode": "TRV13",
+          "seeded": false
+        }
+      ]
+    },
+    {
+      "id": "harbour-first-departure-202701021900",
+      "name": "HARBOUR FIRST",
+      "movement": "departure",
+      "port": "BEC",
+      "origin": "BEC2",
+      "destination": "QBCSTN",
+      "berthCode": "BEC2",
+      "firstSeenAt": "2027-01-02T08:20:51.113Z",
+      "lastSeenAt": "2027-01-02T08:20:51.113Z",
+      "present": true,
+      "closed": false,
+      "lastStatus": "Prospect",
+      "lastOrderTime": "2027-01-02 19:00",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2027-01-02T08:20:51.113Z",
+          "orderTime": "2027-01-02 19:00",
+          "origin": "BEC2",
+          "destination": "QBCSTN",
+          "berthCode": "BEC2",
           "seeded": false
         }
       ]

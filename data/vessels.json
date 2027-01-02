@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2027-01-02T01:31:17.927Z",
-  "updatedLabel": "Auto • 20 h 31",
+  "updatedAt": "2027-01-02T08:20:51.113Z",
+  "updatedLabel": "Auto • 03 h 20",
   "source": "e-fiche — Pilotage Saint-Laurent (APL)",
   "sourceUrl": "https://efiche.live.pilotagestlaurent.gc.ca/",
-  "count": 2,
+  "count": 3,
   "harvest": {
-    "rows": 58,
-    "announced": 58
+    "rows": 56,
+    "announced": 56
   },
   "horizon": {
     "windowHours": 48,
@@ -14,10 +14,53 @@
     "latestOrderLabel": "dim. 3 janv. • 22:22",
     "latestMovementTime": "2027-01-03 22:22",
     "latestMovementLabel": "dim. 3 janv. • 22:22",
-    "covers48h": true,
-    "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 3 janv. • 22:22 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés couvrent au moins 48 h."
+    "covers48h": false,
+    "note": "Dernier ordre TRV/BEC publié par e-fiche : dim. 3 janv. • 22:22 (heure de Trois-Rivières). Les heures d’arrivée estimées (ordre + transit) peuvent tomber plus tard ; les ordres publiés ne couvrent pas 48 h, d’autres manœuvres peuvent s’ajouter."
   },
   "vessels": [
+    {
+      "id": "harbour-first-bec2-qbcstn-202701021900",
+      "port": "BEC",
+      "name": "HARBOUR FIRST",
+      "pilotClass": "C0",
+      "pilotStatus": "Prospect",
+      "pilots": 1,
+      "isCommercial": true,
+      "movement": "departure",
+      "movementBadge": "↑ Départ 19:00",
+      "movementTime": "2027-01-02 19:00",
+      "movementTimeEstimated": false,
+      "movementTimeOrderOnly": false,
+      "movementTimeBasis": "Heure de l'ordre publiée par e-fiche.",
+      "draft": "6.5 m",
+      "speed": "13 nds",
+      "speedKnots": 13,
+      "transitDuration": "4h 01m",
+      "orderTime": "2027-01-02 19:00",
+      "origin": "BEC2",
+      "destination": "QBCSTN",
+      "finalDestination": "LESSTN - Station Les Escoumins",
+      "waypoint": null,
+      "berthCode": "BEC2",
+      "berthDesc": "Port de Bécancour",
+      "prospectCount": 1,
+      "prospectSeeded": false,
+      "prospectEntries": [
+        {
+          "observedAt": "2027-01-02T08:20:51.113Z",
+          "orderTime": "2027-01-02 19:00",
+          "origin": "BEC2",
+          "destination": "QBCSTN",
+          "berthCode": "BEC2",
+          "seeded": false
+        }
+      ],
+      "prospectTrackingSince": "2026-12-12T01:48:06.892Z",
+      "turn180": true,
+      "arrivalOrigin": "QBCSTN",
+      "arrivalDirection": "montant",
+      "departureDirection": "descendant"
+    },
     {
       "id": "bulk-valor-qbcstn-trv13-202701031107",
       "port": "TRV",
